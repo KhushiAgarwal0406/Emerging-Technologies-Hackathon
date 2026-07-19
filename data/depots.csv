@@ -1,0 +1,41 @@
+depot_id,depot_name,district,agency,latitude,longitude
+DEP-001,Bengaluru Ambulance HQ Depot,Bengaluru,Ambulance,12.95118,77.59158
+DEP-002,Bengaluru Police HQ Depot,Bengaluru,Police,12.9532,77.62863
+DEP-003,Bengaluru Fire Brigade HQ Depot,Bengaluru,Fire Brigade,12.98665,77.57217
+DEP-004,Bengaluru Disaster-Response HQ Depot,Bengaluru,Disaster-Response,12.95754,77.61607
+DEP-005,Mysuru Ambulance HQ Depot,Mysuru,Ambulance,12.26028,76.66514
+DEP-006,Mysuru Police HQ Depot,Mysuru,Police,12.3202,76.63149
+DEP-007,Mysuru Fire Brigade HQ Depot,Mysuru,Fire Brigade,12.2611,76.67245
+DEP-008,Mysuru Disaster-Response HQ Depot,Mysuru,Disaster-Response,12.30117,76.65683
+DEP-009,Mangaluru Ambulance HQ Depot,Mangaluru,Ambulance,12.89111,74.85594
+DEP-010,Mangaluru Police HQ Depot,Mangaluru,Police,12.94487,74.86743
+DEP-011,Mangaluru Fire Brigade HQ Depot,Mangaluru,Fire Brigade,12.88553,74.82717
+DEP-012,Mangaluru Disaster-Response HQ Depot,Mangaluru,Disaster-Response,12.9337,74.85912
+DEP-013,Belagavi Ambulance HQ Depot,Belagavi,Ambulance,15.86946,74.49197
+DEP-014,Belagavi Police HQ Depot,Belagavi,Police,15.85638,74.48666
+DEP-015,Belagavi Fire Brigade HQ Depot,Belagavi,Fire Brigade,15.88949,74.46877
+DEP-016,Belagavi Disaster-Response HQ Depot,Belagavi,Disaster-Response,15.84918,74.51816
+DEP-017,Hubballi Ambulance HQ Depot,Hubballi,Ambulance,15.39359,75.09623
+DEP-018,Hubballi Police HQ Depot,Hubballi,Police,15.3375,75.13844
+DEP-019,Hubballi Fire Brigade HQ Depot,Hubballi,Fire Brigade,15.37241,75.11478
+DEP-020,Hubballi Disaster-Response HQ Depot,Hubballi,Disaster-Response,15.37237,75.12144
+DEP-021,Shivamogga Ambulance HQ Depot,Shivamogga,Ambulance,13.91001,75.57236
+DEP-022,Shivamogga Police HQ Depot,Shivamogga,Police,13.96529,75.58252
+DEP-023,Shivamogga Fire Brigade HQ Depot,Shivamogga,Fire Brigade,13.89906,75.59888
+DEP-024,Shivamogga Disaster-Response HQ Depot,Shivamogga,Disaster-Response,13.94997,75.58959
+DEP-025,Tumakuru Ambulance HQ Depot,Tumakuru,Ambulance,13.32641,77.09748
+DEP-026,Tumakuru Police HQ Depot,Tumakuru,Police,13.31185,77.07426
+DEP-027,Tumakuru Fire Brigade HQ Depot,Tumakuru,Fire Brigade,13.35697,77.13157
+DEP-028,Tumakuru Disaster-Response HQ Depot,Tumakuru,Disaster-Response,13.37695,77.13496
+DEP-029,Ballari Ambulance HQ Depot,Ballari,Ambulance,15.14001,76.88991
+DEP-030,Ballari Police HQ Depot,Ballari,Police,15.14942,76.94873
+DEP-031,Ballari Fire Brigade HQ Depot,Ballari,Fire Brigade,15.14001,76.89731
+DEP-032,Ballari Disaster-Response HQ Depot,Ballari,Disaster-Response,15.12931,76.89432
+DEP-033,Hassan Ambulance HQ Depot,Hassan,Ambulance,13.04348,76.13639
+DEP-034,Hassan Police HQ Depot,Hassan,Police,13.04068,76.11052
+DEP-035,Hassan Fire Brigade HQ Depot,Hassan,Fire Brigade,13.00629,76.07155
+DEP-036,Hassan Disaster-Response HQ Depot,Hassan,Disaster-Response,12.99624,76.14143
+DEP-037,Kalaburagi Ambulance HQ Depot,Kalaburagi,Ambulance,17.35424,76.81346
+DEP-038,Kalaburagi Police HQ Depot,Kalaburagi,Police,17.30897,76.83969
+DEP-039,Kalaburagi Fire Brigade HQ Depot,Kalaburagi,Fire Brigade,17.296,76.85285
+DEP-040,Kalaburagi Disaster-Response HQ Depot,Kalaburagi,Disaster-Response,17.35498,76.87254

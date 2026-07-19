@@ -1,0 +1,15 @@
+hospital_id,hospital_name,district,latitude,longitude,total_beds,available_beds
+HOSP-001,Bengaluru General Hospital,Bengaluru,12.9431,77.5811,107,15
+HOSP-002,Mysuru General Hospital,Mysuru,12.3064,76.66293,72,19
+HOSP-003,Mangaluru General Hospital,Mangaluru,12.88589,74.83912,179,50
+HOSP-004,Belagavi General Hospital,Belagavi,15.86266,74.50978,157,26
+HOSP-005,Hubballi General Hospital,Hubballi,15.38327,75.09439,256,37
+HOSP-006,Hubballi Emergency Care Center,Hubballi,15.36006,75.11067,105,40
+HOSP-007,Shivamogga General Hospital,Shivamogga,13.90603,75.5609,141,49
+HOSP-008,Shivamogga Emergency Care Center,Shivamogga,13.93612,75.58653,236,56
+HOSP-009,Tumakuru General Hospital,Tumakuru,13.36759,77.10671,191,35
+HOSP-010,Ballari General Hospital,Ballari,15.14404,76.93367,61,18
+HOSP-011,Ballari Emergency Care Center,Ballari,15.15578,76.95051,268,45
+HOSP-012,Hassan General Hospital,Hassan,13.00001,76.0998,263,55
+HOSP-013,Kalaburagi General Hospital,Kalaburagi,17.32102,76.84451,229,87
+HOSP-014,Kalaburagi Emergency Care Center,Kalaburagi,17.33858,76.84085,93,24

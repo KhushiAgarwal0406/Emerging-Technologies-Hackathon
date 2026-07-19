@@ -1,0 +1,173 @@
+resource_id,resource_type,agency,depot,latitude,longitude,availability_status,capabilities,current_incident_id,capacity
+RES-0001,ALS Ambulance,Ambulance,Bengaluru Ambulance HQ Depot,12.95565,77.58823,Available,"Advanced Life Support,Patient Transport",,1
+RES-0002,BLS Ambulance,Ambulance,Bengaluru Ambulance HQ Depot,12.95547,77.59413,Maintenance,"Basic Life Support,Patient Transport",,1
+RES-0003,ALS Ambulance,Ambulance,Bengaluru Ambulance HQ Depot,12.95017,77.5933,Reserved,"Advanced Life Support,Patient Transport",,1
+RES-0004,BLS Ambulance,Ambulance,Bengaluru Ambulance HQ Depot,12.95136,77.58779,Available,"Basic Life Support,Patient Transport",,1
+RES-0005,Patrol Cruiser,Police,Bengaluru Police HQ Depot,12.95408,77.62593,Available,"Crowd Control,Patrol,Security",,2
+RES-0006,Patrol Cruiser,Police,Bengaluru Police HQ Depot,12.95528,77.62422,Available,"Crowd Control,Patrol,Security",,2
+RES-0007,Patrol Cruiser,Police,Bengaluru Police HQ Depot,12.9568,77.62434,Unavailable,"Crowd Control,Patrol,Security",,2
+RES-0008,Patrol Cruiser,Police,Bengaluru Police HQ Depot,12.95305,77.62902,Available,"Crowd Control,Patrol,Security",,2
+RES-0009,Heavy Rescue Engine,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.98972,77.56907,Dispatched,"Fire Suppression,Extraction,Rescue",INC-5794,5
+RES-0010,Hazmat Tender,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.98576,77.57581,Available,"Hazmat Containment,Gas Detection",,3
+RES-0011,Heavy Rescue Engine,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.99149,77.56815,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0012,Hazmat Tender,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.98966,77.56826,Reserved,"Hazmat Containment,Gas Detection",,3
+RES-0013,Heavy Rescue Engine,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.98614,77.57139,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0014,Hazmat Tender,Fire Brigade,Bengaluru Fire Brigade HQ Depot,12.99039,77.56792,Available,"Hazmat Containment,Gas Detection",,3
+RES-0015,Rescue Boat,Disaster-Response,Bengaluru Disaster-Response HQ Depot,12.95795,77.61122,Available,"Water Rescue,Flood Response",,6
+RES-0016,Rescue Boat,Disaster-Response,Bengaluru Disaster-Response HQ Depot,12.96103,77.61273,Unavailable,"Water Rescue,Flood Response",,6
+RES-0017,Drone Unit,Disaster-Response,Bengaluru Disaster-Response HQ Depot,12.96119,77.62009,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0018,BLS Ambulance,Ambulance,Mysuru Ambulance HQ Depot,12.25918,76.66941,Available,"Basic Life Support,Patient Transport",,1
+RES-0019,BLS Ambulance,Ambulance,Mysuru Ambulance HQ Depot,12.26225,76.66745,Available,"Basic Life Support,Patient Transport",,1
+RES-0020,BLS Ambulance,Ambulance,Mysuru Ambulance HQ Depot,12.25825,76.66983,Available,"Basic Life Support,Patient Transport",,1
+RES-0021,ALS Ambulance,Ambulance,Mysuru Ambulance HQ Depot,12.25585,76.66598,Reserved,"Advanced Life Support,Patient Transport",,1
+RES-0022,Patrol Cruiser,Police,Mysuru Police HQ Depot,12.316,76.62835,Maintenance,"Crowd Control,Patrol,Security",,2
+RES-0023,Patrol Cruiser,Police,Mysuru Police HQ Depot,12.31755,76.62769,Available,"Crowd Control,Patrol,Security",,2
+RES-0024,Patrol Cruiser,Police,Mysuru Police HQ Depot,12.3156,76.62731,Available,"Crowd Control,Patrol,Security",,2
+RES-0025,Riot Van,Police,Mysuru Police HQ Depot,12.31724,76.63365,Unavailable,"Crowd Control,Tactical Response,Security",,8
+RES-0026,Hazmat Tender,Fire Brigade,Mysuru Fire Brigade HQ Depot,12.26282,76.67045,Available,"Hazmat Containment,Gas Detection",,3
+RES-0027,Hazmat Tender,Fire Brigade,Mysuru Fire Brigade HQ Depot,12.26546,76.66754,Unavailable,"Hazmat Containment,Gas Detection",,3
+RES-0028,Heavy Rescue Engine,Fire Brigade,Mysuru Fire Brigade HQ Depot,12.25823,76.6701,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0029,Hazmat Tender,Fire Brigade,Mysuru Fire Brigade HQ Depot,12.26489,76.67115,Dispatched,"Hazmat Containment,Gas Detection",INC-6292,3
+RES-0030,Drone Unit,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.30604,76.65837,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0031,Rescue Boat,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.30172,76.66115,Available,"Water Rescue,Flood Response",,6
+RES-0032,Rescue Boat,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.29751,76.65298,Unavailable,"Water Rescue,Flood Response",,6
+RES-0033,Rescue Boat,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.29772,76.65465,Reserved,"Water Rescue,Flood Response",,6
+RES-0034,Rescue Boat,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.29821,76.65817,Reserved,"Water Rescue,Flood Response",,6
+RES-0035,Drone Unit,Disaster-Response,Mysuru Disaster-Response HQ Depot,12.29868,76.66091,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0036,ALS Ambulance,Ambulance,Mangaluru Ambulance HQ Depot,12.8944,74.85138,Available,"Advanced Life Support,Patient Transport",,1
+RES-0037,BLS Ambulance,Ambulance,Mangaluru Ambulance HQ Depot,12.89248,74.85356,Dispatched,"Basic Life Support,Patient Transport",INC-8619,1
+RES-0038,BLS Ambulance,Ambulance,Mangaluru Ambulance HQ Depot,12.88723,74.86039,Available,"Basic Life Support,Patient Transport",,1
+RES-0039,Patrol Cruiser,Police,Mangaluru Police HQ Depot,12.9457,74.86391,Dispatched,"Crowd Control,Patrol,Security",INC-6044,2
+RES-0040,Patrol Cruiser,Police,Mangaluru Police HQ Depot,12.94886,74.87039,Available,"Crowd Control,Patrol,Security",,2
+RES-0041,Patrol Cruiser,Police,Mangaluru Police HQ Depot,12.94197,74.86493,Dispatched,"Crowd Control,Patrol,Security",INC-5842,2
+RES-0042,Riot Van,Police,Mangaluru Police HQ Depot,12.94871,74.86649,Dispatched,"Crowd Control,Tactical Response,Security",INC-6266,8
+RES-0043,Heavy Rescue Engine,Fire Brigade,Mangaluru Fire Brigade HQ Depot,12.88864,74.83098,Maintenance,"Fire Suppression,Extraction,Rescue",,5
+RES-0044,Heavy Rescue Engine,Fire Brigade,Mangaluru Fire Brigade HQ Depot,12.88977,74.82999,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0045,Hazmat Tender,Fire Brigade,Mangaluru Fire Brigade HQ Depot,12.88917,74.83028,Dispatched,"Hazmat Containment,Gas Detection",INC-7185,3
+RES-0046,Heavy Rescue Engine,Fire Brigade,Mangaluru Fire Brigade HQ Depot,12.88161,74.83089,Dispatched,"Fire Suppression,Extraction,Rescue",INC-8855,5
+RES-0047,Rescue Boat,Disaster-Response,Mangaluru Disaster-Response HQ Depot,12.9333,74.85717,Dispatched,"Water Rescue,Flood Response",INC-6864,6
+RES-0048,Rescue Boat,Disaster-Response,Mangaluru Disaster-Response HQ Depot,12.93063,74.8574,Available,"Water Rescue,Flood Response",,6
+RES-0049,Rescue Boat,Disaster-Response,Mangaluru Disaster-Response HQ Depot,12.93149,74.86053,Maintenance,"Water Rescue,Flood Response",,6
+RES-0050,Drone Unit,Disaster-Response,Mangaluru Disaster-Response HQ Depot,12.93714,74.85743,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0051,ALS Ambulance,Ambulance,Belagavi Ambulance HQ Depot,15.86707,74.49278,Dispatched,"Advanced Life Support,Patient Transport",INC-7174,1
+RES-0052,ALS Ambulance,Ambulance,Belagavi Ambulance HQ Depot,15.86881,74.49426,Available,"Advanced Life Support,Patient Transport",,1
+RES-0053,BLS Ambulance,Ambulance,Belagavi Ambulance HQ Depot,15.8743,74.48813,Available,"Basic Life Support,Patient Transport",,1
+RES-0054,Riot Van,Police,Belagavi Police HQ Depot,15.85574,74.48686,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0055,Patrol Cruiser,Police,Belagavi Police HQ Depot,15.85208,74.4883,Available,"Crowd Control,Patrol,Security",,2
+RES-0056,Riot Van,Police,Belagavi Police HQ Depot,15.85801,74.48291,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0057,Riot Van,Police,Belagavi Police HQ Depot,15.85805,74.48492,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0058,Heavy Rescue Engine,Fire Brigade,Belagavi Fire Brigade HQ Depot,15.89114,74.46756,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0059,Heavy Rescue Engine,Fire Brigade,Belagavi Fire Brigade HQ Depot,15.8875,74.46925,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0060,Heavy Rescue Engine,Fire Brigade,Belagavi Fire Brigade HQ Depot,15.88659,74.47163,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0061,Hazmat Tender,Fire Brigade,Belagavi Fire Brigade HQ Depot,15.88891,74.46591,Available,"Hazmat Containment,Gas Detection",,3
+RES-0062,Hazmat Tender,Fire Brigade,Belagavi Fire Brigade HQ Depot,15.89409,74.47113,Dispatched,"Hazmat Containment,Gas Detection",INC-5694,3
+RES-0063,Drone Unit,Disaster-Response,Belagavi Disaster-Response HQ Depot,15.8537,74.51551,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0064,Drone Unit,Disaster-Response,Belagavi Disaster-Response HQ Depot,15.84617,74.5134,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0065,Rescue Boat,Disaster-Response,Belagavi Disaster-Response HQ Depot,15.85029,74.52084,Maintenance,"Water Rescue,Flood Response",,6
+RES-0066,Drone Unit,Disaster-Response,Belagavi Disaster-Response HQ Depot,15.85048,74.5151,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0067,Drone Unit,Disaster-Response,Belagavi Disaster-Response HQ Depot,15.84662,74.51972,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0068,ALS Ambulance,Ambulance,Hubballi Ambulance HQ Depot,15.39078,75.09927,Dispatched,"Advanced Life Support,Patient Transport",INC-9243,1
+RES-0069,BLS Ambulance,Ambulance,Hubballi Ambulance HQ Depot,15.39108,75.09971,Available,"Basic Life Support,Patient Transport",,1
+RES-0070,BLS Ambulance,Ambulance,Hubballi Ambulance HQ Depot,15.39324,75.09654,Available,"Basic Life Support,Patient Transport",,1
+RES-0071,Riot Van,Police,Hubballi Police HQ Depot,15.33969,75.13849,Dispatched,"Crowd Control,Tactical Response,Security",INC-SIM-9305,8
+RES-0072,Riot Van,Police,Hubballi Police HQ Depot,15.33994,75.13819,Dispatched,"Crowd Control,Tactical Response,Security",INC-7123,8
+RES-0073,Patrol Cruiser,Police,Hubballi Police HQ Depot,15.33527,75.14122,Dispatched,"Crowd Control,Patrol,Security",INC-8969,2
+RES-0074,Patrol Cruiser,Police,Hubballi Police HQ Depot,15.33327,75.1363,Available,"Crowd Control,Patrol,Security",,2
+RES-0075,Riot Van,Police,Hubballi Police HQ Depot,15.34143,75.13425,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0076,Heavy Rescue Engine,Fire Brigade,Hubballi Fire Brigade HQ Depot,15.36894,75.11192,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0077,Hazmat Tender,Fire Brigade,Hubballi Fire Brigade HQ Depot,15.37284,75.11394,Available,"Hazmat Containment,Gas Detection",,3
+RES-0078,Heavy Rescue Engine,Fire Brigade,Hubballi Fire Brigade HQ Depot,15.3713,75.11748,Dispatched,"Fire Suppression,Extraction,Rescue",INC-5160,5
+RES-0079,Hazmat Tender,Fire Brigade,Hubballi Fire Brigade HQ Depot,15.37684,75.11277,Available,"Hazmat Containment,Gas Detection",,3
+RES-0080,Drone Unit,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.37472,75.12444,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0081,Rescue Boat,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.3701,75.1213,Available,"Water Rescue,Flood Response",,6
+RES-0082,Drone Unit,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.37416,75.12048,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0083,Rescue Boat,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.37657,75.12625,Dispatched,"Water Rescue,Flood Response",INC-9375,6
+RES-0084,Rescue Boat,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.37329,75.12307,Unavailable,"Water Rescue,Flood Response",,6
+RES-0085,Rescue Boat,Disaster-Response,Hubballi Disaster-Response HQ Depot,15.36873,75.12106,Available,"Water Rescue,Flood Response",,6
+RES-0086,BLS Ambulance,Ambulance,Shivamogga Ambulance HQ Depot,13.90713,75.57063,Available,"Basic Life Support,Patient Transport",,1
+RES-0087,BLS Ambulance,Ambulance,Shivamogga Ambulance HQ Depot,13.91452,75.57158,Available,"Basic Life Support,Patient Transport",,1
+RES-0088,ALS Ambulance,Ambulance,Shivamogga Ambulance HQ Depot,13.9125,75.56788,Available,"Advanced Life Support,Patient Transport",,1
+RES-0089,Patrol Cruiser,Police,Shivamogga Police HQ Depot,13.9681,75.58404,Dispatched,"Crowd Control,Patrol,Security",INC-SIM-7097,2
+RES-0090,Patrol Cruiser,Police,Shivamogga Police HQ Depot,13.96228,75.57772,Unavailable,"Crowd Control,Patrol,Security",,2
+RES-0091,Patrol Cruiser,Police,Shivamogga Police HQ Depot,13.96503,75.57866,Available,"Crowd Control,Patrol,Security",,2
+RES-0092,Patrol Cruiser,Police,Shivamogga Police HQ Depot,13.96285,75.58121,Available,"Crowd Control,Patrol,Security",,2
+RES-0093,Patrol Cruiser,Police,Shivamogga Police HQ Depot,13.96193,75.58063,Dispatched,"Crowd Control,Patrol,Security",INC-9740,2
+RES-0094,Hazmat Tender,Fire Brigade,Shivamogga Fire Brigade HQ Depot,13.90314,75.59763,Available,"Hazmat Containment,Gas Detection",,3
+RES-0095,Heavy Rescue Engine,Fire Brigade,Shivamogga Fire Brigade HQ Depot,13.90097,75.60015,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0096,Heavy Rescue Engine,Fire Brigade,Shivamogga Fire Brigade HQ Depot,13.89708,75.60072,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0097,Rescue Boat,Disaster-Response,Shivamogga Disaster-Response HQ Depot,13.94925,75.5883,Available,"Water Rescue,Flood Response",,6
+RES-0098,Drone Unit,Disaster-Response,Shivamogga Disaster-Response HQ Depot,13.94917,75.58949,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0099,Drone Unit,Disaster-Response,Shivamogga Disaster-Response HQ Depot,13.95133,75.59288,Maintenance,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0100,BLS Ambulance,Ambulance,Tumakuru Ambulance HQ Depot,13.32663,77.09898,Available,"Basic Life Support,Patient Transport",,1
+RES-0101,BLS Ambulance,Ambulance,Tumakuru Ambulance HQ Depot,13.32967,77.0984,Available,"Basic Life Support,Patient Transport",,1
+RES-0102,BLS Ambulance,Ambulance,Tumakuru Ambulance HQ Depot,13.32972,77.09335,Dispatched,"Basic Life Support,Patient Transport",INC-8692,1
+RES-0103,ALS Ambulance,Ambulance,Tumakuru Ambulance HQ Depot,13.32711,77.09916,Dispatched,"Advanced Life Support,Patient Transport",INC-7755,1
+RES-0104,Riot Van,Police,Tumakuru Police HQ Depot,13.30867,77.07138,Dispatched,"Crowd Control,Tactical Response,Security",INC-7116,8
+RES-0105,Riot Van,Police,Tumakuru Police HQ Depot,13.31281,77.07806,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0106,Patrol Cruiser,Police,Tumakuru Police HQ Depot,13.30876,77.07167,Available,"Crowd Control,Patrol,Security",,2
+RES-0107,Hazmat Tender,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.35437,77.13133,Available,"Hazmat Containment,Gas Detection",,3
+RES-0108,Hazmat Tender,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.35214,77.12951,Available,"Hazmat Containment,Gas Detection",,3
+RES-0109,Hazmat Tender,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.35503,77.13239,Available,"Hazmat Containment,Gas Detection",,3
+RES-0110,Hazmat Tender,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.35541,77.13654,Available,"Hazmat Containment,Gas Detection",,3
+RES-0111,Hazmat Tender,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.35651,77.12964,Available,"Hazmat Containment,Gas Detection",,3
+RES-0112,Heavy Rescue Engine,Fire Brigade,Tumakuru Fire Brigade HQ Depot,13.3539,77.12777,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0113,Rescue Boat,Disaster-Response,Tumakuru Disaster-Response HQ Depot,13.37679,77.13721,Available,"Water Rescue,Flood Response",,6
+RES-0114,Drone Unit,Disaster-Response,Tumakuru Disaster-Response HQ Depot,13.38028,77.13292,Maintenance,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0115,Drone Unit,Disaster-Response,Tumakuru Disaster-Response HQ Depot,13.37209,77.1353,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0116,Drone Unit,Disaster-Response,Tumakuru Disaster-Response HQ Depot,13.3725,77.13288,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0117,BLS Ambulance,Ambulance,Ballari Ambulance HQ Depot,15.13513,76.88775,Available,"Basic Life Support,Patient Transport",,1
+RES-0118,BLS Ambulance,Ambulance,Ballari Ambulance HQ Depot,15.13685,76.88542,Available,"Basic Life Support,Patient Transport",,1
+RES-0119,BLS Ambulance,Ambulance,Ballari Ambulance HQ Depot,15.13566,76.88983,Available,"Basic Life Support,Patient Transport",,1
+RES-0120,ALS Ambulance,Ambulance,Ballari Ambulance HQ Depot,15.14312,76.8944,Available,"Advanced Life Support,Patient Transport",,1
+RES-0121,Patrol Cruiser,Police,Ballari Police HQ Depot,15.15206,76.94979,Dispatched,"Crowd Control,Patrol,Security",INC-SIM-8134,2
+RES-0122,Patrol Cruiser,Police,Ballari Police HQ Depot,15.14822,76.95282,Dispatched,"Crowd Control,Patrol,Security",INC-7435,2
+RES-0123,Riot Van,Police,Ballari Police HQ Depot,15.15063,76.94983,Dispatched,"Crowd Control,Tactical Response,Security",INC-SIM-7959,8
+RES-0124,Heavy Rescue Engine,Fire Brigade,Ballari Fire Brigade HQ Depot,15.13766,76.89312,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0125,Heavy Rescue Engine,Fire Brigade,Ballari Fire Brigade HQ Depot,15.13576,76.89234,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0126,Hazmat Tender,Fire Brigade,Ballari Fire Brigade HQ Depot,15.13971,76.89264,Available,"Hazmat Containment,Gas Detection",,3
+RES-0127,Drone Unit,Disaster-Response,Ballari Disaster-Response HQ Depot,15.12885,76.89619,Reserved,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0128,Drone Unit,Disaster-Response,Ballari Disaster-Response HQ Depot,15.13056,76.89593,Dispatched,"Aerial Reconnaissance,Search & Rescue",INC-6620,2
+RES-0129,Drone Unit,Disaster-Response,Ballari Disaster-Response HQ Depot,15.12656,76.89081,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0130,Drone Unit,Disaster-Response,Ballari Disaster-Response HQ Depot,15.12502,76.89098,Dispatched,"Aerial Reconnaissance,Search & Rescue",INC-7519,2
+RES-0131,Drone Unit,Disaster-Response,Ballari Disaster-Response HQ Depot,15.129,76.89236,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0132,BLS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.04342,76.13219,Available,"Basic Life Support,Patient Transport",,1
+RES-0133,ALS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.04583,76.13743,Dispatched,"Advanced Life Support,Patient Transport",INC-5211,1
+RES-0134,ALS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.04522,76.14,Available,"Advanced Life Support,Patient Transport",,1
+RES-0135,ALS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.0452,76.13409,Maintenance,"Advanced Life Support,Patient Transport",,1
+RES-0136,ALS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.04023,76.13658,Dispatched,"Advanced Life Support,Patient Transport",INC-8622,1
+RES-0137,BLS Ambulance,Ambulance,Hassan Ambulance HQ Depot,13.04433,76.13774,Available,"Basic Life Support,Patient Transport",,1
+RES-0138,Patrol Cruiser,Police,Hassan Police HQ Depot,13.03976,76.10873,Available,"Crowd Control,Patrol,Security",,2
+RES-0139,Patrol Cruiser,Police,Hassan Police HQ Depot,13.03898,76.11246,Dispatched,"Crowd Control,Patrol,Security",INC-7361,2
+RES-0140,Riot Van,Police,Hassan Police HQ Depot,13.04118,76.11007,Dispatched,"Crowd Control,Tactical Response,Security",INC-7576,8
+RES-0141,Riot Van,Police,Hassan Police HQ Depot,13.04538,76.10956,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0142,Patrol Cruiser,Police,Hassan Police HQ Depot,13.04111,76.10965,Available,"Crowd Control,Patrol,Security",,2
+RES-0143,Patrol Cruiser,Police,Hassan Police HQ Depot,13.04191,76.1105,Available,"Crowd Control,Patrol,Security",,2
+RES-0144,Heavy Rescue Engine,Fire Brigade,Hassan Fire Brigade HQ Depot,13.00678,76.07583,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0145,Hazmat Tender,Fire Brigade,Hassan Fire Brigade HQ Depot,13.00614,76.06684,Dispatched,"Hazmat Containment,Gas Detection",INC-9987,3
+RES-0146,Heavy Rescue Engine,Fire Brigade,Hassan Fire Brigade HQ Depot,13.0044,76.06669,Reserved,"Fire Suppression,Extraction,Rescue",,5
+RES-0147,Hazmat Tender,Fire Brigade,Hassan Fire Brigade HQ Depot,13.01121,76.07568,Available,"Hazmat Containment,Gas Detection",,3
+RES-0148,Hazmat Tender,Fire Brigade,Hassan Fire Brigade HQ Depot,13.00777,76.06809,Unavailable,"Hazmat Containment,Gas Detection",,3
+RES-0149,Hazmat Tender,Fire Brigade,Hassan Fire Brigade HQ Depot,13.00402,76.0749,Available,"Hazmat Containment,Gas Detection",,3
+RES-0150,Rescue Boat,Disaster-Response,Hassan Disaster-Response HQ Depot,12.99269,76.13834,Available,"Water Rescue,Flood Response",,6
+RES-0151,Rescue Boat,Disaster-Response,Hassan Disaster-Response HQ Depot,12.994,76.14433,Dispatched,"Water Rescue,Flood Response",INC-8399,6
+RES-0152,Drone Unit,Disaster-Response,Hassan Disaster-Response HQ Depot,12.99632,76.14464,Unavailable,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0153,Drone Unit,Disaster-Response,Hassan Disaster-Response HQ Depot,12.99961,76.14223,Reserved,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0154,Drone Unit,Disaster-Response,Hassan Disaster-Response HQ Depot,12.99571,76.14127,Dispatched,"Aerial Reconnaissance,Search & Rescue",INC-7723,2
+RES-0155,Drone Unit,Disaster-Response,Hassan Disaster-Response HQ Depot,12.99446,76.13832,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0156,BLS Ambulance,Ambulance,Kalaburagi Ambulance HQ Depot,17.357,76.8089,Available,"Basic Life Support,Patient Transport",,1
+RES-0157,BLS Ambulance,Ambulance,Kalaburagi Ambulance HQ Depot,17.35735,76.81232,Reserved,"Basic Life Support,Patient Transport",,1
+RES-0158,ALS Ambulance,Ambulance,Kalaburagi Ambulance HQ Depot,17.34961,76.81348,Available,"Advanced Life Support,Patient Transport",,1
+RES-0159,BLS Ambulance,Ambulance,Kalaburagi Ambulance HQ Depot,17.35798,76.81286,Dispatched,"Basic Life Support,Patient Transport",INC-9308,1
+RES-0160,Patrol Cruiser,Police,Kalaburagi Police HQ Depot,17.30807,76.84124,Reserved,"Crowd Control,Patrol,Security",,2
+RES-0161,Patrol Cruiser,Police,Kalaburagi Police HQ Depot,17.31179,76.83734,Available,"Crowd Control,Patrol,Security",,2
+RES-0162,Riot Van,Police,Kalaburagi Police HQ Depot,17.31249,76.84321,Available,"Crowd Control,Tactical Response,Security",,8
+RES-0163,Riot Van,Police,Kalaburagi Police HQ Depot,17.31024,76.84356,Maintenance,"Crowd Control,Tactical Response,Security",,8
+RES-0164,Riot Van,Police,Kalaburagi Police HQ Depot,17.30433,76.83537,Dispatched,"Crowd Control,Tactical Response,Security",INC-7354,8
+RES-0165,Patrol Cruiser,Police,Kalaburagi Police HQ Depot,17.30831,76.83567,Reserved,"Crowd Control,Patrol,Security",,2
+RES-0166,Hazmat Tender,Fire Brigade,Kalaburagi Fire Brigade HQ Depot,17.29399,76.84814,Available,"Hazmat Containment,Gas Detection",,3
+RES-0167,Hazmat Tender,Fire Brigade,Kalaburagi Fire Brigade HQ Depot,17.29393,76.8516,Dispatched,"Hazmat Containment,Gas Detection",INC-6192,3
+RES-0168,Heavy Rescue Engine,Fire Brigade,Kalaburagi Fire Brigade HQ Depot,17.29666,76.85578,Available,"Fire Suppression,Extraction,Rescue",,5
+RES-0169,Rescue Boat,Disaster-Response,Kalaburagi Disaster-Response HQ Depot,17.35869,76.87374,Available,"Water Rescue,Flood Response",,6
+RES-0170,Rescue Boat,Disaster-Response,Kalaburagi Disaster-Response HQ Depot,17.35581,76.86986,Available,"Water Rescue,Flood Response",,6
+RES-0171,Drone Unit,Disaster-Response,Kalaburagi Disaster-Response HQ Depot,17.35665,76.87653,Available,"Aerial Reconnaissance,Search & Rescue",,2
+RES-0172,Drone Unit,Disaster-Response,Kalaburagi Disaster-Response HQ Depot,17.35676,76.86912,Unavailable,"Aerial Reconnaissance,Search & Rescue",,2

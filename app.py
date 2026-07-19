@@ -1,8 +1,9 @@
 import io
 import os
 import pickle
-from datetime import datetime, timedelta
+import random
 import subprocess
+from datetime import datetime, timedelta
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -10,6 +11,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pydeck as pdk
 import networkx as nx
+from allocation_engine import allocate_resources
 
 # PDF helper: use reportlab if available
 try:
@@ -23,22 +25,20 @@ except ImportError:
     REPORTLAB_OK = False
 
 # --- AUTOMATIC BOOTSTRAPPING FOR DATA & MODEL ---
-if not os.path.exists("data/crime_data.csv"):
-    st.warning("Data file not found. Bootstrapping synthetic dataset...")
+if not os.path.exists("data/incidents.csv"):
+    st.warning("Data files not found. Bootstrapping emergency datasets...")
     os.makedirs("data", exist_ok=True)
-    # Run data generation script
     subprocess.run(["python", "generate_data.py"])
 
-if not os.path.exists("models/risk_model.pkl"):
+if not os.path.exists("models/urgency_model.pkl"):
     st.warning("Prediction model not found. Training model in background...")
     os.makedirs("models", exist_ok=True)
-    # Run model training script
     subprocess.run(["python", "train_model.py"])
 
 # --- PAGE CONFIG ---
 st.set_page_config(
-    page_title="CrimeNexus AI",
-    page_icon="🕵️‍♂️",
+    page_title="CrisisNexus AI",
+    page_icon="🚑",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -77,13 +77,13 @@ def inject_custom_css():
         }
         .metric-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(65, 105, 225, 0.4);
-            box-shadow: 0 6px 20px rgba(65, 105, 225, 0.15);
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.15);
         }
         .metric-val {
             font-size: 2.2rem;
             font-weight: 700;
-            color: #3b82f6;
+            color: #f97316;
             margin: 5px 0;
             font-family: 'Outfit', sans-serif;
         }
@@ -109,7 +109,7 @@ def inject_custom_css():
         
         /* Hero Banner */
         .hero-banner {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 35px;
             border-radius: 16px;
@@ -125,13 +125,13 @@ def inject_custom_css():
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(238, 77, 42, 0.06) 0%, transparent 60%);
             pointer-events: none;
         }
         .hero-title {
             font-size: 2.5rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #60a5fa, #a5b4fc);
+            background: linear-gradient(90deg, #f97316, #fca5a5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin: 0;
@@ -161,7 +161,7 @@ def inject_custom_css():
             transition: border-color 0.3s;
         }
         .feature-card:hover {
-            border-color: rgba(99, 102, 241, 0.3);
+            border-color: rgba(249, 115, 22, 0.3);
         }
         .feature-icon {
             font-size: 1.8rem;
@@ -190,8 +190,8 @@ def inject_custom_css():
         }
         .alert-card-warning {
             background: #fef3c7;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-left: 5px solid #f59e0b;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-left: 5px solid #d97706;
             padding: 15px;
             border-radius: 8px;
             margin-bottom: 15px;
@@ -225,34 +225,50 @@ def inject_custom_css():
             margin: 15px 0;
             box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
+        .pred-Critical {
+            background: rgba(220, 38, 38, 0.15);
+            border: 1px solid #dc2626;
+            color: #dc2626;
+        }
         .pred-High {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid #ef4444;
-            color: #ef4444;
+            background: rgba(217, 119, 6, 0.15);
+            border: 1px solid #d97706;
+            color: #d97706;
         }
         .pred-Medium {
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid #f59e0b;
-            color: #f59e0b;
+            background: rgba(234, 179, 8, 0.15);
+            border: 1px solid #eab308;
+            color: #eab308;
         }
         .pred-Low {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid #10b981;
-            color: #10b981;
+            background: rgba(22, 163, 74, 0.15);
+            border: 1px solid #16a34a;
+            color: #16a34a;
         }
         </style>
     """, unsafe_allow_html=True)
 
+# Districts and default coordinates
+districts_coords = {
+    "Bengaluru": {"lat": 12.9716, "lon": 77.5946, "density": 4380},
+    "Mysuru": {"lat": 12.2958, "lon": 76.6394, "density": 1200},
+    "Mangaluru": {"lat": 12.9141, "lon": 74.8560, "density": 950},
+    "Belagavi": {"lat": 15.8497, "lon": 74.4977, "density": 350},
+    "Hubballi": {"lat": 15.3647, "lon": 75.1240, "density": 450},
+    "Shivamogga": {"lat": 13.9299, "lon": 75.5681, "density": 250},
+    "Tumakuru": {"lat": 13.3392, "lon": 77.1140, "density": 300},
+    "Ballari": {"lat": 15.1394, "lon": 76.9214, "density": 200},
+    "Hassan": {"lat": 13.0072, "lon": 76.1026, "density": 280},
+    "Kalaburagi": {"lat": 17.3297, "lon": 76.8343, "density": 180}
+}
+
 # --- LOAD DATA & MODELS ---
 @st.cache_data
-def load_crime_data():
+def load_emergency_data():
     try:
-        df = pd.read_csv("data/crime_data.csv")
-        df["date"] = pd.to_datetime(df["date"])
-        # Extract additional columns for analysis
-        df["year_month"] = df["date"].dt.to_period("M").astype(str)
-        df["hour"] = df["time"].apply(lambda x: int(x.split(":")[0]))
-        # Group hours into categories
+        df = pd.read_csv("data/incidents.csv")
+        df["datetime"] = pd.to_datetime(df["datetime"])
+        df["year_month"] = df["datetime"].dt.to_period("M").astype(str)
         def get_time_of_day(hr):
             if 5 <= hr < 12: return "Morning"
             elif 12 <= hr < 17: return "Afternoon"
@@ -261,55 +277,55 @@ def load_crime_data():
         df["time_of_day"] = df["hour"].apply(get_time_of_day)
         return df
     except Exception as e:
-        st.error(f"Error loading crime data: {e}")
+        st.error(f"Error loading emergency data: {e}")
         return pd.DataFrame()
 
 @st.cache_resource
-def load_risk_model():
+def load_urgency_model():
     try:
-        with open("models/risk_model.pkl", "rb") as f:
+        with open("models/urgency_model.pkl", "rb") as f:
             return pickle.load(f)
     except Exception as e:
-        st.error(f"Error loading prediction model: {e}")
+        st.error(f"Error loading urgency prediction model: {e}")
         return None
 
-# Load data and model
-df_crime = load_crime_data()
-risk_model = load_risk_model()
+df_emergency = load_emergency_data()
+urgency_model = load_urgency_model()
+
+# --- INITIALIZE SESSION STATE SIMULATION STORE ---
+if "dispatched_logs" not in st.session_state:
+    st.session_state["dispatched_logs"] = []
 
 # --- APP LAYOUT ---
 inject_custom_css()
 
-# Sidebar Setup
 st.sidebar.markdown(
     '<div class="sidebar-header">'
-    '<h2 style="margin:0;color:#3b82f6;font-family:\'Outfit\'">CrimeNexus AI</h2>'
-    '<span style="color:#6b7280;font-size:0.8rem">Crime Intelligence Platform</span>'
+    '<h2 style="margin:0;color:#f97316;font-family:\'Outfit\'">CrisisNexus AI</h2>'
+    '<span style="color:#6b7280;font-size:0.8rem">Joint Command Center</span>'
     '</div>', 
     unsafe_allow_html=True
 )
 
 pages = {
     "📌 Home / Overview": "home",
-    "📊 Crime Analytics Dashboard": "dashboard",
+    "📊 Incident & Fleet Dashboard": "dashboard",
     "📍 Interactive Hotspot Map": "map",
-    "🧠 Risk Prediction ML": "prediction",
-    "🕸️ Criminal Network Analysis": "network",
-    "🚨 Anomaly & Spikes Alert": "anomaly",
-    "📄 Intelligence Reports": "reports"
+    "🧠 ML Response Urgency": "prediction",
+    "🕸️ Multi-Agency Dispatch Network": "network",
+    "🚨 Emergency Surge Alerts": "anomaly",
+    "📄 Crisis Deployment Reports": "reports"
 }
 
-# Selected page
 selected_page_title = st.sidebar.radio("Navigation", list(pages.keys()))
 current_page = pages[selected_page_title]
 
-# Sidebar Footer
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     '<div style="text-align:center;font-size:0.75rem;color:#4b5563">'
-    'Karnataka State Police Dept.<br>'
-    'Crime Intelligence Platform v1.0.0<br>'
-    'Powered by Streamlit & ML'
+    'Karnataka Emergency Services Command<br>'
+    'CrisisNexus AI Platform v1.1.0<br>'
+    'Multi-Agency Response Coordinator'
     '</div>',
     unsafe_allow_html=True
 )
@@ -318,9 +334,9 @@ st.sidebar.markdown(
 if current_page == "home":
     st.markdown(
         '<div class="hero-banner">'
-        '<h1 class="hero-title">CrimeNexus AI</h1>'
-        '<div class="hero-subtitle">AI-Powered Crime Intelligence & Analytical Platform</div>'
-        '<div class="hero-desc">An advanced decision support and intelligence analytics system engineered for the Karnataka State Police. CrimeNexus AI aggregates fragmented records, visualizes hotspots, predicts incident risk, detects anomalies, and maps criminal networks to enable proactive policing.</div>'
+        '<h1 class="hero-title">CrisisNexus AI</h1>'
+        '<div class="hero-subtitle">AI-Native Resource Allocation & Tactical Coordination Platform</div>'
+        '<div class="hero-desc">An advanced multi-agency operations orchestrator engineered to coordinate Ambulances, Police, Fire Brigades, and Disaster-Response teams in real-time. CrisisNexus AI forecasts incident urgency level, optimizes fleet deployments, identifies spatial-temporal demand surges, and connects field nodes into a single resilient command network.</div>'
         '</div>',
         unsafe_allow_html=True
     )
@@ -332,8 +348,8 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">📊</div>'
-            '<div class="feature-title">Advanced Analytics</div>'
-            '<div class="feature-desc">Interactive dashboard presenting historical trends, district distributions, and demographic metrics across Karnataka districts.</div>'
+            '<div class="feature-title">Multi-Agency Analytics</div>'
+            '<div class="feature-desc">Interactive dashboard tracking response times, workload balancing, hospital capacity margins, and incident distribution trends.</div>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -341,8 +357,8 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">📍</div>'
-            '<div class="feature-title">Hotspot Detection</div>'
-            '<div class="feature-desc">Geospatial crime mapping using high-fidelity Pydeck overlays to identify high-density clusters and crime points.</div>'
+            '<div class="feature-title">Geospatial Hotspots</div>'
+            '<div class="feature-desc">High-fidelity Pydeck spatial mapping overlays of active emergencies color-coded by agency and urgency profile.</div>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -350,8 +366,8 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">🧠</div>'
-            '<div class="feature-title">ML Risk Prediction</div>'
-            '<div class="feature-desc">Trained Random Forest classifier to predict crime risk severity (Low, Medium, High) with confidence scoring.</div>'
+            '<div class="feature-title">ML Urgency Forecaster</div>'
+            '<div class="feature-desc">Random Forest model trained to classify incident response urgency (Low, Medium, High, Critical) using active local metrics.</div>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -363,8 +379,8 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">🕸️</div>'
-            '<div class="feature-title">Criminal Network Analysis</div>'
-            '<div class="feature-desc">Link-analysis representing connections between suspects, cases, victims, and locations to isolate repeat offenders.</div>'
+            '<div class="feature-title">Dispatch Link Network</div>'
+            '<div class="feature-desc">Graph-theoretic link analysis connecting responding depots, dispatched resource units, and target incident nodes.</div>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -372,8 +388,8 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">🚨</div>'
-            '<div class="feature-title">Anomaly Detection</div>'
-            '<div class="feature-desc">Statistically monitors sudden spikes in localized crimes by comparing current frequencies with historical averages.</div>'
+            '<div class="feature-title">Emergency Surge Alerts</div>'
+            '<div class="feature-desc">Statistical detection of anomalous localized surges in incident rates, triggering preemptive staging recommendations.</div>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -381,97 +397,96 @@ if current_page == "home":
         st.markdown(
             '<div class="feature-card">'
             '<div class="feature-icon">📄</div>'
-            '<div class="feature-title">Intelligence Reports</div>'
-            '<div class="feature-desc">Generates automated executive briefings, modus operandi summaries, and strategic patrol recommendations.</div>'
+            '<div class="feature-title">Crisis Brief Generator</div>'
+            '<div class="feature-desc">Automated compilation of crisis action briefs, resource allocation spreadsheets, and ReportLab PDF documents.</div>'
             '</div>',
             unsafe_allow_html=True
         )
         
     st.markdown("---")
     
-    # System Status / Stats Summary
-    st.markdown("### 🔍 System Overview")
+    st.markdown("### 🔍 Joint Command Status")
     sc1, sc2, sc3, sc4 = st.columns(4)
     with sc1:
-        st.metric("Database Status", "Active 🟢", help="System connects to the data store")
+        st.metric("Database Status", "Active 🟢", help="Connection status to incidents and fleet catalogs")
     with sc2:
-        st.metric("Total Records Loaded", len(df_crime), help="Total records loaded from data/crime_data.csv")
+        st.metric("Historical Incidents Logged", len(df_emergency), help="Records in data/incidents.csv")
     with sc3:
-        st.metric("Model Status", "RF_Model v1.0" if risk_model is not None else "Inactive 🔴", help="State of pickled ML pipeline")
+        st.metric("Triage Model", "RF_Urgency v2.0" if urgency_model is not None else "Inactive 🔴", help="State of scikit-learn pipeline")
     with sc4:
-        st.metric("Districts Monitored", len(df_crime["district"].unique()), help="Count of monitored Karnataka districts")
+        st.metric("Active Sim Allocations", len(st.session_state["dispatched_logs"]), help="Dispatches registered in current session state")
 
 # ----------------- PAGE 2: DASHBOARD -----------------
 elif current_page == "dashboard":
-    st.title("📊 Crime Analytics Dashboard")
-    st.markdown("Monitor and analyze crime trends across various districts of Karnataka. Use the filters on the left to customize the charts.")
+    st.title("📊 Incident & Fleet Dashboard")
+    st.markdown("Monitor multi-agency crisis parameters and dispatch trends. Use the filters to slice data fields.")
     
-    # Sidebar Filters specific to Dashboard
     st.sidebar.markdown("### Filter Dashboard")
-    
-    # District filter
-    all_districts = sorted(df_crime["district"].unique())
+    all_districts = sorted(df_emergency["district"].unique())
     selected_districts = st.sidebar.multiselect("Select Districts", all_districts, default=all_districts)
     
-    # Crime Type filter
-    all_crimes = sorted(df_crime["crime_type"].unique())
-    selected_crimes = st.sidebar.multiselect("Select Crime Types", all_crimes, default=all_crimes)
+    all_types = sorted(df_emergency["incident_type"].unique())
+    selected_types = st.sidebar.multiselect("Select Incident Types", all_types, default=all_types)
     
-    # Date slider
-    min_date = df_crime["date"].min().to_pydatetime()
-    max_date = df_crime["date"].max().to_pydatetime()
+    min_date = df_emergency["datetime"].min().to_pydatetime()
+    max_date = df_emergency["datetime"].max().to_pydatetime()
     selected_date_range = st.sidebar.slider("Select Date Range", min_value=min_date, max_value=max_date, value=(min_date, max_date))
     
-    # Apply filters
-    filtered_df = df_crime[
-        (df_crime["district"].isin(selected_districts)) &
-        (df_crime["crime_type"].isin(selected_crimes)) &
-        (df_crime["date"] >= pd.Timestamp(selected_date_range[0])) &
-        (df_crime["date"] <= pd.Timestamp(selected_date_range[1]))
+    # Filter dataset
+    filtered_df = df_emergency[
+        (df_emergency["district"].isin(selected_districts)) &
+        (df_emergency["incident_type"].isin(selected_types)) &
+        (df_emergency["datetime"] >= pd.Timestamp(selected_date_range[0])) &
+        (df_emergency["datetime"] <= pd.Timestamp(selected_date_range[1]))
     ]
     
     if filtered_df.empty:
-        st.warning("No data matches the selected filters. Please expand your filter selection.")
+        st.warning("No incidents match the selected criteria. Please expand the sliders or filters.")
     else:
-        # Dynamic Metric Cards
-        total_crimes = len(filtered_df)
-        high_risk_crimes = len(filtered_df[filtered_df["risk_level"] == "High"])
-        num_districts_act = len(filtered_df["district"].unique())
-        num_crime_cat = len(filtered_df["crime_type"].unique())
+        # Load resources for summary metrics
+        if os.path.exists("data/resources.csv"):
+            df_res = pd.read_csv("data/resources.csv")
+            available_cnt = len(df_res[df_res["availability_status"] == "Available"])
+            total_fleet = len(df_res)
+        else:
+            available_cnt, total_fleet = 0, 0
+            
+        total_incidents = len(filtered_df)
+        critical_urgency_cnt = len(filtered_df[filtered_df["urgency_level"] == "Critical"])
+        high_urgency_cnt = len(filtered_df[filtered_df["urgency_level"] == "High"])
+        urgent_total = critical_urgency_cnt + high_urgency_cnt
         
         st.markdown(
             f"""
             <div class="metric-container">
                 <div class="metric-card">
-                    <div class="metric-title">Total Crimes</div>
-                    <div class="metric-val">{total_crimes}</div>
-                    <div class="metric-desc">Registered cases in timeframe</div>
+                    <div class="metric-title">Total Incidents</div>
+                    <div class="metric-val">{total_incidents}</div>
+                    <div class="metric-desc">Registered events in selected window</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-title">High-Risk Cases</div>
-                    <div class="metric-val" style="color: #ef4444;">{high_risk_crimes}</div>
-                    <div class="metric-desc">{((high_risk_crimes/total_crimes)*100):.1f}% of total crimes</div>
+                    <div class="metric-title">Critical & High Urgency</div>
+                    <div class="metric-val" style="color: #dc2626;">{urgent_total}</div>
+                    <div class="metric-desc">{((urgent_total/total_incidents)*100) if total_incidents>0 else 0:.1f}% of total load</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-title">Districts Active</div>
-                    <div class="metric-val" style="color: #10b981;">{num_districts_act}</div>
-                    <div class="metric-desc">Out of {len(all_districts)} total districts</div>
+                    <div class="metric-title">Available Fleet</div>
+                    <div class="metric-val" style="color: #16a34a;">{available_cnt}</div>
+                    <div class="metric-desc">{available_cnt} / {total_fleet} active vehicles online</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-title">Crime Categories</div>
-                    <div class="metric-val" style="color: #f59e0b;">{num_crime_cat}</div>
-                    <div class="metric-desc">Unique crime classifications</div>
+                    <div class="metric-title">Active Jurisdictions</div>
+                    <div class="metric-val" style="color: #d97706;">{len(filtered_df["district"].unique())}</div>
+                    <div class="metric-desc">Districts currently reporting emergencies</div>
                 </div>
             </div>
             """, 
             unsafe_allow_html=True
         )
         
-        # Plotly Grid (2x2)
         c1, c2 = st.columns(2)
-        
         with c1:
-            # 1. District-wise crime chart
+            # 1. District-wise incident distribution
             district_counts = filtered_df["district"].value_counts().reset_index()
             district_counts.columns = ["District", "Count"]
             fig_district = px.bar(
@@ -479,62 +494,60 @@ elif current_page == "dashboard":
                 x="Count", 
                 y="District", 
                 orientation="h",
-                title="Crime Count by District",
-                labels={"Count": "Number of Crimes", "District": "District"},
+                title="Emergency Incidents by District",
+                labels={"Count": "Number of Emergencies", "District": "District"},
                 color="Count",
-                color_continuous_scale="Viridis",
+                color_continuous_scale="Oranges",
                 template="plotly_dark"
             )
             fig_district.update_layout(yaxis={"categoryorder": "total ascending"}, height=350, margin=dict(l=20, r=20, t=40, b=20))
             st.plotly_chart(fig_district, use_container_width=True)
             
             # 2. Monthly Trend Chart
-            trend_df = filtered_df.groupby("year_month").size().reset_index(name="Count")
-            trend_df = trend_df.sort_values("year_month")
+            trend_df = filtered_df.groupby("year_month").size().reset_index(name="Count").sort_values("year_month")
             fig_trend = px.area(
                 trend_df,
                 x="year_month",
                 y="Count",
-                title="Monthly Crime Trend",
-                labels={"year_month": "Month", "Count": "Number of Crimes"},
+                title="Monthly Emergency Trends",
+                labels={"year_month": "Month", "Count": "Number of Incidents"},
                 template="plotly_dark",
-                color_discrete_sequence=["#3b82f6"]
+                color_discrete_sequence=["#f97316"]
             )
             fig_trend.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
             st.plotly_chart(fig_trend, use_container_width=True)
             
         with c2:
-            # 3. Crime-type distribution chart
-            crime_counts = filtered_df["crime_type"].value_counts().reset_index()
-            crime_counts.columns = ["Crime Type", "Count"]
-            fig_crime = px.pie(
-                crime_counts,
+            # 3. Incident Type Distribution
+            type_counts = filtered_df["incident_type"].value_counts().reset_index()
+            type_counts.columns = ["Incident Type", "Count"]
+            fig_type = px.pie(
+                type_counts,
                 values="Count",
-                names="Crime Type",
+                names="Incident Type",
                 hole=0.4,
-                title="Crime Type Distribution",
+                title="Crisis Distribution by Type",
                 template="plotly_dark",
-                color_discrete_sequence=px.colors.qualitative.Pastel
+                color_discrete_sequence=px.colors.sequential.Oranges_r
             )
-            fig_crime.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
-            st.plotly_chart(fig_crime, use_container_width=True)
+            fig_type.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
+            st.plotly_chart(fig_type, use_container_width=True)
             
-            # 4. Crime severity distribution by crime type
+            # 4. Severity by incident type
             fig_sev = px.histogram(
                 filtered_df,
-                x="crime_type",
-                color="severity",
-                title="Severity Distribution by Crime Type",
-                labels={"crime_type": "Crime Type", "severity": "Severity Level"},
+                x="incident_type",
+                color="reported_severity",
+                title="Reported Severity by Incident Type",
+                labels={"incident_type": "Incident Type", "reported_severity": "Severity Level"},
                 barmode="stack",
                 template="plotly_dark",
-                color_discrete_map={"Low": "#10b981", "Medium": "#f59e0b", "High": "#ef4444", "Critical": "#7c3aed"}
+                color_discrete_map={"Low": "#16a34a", "Medium": "#eab308", "High": "#d97706", "Critical": "#dc2626"}
             )
             fig_sev.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
             st.plotly_chart(fig_sev, use_container_width=True)
 
-        # Bottom section: Temporal Analysis (Time of Day)
-        st.markdown("### 🕒 Temporal Patterns")
+        st.markdown("### 🕒 Temporal Pattern Analytics")
         tc1, tc2 = st.columns([1, 2])
         with tc1:
             tod_counts = filtered_df["time_of_day"].value_counts().reset_index()
@@ -543,21 +556,20 @@ elif current_page == "dashboard":
                 tod_counts,
                 values="Count",
                 names="Time of Day",
-                title="Crime Occurrences by Time of Day",
+                title="Incidents by Time of Day",
                 template="plotly_dark",
                 color_discrete_map={"Morning": "#60a5fa", "Afternoon": "#f59e0b", "Evening": "#a5b4fc", "Night": "#1e1b4b"}
             )
             fig_tod.update_layout(height=300)
             st.plotly_chart(fig_tod, use_container_width=True)
         with tc2:
-            # Hourly trend
             hourly_counts = filtered_df.groupby("hour").size().reset_index(name="Count")
             fig_hour = px.line(
                 hourly_counts,
                 x="hour",
                 y="Count",
-                title="Hourly Crime Distribution (24-Hour Clock)",
-                labels={"hour": "Hour of Day", "Count": "Number of Crimes"},
+                title="Hourly Incident Frequency (24-Hour Cycle)",
+                labels={"hour": "Hour of Day", "Count": "Number of Incidents"},
                 template="plotly_dark",
                 markers=True
             )
@@ -567,94 +579,89 @@ elif current_page == "dashboard":
 # ----------------- PAGE 3: HOTSPOT MAP -----------------
 elif current_page == "map":
     st.title("📍 Interactive Hotspot Map")
-    st.markdown("Visualize localized incident coordinates across Karnataka. Filter map data using the sidebar options.")
+    st.markdown("Visualize localized incident coordinates and resource deployments. Filter map overlays below.")
     
-    # Sidebar Filters
     st.sidebar.markdown("### Map Filters")
-    map_district = st.sidebar.selectbox("Select District", ["All"] + sorted(list(df_crime["district"].unique())))
-    map_crime = st.sidebar.multiselect("Select Crime Types", sorted(list(df_crime["crime_type"].unique())), default=sorted(list(df_crime["crime_type"].unique())))
-    map_risk = st.sidebar.multiselect("Select Risk Levels", ["Low", "Medium", "High"], default=["Low", "Medium", "High"])
-    map_severity = st.sidebar.multiselect("Select Severity", ["Low", "Medium", "High", "Critical"], default=["Low", "Medium", "High", "Critical"])
+    map_district = st.sidebar.selectbox("Select District", ["All"] + sorted(list(df_emergency["district"].unique())))
+    map_type = st.sidebar.multiselect("Incident Types", sorted(list(df_emergency["incident_type"].unique())), default=sorted(list(df_emergency["incident_type"].unique())))
+    map_urgency = st.sidebar.multiselect("Urgency Levels", ["Low", "Medium", "High", "Critical"], default=["Low", "Medium", "High", "Critical"])
+    map_severity = st.sidebar.multiselect("Reported Severity", ["Low", "Medium", "High", "Critical"], default=["Low", "Medium", "High", "Critical"])
+    map_layer_style = st.sidebar.radio("Visualization Overlay", ["Agency Color Scatter", "Density Heatmap"])
     
-    map_layer_type = st.sidebar.radio("Map Visualization Style", ["Scatter Points", "Hexagon Heatmap"])
-    
-    # Filter dataset
-    map_df = df_crime.copy()
+    # Filter coordinates
+    map_df = df_emergency.copy()
     if map_district != "All":
         map_df = map_df[map_df["district"] == map_district]
-    
+        
     map_df = map_df[
-        (map_df["crime_type"].isin(map_crime)) &
-        (map_df["risk_level"].isin(map_risk)) &
-        (map_df["severity"].isin(map_severity))
+        (map_df["incident_type"].isin(map_type)) &
+        (map_df["urgency_level"].isin(map_urgency)) &
+        (map_df["reported_severity"].isin(map_severity))
     ]
     
     if map_df.empty:
-        st.warning("No data points available with the current filter selection.")
+        st.warning("No incident data matches current map selections.")
     else:
-        # Define coordinates for map center
         avg_lat = map_df["latitude"].mean()
         avg_lon = map_df["longitude"].mean()
         zoom_val = 11 if map_district != "All" else 7
         
-        # Color mapping for scatter plot
-        # Red: [239, 68, 68] (High), Orange: [245, 158, 11] (Medium), Green: [16, 185, 129] (Low)
-        def assign_color(row):
-            if row["risk_level"] == "High": return [239, 68, 68, 180]
-            elif row["risk_level"] == "Medium": return [245, 158, 11, 180]
-            else: return [16, 185, 129, 180]
+        # Color coding markers by primary agency
+        # Ambulance: Green, Fire Brigade: Red, Police: Blue, Disaster: Orange
+        def get_agency_color(row):
+            agency = row["primary_agency"]
+            if agency == "Fire Brigade": return [220, 38, 38, 200]
+            elif agency == "Ambulance": return [22, 163, 74, 200]
+            elif agency == "Police": return [37, 99, 235, 200]
+            else: return [249, 115, 22, 200] # Disaster Response
             
-        map_df["color"] = map_df.apply(assign_color, axis=1)
+        map_df["color"] = map_df.apply(get_agency_color, axis=1)
         
-        # Pydeck Layers
         layers = []
-        if map_layer_type == "Scatter Points":
+        if map_layer_style == "Agency Color Scatter":
             layers.append(
                 pdk.Layer(
                     "ScatterplotLayer",
                     data=map_df,
                     get_position="[longitude, latitude]",
                     get_color="color",
-                    get_radius=150 if map_district != "All" else 1000,
+                    get_radius=200 if map_district != "All" else 1200,
                     pickable=True,
-                    auto_highlight=True,
+                    auto_highlight=True
                 )
             )
-        else: # Hexagon Heatmap
+        else:
             layers.append(
                 pdk.Layer(
                     "HexagonLayer",
                     data=map_df,
                     get_position="[longitude, latitude]",
-                    radius=500 if map_district != "All" else 3000,
+                    radius=600 if map_district != "All" else 4000,
                     elevation_scale=50,
-                    elevation_range=[0, 1000],
+                    elevation_range=[0, 1500],
                     extruded=True,
                     coverage=1,
                     pickable=True
                 )
             )
             
-        # Tooltip content
         tooltip = {
-            "html": "<b>Case ID:</b> {case_id}<br/>"
-                    "<b>District:</b> {district}<br/>"
-                    "<b>Station:</b> {police_station}<br/>"
-                    "<b>Type:</b> {crime_type}<br/>"
-                    "<b>Modus Operandi:</b> {modus_operandi}<br/>"
-                    "<b>Severity:</b> {severity}<br/>"
-                    "<b>Risk Level:</b> {risk_level}",
-            "style": {"backgroundColor": "#1e293b", "color": "white"}
+            "html": "<b>Incident ID:</b> {incident_id}<br/>"
+                    "<b>Type:</b> {incident_type}<br/>"
+                    "<b>Agency Required:</b> {primary_agency}<br/>"
+                    "<b>Severity:</b> {reported_severity}<br/>"
+                    "<b>Urgency Level:</b> {urgency_level}<br/>"
+                    "<b>Status:</b> {status}",
+            "style": {"backgroundColor": "#0f172a", "color": "white"}
         }
         
-        # Render Deck
         r_deck = pdk.Deck(
             map_style="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
             initial_view_state=pdk.ViewState(
                 latitude=avg_lat,
                 longitude=avg_lon,
                 zoom=zoom_val,
-                pitch=50 if map_layer_type == "Hexagon Heatmap" else 0
+                pitch=50 if map_layer_style == "Density Heatmap" else 0
             ),
             layers=layers,
             tooltip=tooltip
@@ -662,538 +669,444 @@ elif current_page == "map":
         
         st.pydeck_chart(r_deck)
         
-        # Legend (only for Scatter points)
-        if map_layer_type == "Scatter Points":
+        if map_layer_style == "Agency Color Scatter":
             st.markdown(
                 """
                 <div style="display:flex; gap:20px; font-size:0.85rem; margin-top:10px; background:#1f2937; padding:10px 15px; border-radius:5px; width:fit-content; border:1px solid #374151">
                     <div style="display:flex; align-items:center; gap:5px">
-                        <span style="display:inline-block; width:12px; height:12px; background-color:#ef4444; border-radius:50%"></span>
-                        <span style="color:#f1f5f9;">High Risk</span>
+                        <span style="display:inline-block; width:12px; height:12px; background-color:#dc2626; border-radius:50%"></span>
+                        <span style="color:#f1f5f9;">Fire Brigade</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:5px">
-                        <span style="display:inline-block; width:12px; height:12px; background-color:#f59e0b; border-radius:50%"></span>
-                        <span style="color:#f1f5f9;">Medium Risk</span>
+                        <span style="display:inline-block; width:12px; height:12px; background-color:#12a04a; border-radius:50%"></span>
+                        <span style="color:#f1f5f9;">Ambulance</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:5px">
-                        <span style="display:inline-block; width:12px; height:12px; background-color:#10b981; border-radius:50%"></span>
-                        <span style="color:#f1f5f9;">Low Risk</span>
+                        <span style="display:inline-block; width:12px; height:12px; background-color:#2563eb; border-radius:50%"></span>
+                        <span style="color:#f1f5f9;">Police</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:5px">
+                        <span style="display:inline-block; width:12px; height:12px; background-color:#f97316; border-radius:50%"></span>
+                        <span style="color:#f1f5f9;">Disaster-Response</span>
                     </div>
                 </div>
                 """,
                 unsafe_allow_html=True
             )
             
-        # Display filtered data table
-        st.markdown("### 📋 Filtered Incidents Table")
+        st.markdown("### 📋 Filtered Operational Logs")
         st.dataframe(
-            map_df[["case_id", "date", "district", "police_station", "crime_type", "severity", "risk_level", "location_type"]],
+            map_df[["incident_id", "datetime", "district", "incident_type", "reported_severity", "urgency_level", "status", "primary_agency"]],
             use_container_width=True
         )
 
-# ----------------- PAGE 4: RISK PREDICTION -----------------
+# ----------------- PAGE 4: ML RESPONSE URGENCY -----------------
 elif current_page == "prediction":
-    st.title("🧠 Crime Risk Prediction Model (ML)")
-    st.markdown("Input crime incident parameters to predict case risk classification using our Random Forest ML pipeline.")
+    st.title("🧠 ML Response Urgency & Dispatch")
+    st.markdown("Predict crisis urgency level using the trained RandomForest model and simulate resource dispatches.")
     
-    if risk_model is None:
-        st.error("Prediction model is not trained. Check backend initialization.")
+    if urgency_model is None:
+        st.error("Urgency forecaster model is not trained. Check pipeline setup.")
     else:
-        # Standard layout: Left column inputs, right column results
         col_in, col_res = st.columns([1, 1])
         
-        # Prepopulate inputs or get unique options
-        districts_list = sorted(list(df_crime["district"].unique()))
-        crime_list = sorted(list(df_crime["crime_type"].unique()))
+        districts_list = sorted(list(df_emergency["district"].unique()))
+        incident_types_list = sorted(list(df_emergency["incident_type"].unique()))
         
         with col_in:
-            st.markdown("### 🖊️ Input Parameters")
+            st.markdown("### 🖊️ Input Emergency Incident Details")
+            p_district = st.selectbox("Select District", districts_list)
+            p_type = st.selectbox("Incident Type", incident_types_list)
+            p_severity = st.selectbox("Reported Severity (Caller-Provided)", ["Low", "Medium", "High", "Critical"])
             
-            p_district = st.selectbox("Select District", districts_list, index=0)
-            p_crime = st.selectbox("Select Crime Type", crime_list, index=0)
-            p_severity = st.selectbox("Select Severity Level", ["Low", "Medium", "High", "Critical"], index=1)
+            p_active = st.slider("Active Emergencies in Vicinity", 0, 10, 1)
             
-            p_prev_crimes = st.slider("Previous Crime Count of Suspect", 0, 20, 1)
-            
-            # Base density for district
-            base_density = int(df_crime[df_crime["district"] == p_district]["population_density"].mean())
+            base_density = int(districts_coords[p_district]["density"])
             p_density = st.slider("Population Density (people/sq km)", 100, 5000, base_density)
+            p_hour = st.slider("Reporting Hour (24-Hour format)", 0, 23, 14)
             
-            p_time = st.slider("Time of Day (Hour - 24h format)", 0, 23, 20)
-            
-            predict_btn = st.button("Generate Risk Assessment", type="primary")
+            predict_btn = st.button("Evaluate Threat Urgency", type="primary")
             
         with col_res:
-            st.markdown("### 🔍 Machine Learning Assessment")
+            st.markdown("### 🔍 Model Threat Triage")
             
             if predict_btn:
-                # Prepare single-row df
+                # Prepare single-row DF
                 input_df = pd.DataFrame([{
                     "district": p_district,
-                    "crime_type": p_crime,
-                    "severity": p_severity,
-                    "previous_crime_count": p_prev_crimes,
+                    "incident_type": p_type,
+                    "reported_severity": p_severity,
+                    "active_incidents_in_area": p_active,
                     "population_density": p_density,
-                    "hour": p_time
+                    "hour": p_hour
                 }])
                 
                 # Make prediction
-                # pipeline maps: 0 -> Low, 1 -> Medium, 2 -> High
-                pred_idx = risk_model.predict(input_df)[0]
-                pred_probs = risk_model.predict_proba(input_df)[0]
+                # 0 -> Low, 1 -> Medium, 2 -> High, 3 -> Critical
+                pred_idx = urgency_model.predict(input_df)[0]
+                pred_probs = urgency_model.predict_proba(input_df)[0]
                 
-                risk_labels = {0: "Low", 1: "Medium", 2: "High"}
-                predicted_risk = risk_labels[pred_idx]
+                urgency_labels = {0: "Low", 1: "Medium", 2: "High", 3: "Critical"}
+                predicted_urgency = urgency_labels[pred_idx]
                 confidence_score = pred_probs[pred_idx] * 100
                 
-                # Custom result alert
                 st.markdown(
                     f"""
-                    <div class="pred-box pred-{predicted_risk}">
-                        <h2 style="margin:0; font-family:'Outfit'">{predicted_risk.upper()} RISK DETECTED</h2>
-                        <div style="font-size:1.1rem; margin-top:5px">Model Confidence: <b>{confidence_score:.2f}%</b></div>
+                    <div class="pred-box pred-{predicted_urgency}">
+                        <h2 style="margin:0; font-family:'Outfit'">{predicted_urgency.upper()} URGENCY DETECTED</h2>
+                        <div style="font-size:1.1rem; margin-top:5px">Model Classifier Confidence: <b>{confidence_score:.2f}%</b></div>
                     </div>
                     """, 
                     unsafe_allow_html=True
                 )
                 
-                # Confidence breakdown chart
                 prob_df = pd.DataFrame({
-                    "Risk Level": ["Low", "Medium", "High"],
-                    "Probability": [pred_probs[0], pred_probs[1], pred_probs[2]]
+                    "Urgency Level": ["Low", "Medium", "High", "Critical"],
+                    "Probability": [pred_probs[0], pred_probs[1], pred_probs[2], pred_probs[3]]
                 })
                 
                 fig_probs = px.bar(
                     prob_df,
                     x="Probability",
-                    y="Risk Level",
+                    y="Urgency Level",
                     orientation="h",
-                    title="Model Confidence Distribution",
+                    title="Classifier Confidence Distribution",
                     template="plotly_dark",
-                    color="Risk Level",
-                    color_discrete_map={"Low": "#10b981", "Medium": "#f59e0b", "High": "#ef4444"}
+                    color="Urgency Level",
+                    color_discrete_map={"Low": "#16a34a", "Medium": "#eab308", "High": "#d97706", "Critical": "#dc2626"}
                 )
                 fig_probs.update_layout(xaxis_range=[0, 1], height=240, showlegend=False)
                 st.plotly_chart(fig_probs, use_container_width=True)
-                
             else:
-                st.info("Input incident details and click 'Generate Risk Assessment' to view predictions.")
+                st.info("Input incident details and click 'Evaluate Threat Urgency' to execute prediction.")
 
-        # ---- EXPLAINABLE AI + PATROL RECOMMENDATION (renders below both columns after prediction) ----
-        if predict_btn and risk_model is not None:
+        # Display XAI and Allocation recommendation below
+        if predict_btn:
             st.markdown("---")
-
-            xai_col, patrol_col = st.columns(2)
-
-            # ---- EXPLAINABLE AI ----
+            xai_col, alloc_col = st.columns(2)
+            
             with xai_col:
-                st.markdown("### 🔬 Explainable AI — Why this risk?")
-
-                # Build factor rows: (label, value_text, impact_level)
-                def _impact_bar(level):
-                    """Return a coloured HTML pill showing impact level."""
-                    colour = {"High": "#ef4444", "Medium": "#f59e0b", "Low": "#10b981"}[level]
-                    return (f'<span style="background:{colour};color:#fff;font-size:0.75rem;'
-                            f'padding:2px 10px;border-radius:999px;font-weight:600">{level} Impact</span>')
-
-                # --- Crime Type ---
-                high_crimes = ["Homicide", "Drug Trafficking", "Robbery"]
-                med_crimes  = ["Burglary", "Assault"]
-                if p_crime in high_crimes:
-                    ct_impact, ct_note = "High", f"{p_crime} is classified as a serious offence with elevated threat potential."
-                elif p_crime in med_crimes:
-                    ct_impact, ct_note = "Medium", f"{p_crime} carries moderate criminality indicators."
+                st.markdown("### 🔬 Explainable AI Triage Factors")
+                
+                def _impact_badge(level):
+                    colour = {"High": "#dc2626", "Medium": "#d97706", "Low": "#16a34a"}[level]
+                    return f'<span style="background:{colour};color:#fff;font-size:0.75rem;padding:2px 10px;border-radius:999px;font-weight:600">{level} Impact</span>'
+                
+                # Dynamic factors calculation
+                # 1. Incident Type
+                crit_types = ["Natural Disaster", "Hazmat Leak"]
+                med_types = ["Fire Outbreak", "Civil Unrest"]
+                if p_type in crit_types:
+                    ct_impact, ct_note = "High", f"{p_type} poses systemic hazard vectors to population clusters."
+                elif p_type in med_types:
+                    ct_impact, ct_note = "Medium", f"{p_type} represents isolated threat vectors requiring fast response."
                 else:
-                    ct_impact, ct_note = "Low", f"{p_crime} is a lower-severity offence category."
-
-                # --- Severity ---
-                sev_map = {"Critical": "High", "High": "High", "Medium": "Medium", "Low": "Low"}
-                sev_impact = sev_map[p_severity]
-                sev_note = (
-                    "Critical/High severity indicates life-threatening or property-significant outcomes."
-                    if sev_impact == "High" else
-                    "Medium severity — incident requires monitoring but not immediate escalation."
-                    if sev_impact == "Medium" else
-                    "Low severity — minor incident with limited systemic risk."
-                )
-
-                # --- Previous crime count ---
-                if p_prev_crimes >= 8:
-                    pc_impact, pc_note = "High", f"Suspect has {p_prev_crimes} prior offences — confirmed repeat offender profile."
-                elif p_prev_crimes >= 3:
-                    pc_impact, pc_note = "Medium", f"Suspect has {p_prev_crimes} prior offences — prior criminal history noted."
+                    ct_impact, ct_note = "Low", f"{p_type} represents low-risk medical or safety profiles."
+                    
+                # 2. Severity
+                sev_impact = "High" if p_severity in ["Critical", "High"] else ("Medium" if p_severity == "Medium" else "Low")
+                sev_note = f"Caller-provided reported severity is {p_severity.upper()}."
+                
+                # 3. Active Incidents load
+                load_impact = "High" if p_active >= 5 else ("Medium" if p_active >= 2 else "Low")
+                load_note = f"Command load indicator: {p_active} active incidents in sector limits."
+                
+                # 4. Density
+                dens_impact = "High" if p_density >= 3000 else ("Medium" if p_density >= 1000 else "Low")
+                dens_note = f"Urban zone density of {p_density}/sq km affects evacuation speed."
+                
+                # 5. Hour
+                if p_hour >= 22 or p_hour <= 4:
+                    hr_impact, hr_note = "High", "Reporting hour falls inside nighttime shift (reduced site visibility)."
+                elif (8 <= p_hour <= 10) or (17 <= p_hour <= 21):
+                    hr_impact, hr_note = "Medium", "Hour falls in transit rush-hour (increased delay bottlenecks)."
                 else:
-                    pc_impact, pc_note = "Low", f"Suspect has {p_prev_crimes} prior offence(s) — limited prior history."
-
-                # --- Population density ---
-                if p_density >= 3000:
-                    pd_impact, pd_note = "High", f"Density {p_density}/sq km — high-urban zone with elevated escape/crowd risk."
-                elif p_density >= 1000:
-                    pd_impact, pd_note = "Medium", f"Density {p_density}/sq km — semi-urban area, moderate contextual risk."
-                else:
-                    pd_impact, pd_note = "Low", f"Density {p_density}/sq km — low-density area, reduced environmental risk."
-
-                # --- Time of day ---
-                if p_time >= 22 or p_time <= 4:
-                    tod_impact, tod_note = "High", f"Hour {p_time:02d}:00 falls in late-night window (22:00–04:00) — high-risk period."
-                elif 17 <= p_time < 22:
-                    tod_impact, tod_note = "Medium", f"Hour {p_time:02d}:00 is evening hours — moderate risk period."
-                else:
-                    tod_impact, tod_note = "Low", f"Hour {p_time:02d}:00 is daytime — lower risk temporal window."
-
-                # --- District crime history ---
-                district_crime_count = len(df_crime[df_crime["district"] == p_district])
-                total_crimes_global  = len(df_crime)
-                dist_pct = (district_crime_count / total_crimes_global) * 100
-                if dist_pct >= 15:
-                    dh_impact, dh_note = "High", f"{p_district} accounts for {dist_pct:.1f}% of all registered cases — high-activity district."
-                elif dist_pct >= 8:
-                    dh_impact, dh_note = "Medium", f"{p_district} accounts for {dist_pct:.1f}% of all cases — moderate-activity district."
-                else:
-                    dh_impact, dh_note = "Low", f"{p_district} accounts for {dist_pct:.1f}% of all cases — lower-activity district."
-
-                factors_xai = [
-                    ("🔫 Crime Type",            ct_impact,  ct_note),
-                    ("⚠️ Incident Severity",    sev_impact, sev_note),
-                    ("🕵️ Prior Crime Count",     pc_impact,  pc_note),
-                    ("🏙️ Population Density",   pd_impact,  pd_note),
-                    ("🕐 Time of Day",           tod_impact, tod_note),
-                    ("📍 District Crime History", dh_impact,  dh_note),
+                    hr_impact, hr_note = "Low", "Daytime incident reporting hours."
+                    
+                factors = [
+                    ("🚨 Incident Type", ct_impact, ct_note),
+                    ("⚠️ Reported Severity", sev_impact, sev_note),
+                    ("⚙️ Operational Load", load_impact, load_note),
+                    ("🏙️ Population Density", dens_impact, dens_note),
+                    ("🕐 Reporting Hour", hr_impact, hr_note)
                 ]
-
-                # Render as styled cards
-                for label, impact, note in factors_xai:
-                    bar_html = _impact_bar(impact)
+                
+                for label, impact, note in factors:
                     st.markdown(
                         f"""
-                        <div style="background:#1e293b;border:1px solid #334155;border-radius:8px;
-                                    padding:12px 15px;margin-bottom:10px;">
+                        <div style="background:#1e293b;border:1px solid #334155;border-radius:8px;padding:12px 15px;margin-bottom:10px;">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                                 <span style="font-weight:600;color:#f1f5f9;font-size:0.9rem;">{label}</span>
-                                {bar_html}
+                                {_impact_badge(impact)}
                             </div>
                             <div style="color:#94a3b8;font-size:0.82rem;line-height:1.4;">{note}</div>
                         </div>
                         """,
                         unsafe_allow_html=True
                     )
-
-            # ---- PATROL RECOMMENDATION ----
-            with patrol_col:
-                st.markdown("### 🚔 Patrol Recommendation")
-
-                if predicted_risk == "Low":
-                    patrol_color  = "#10b981"
-                    patrol_icon   = "🟢"
-                    patrol_header = "Standard Monitoring Protocol"
-                    patrol_items  = [
-                        "Maintain regular scheduled patrols in the area.",
-                        "Conduct routine checks at key public locations.",
-                        "Log and monitor any suspicious activity reports.",
-                        "Ensure first-responder readiness at the nearest station.",
-                        "Continue community engagement and awareness drives.",
-                    ]
-                    patrol_summary = (f"The assessed risk level for this incident profile is LOW. "
-                                      f"Standard patrol cadence is sufficient. No immediate escalation required.")
-
-                elif predicted_risk == "Medium":
-                    patrol_color  = "#f59e0b"
-                    patrol_icon   = "🟡"
-                    patrol_header = "Heightened Vigilance Protocol"
-                    patrol_items  = [
-                        "Increase patrol frequency in the flagged zone during evening hours.",
-                        "Deploy plainclothes officers for preventive surveillance.",
-                        "Cross-check suspect profiles against active watch lists.",
-                        "Alert nearest rapid response unit for standby readiness.",
-                        "Coordinate with local informant networks for early intelligence.",
-                        "Assign a dedicated sub-inspector for district-level coordination.",
-                    ]
-                    patrol_summary = (f"The assessed risk level is MEDIUM. Preventive action is advised. "
-                                      f"Increase patrol density and conduct proactive suspect tracking.")
-
-                else:  # High
-                    patrol_color  = "#ef4444"
-                    patrol_icon   = "🔴"
-                    patrol_header = "Critical Response Deployment"
-                    patrol_items  = [
-                        "Deploy additional armed patrol units to the hotspot zone immediately.",
-                        "Activate targeted surveillance and CCTV monitoring.",
-                        "Establish a dedicated rapid response team on active standby.",
-                        "Issue a district-wide alert to all field officers.",
-                        "Initiate suspect identification and apprehension protocols.",
-                        "Coordinate with the DSP office for inter-division task force support.",
-                        "Implement access restrictions in identified high-risk location types.",
-                    ]
-                    patrol_summary = (f"The assessed risk level is HIGH. Immediate tactical escalation is required. "
-                                      f"All rapid response resources should be placed on active readiness.")
-
-                # Render recommendation card
-                st.markdown(
-                    f"""
-                    <div style="background:#0f172a;border:2px solid {patrol_color};
-                                border-radius:10px;padding:18px 20px;margin-bottom:12px;">
-                        <div style="font-size:1.1rem;font-weight:700;color:{patrol_color};margin-bottom:8px;">
-                            {patrol_icon}&nbsp; {patrol_header}
-                        </div>
-                        <div style="color:#cbd5e1;font-size:0.85rem;line-height:1.5;">
-                            {patrol_summary}
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
+            
+            with alloc_col:
+                st.markdown("### 🚑 Resource Allocation Recommendation")
+                
+                # Run the allocation engine
+                lat = districts_coords[p_district]["lat"]
+                lon = districts_coords[p_district]["lon"]
+                
+                # Assign a unique incident ID for simulation
+                sim_inc_id = f"INC-SIM-{random.randint(1000, 9999)}"
+                
+                alloc_res = allocate_resources(
+                    incident_id=sim_inc_id,
+                    incident_type=p_type,
+                    lat=lat,
+                    lon=lon,
+                    urgency_level=predicted_urgency,
+                    reported_severity=p_severity
                 )
-
-                st.markdown("**📋 Recommended Actions:**")
-                for item in patrol_items:
+                
+                if alloc_res.get("allocated"):
+                    st.session_state["dispatched_logs"].append({
+                        "incident_id": sim_inc_id,
+                        "incident_type": p_type,
+                        "urgency": predicted_urgency,
+                        "resource_id": alloc_res["selected_resource_ids"][0],
+                        "resource_type": alloc_res["resource_type"],
+                        "agency": alloc_res["responding_agencies"][0],
+                        "response_time": alloc_res["estimated_response_time"],
+                        "distance": alloc_res["distance_km"],
+                        "hospital": alloc_res.get("hospital_assigned"),
+                        "explanation": alloc_res["explanation"]
+                    })
+                    
                     st.markdown(
-                        f'<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;">'
-                        f'<span style="color:{patrol_color};font-size:1rem;flex-shrink:0;">▶</span>'
-                        f'<span style="color:#1e293b;font-size:0.88rem;font-weight:500;">{item}</span></div>',
+                        f"""
+                        <div style="background:#0f172a;border:2px solid #16a34a;border-radius:10px;padding:18px 20px;margin-bottom:12px;">
+                            <div style="font-size:1.1rem;font-weight:700;color:#16a34a;margin-bottom:8px;">
+                                ✅ Allocation Recommendation: DISPATCHED
+                            </div>
+                            <div style="color:#cbd5e1;font-size:0.85rem;line-height:1.5;">
+                                Assigned <b>{alloc_res['selected_resource_ids'][0]} ({alloc_res['resource_type']})</b>. <br>
+                                Estimated travel distance: <b>{alloc_res['distance_km']} km</b>. <br>
+                                Response travel time estimate: <b>{alloc_res['estimated_response_time']} minutes</b>.<br>
+                                <i>Allocation Score: {alloc_res['allocation_score']}</i>
+                            </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+                    
+                    st.success(f"📟 {alloc_res['explanation']}")
+                    if alloc_res.get("warning"):
+                        st.warning(f"⚠️ Warning: {alloc_res['warning']}")
+                else:
+                    st.markdown(
+                        f"""
+                        <div style="background:#0f172a;border:2px solid #dc2626;border-radius:10px;padding:18px 20px;margin-bottom:12px;">
+                            <div style="font-size:1.1rem;font-weight:700;color:#dc2626;margin-bottom:8px;">
+                                ❌ Dispatch Failed: Resource Shortage
+                            </div>
+                            <div style="color:#cbd5e1;font-size:0.85rem;line-height:1.5;">
+                                {alloc_res.get('warning') or alloc_res.get('error')}
+                            </div>
+                        </div>
+                        """,
                         unsafe_allow_html=True
                     )
 
 # ----------------- PAGE 5: NETWORK ANALYSIS -----------------
 elif current_page == "network":
-    st.title("🕸️ Criminal Network Analysis")
-    st.markdown("Examine relationships between suspects, victims, cases, and locations. Isolate repeat offenders and explore crime rings.")
+    st.title("🕸️ Multi-Agency Dispatch Network")
+    st.markdown("Analyze topological relationships between Responding Agency Depots, active Dispatched Fleet Units, and Emergency Incidents.")
     
-    # We will build a network using NetworkX and render it in Plotly.
-    # To keep it readable, let's provide options:
-    net_mode = st.radio("Graph Focus Mode", ["Repeat Suspect Focus", "Single Suspect Search", "Case Connectivity View"])
+    net_mode = st.radio("Focus Map Style", ["Active Dispatches", "Depot Node Structure", "Simulated Incidents Network"])
     
-    # Pool of repeat suspects for quick search
-    # Let's count cases per suspect
-    suspect_counts = df_crime["suspect_id"].value_counts()
-    repeat_suspects_list = suspect_counts[suspect_counts > 1].index.tolist()
-    
-    if net_mode == "Repeat Suspect Focus":
-        st.markdown("### 🕵️ Repeat Suspect Relationships")
-        st.write("Displaying connections for suspects with multiple offenses (limited to top 10 repeat offenders to prevent visual clutter).")
+    # Load resources
+    if os.path.exists("data/resources.csv"):
+        df_res = pd.read_csv("data/resources.csv")
+    else:
+        df_res = pd.DataFrame()
         
-        # Get cases for top 10 repeat suspects
-        top_repeats = suspect_counts.head(10).index.tolist()
-        net_df = df_crime[df_crime["suspect_id"].isin(top_repeats)]
+    if df_res.empty:
+        st.warning("No resource fleet database exists. Generate data first.")
+    else:
+        # Build NetworkX Graph
+        G = nx.Graph()
         
-    elif net_mode == "Single Suspect Search":
-        st.markdown("### 🔍 Select Suspect Network")
-        search_suspect = st.selectbox("Choose Suspect Profile", sorted(df_crime["suspect_id"].unique()))
-        net_df = df_crime[df_crime["suspect_id"] == search_suspect]
-        
-    else: # Case Connectivity View
-        st.markdown("### 📂 Choose Case Network")
-        search_case = st.selectbox("Choose Case ID", sorted(df_crime["case_id"].unique()))
-        # Get suspect in that case
-        susp_id = df_crime[df_crime["case_id"] == search_case]["suspect_id"].values[0]
-        # Get all cases this suspect is connected to
-        net_df = df_crime[df_crime["suspect_id"] == susp_id]
-        
-    # Build NetworkX Graph
-    G = nx.Graph()
-    
-    for idx, row in net_df.iterrows():
-        case = row["case_id"]
-        suspect = row["suspect_id"]
-        victim = row["victim_id"]
-        location = f"{row['district']} ({row['police_station']})"
-        
-        # Add Nodes with attributes
-        G.add_node(suspect, type="Suspect", name=suspect)
-        G.add_node(case, type="Case", name=case, label=f"Case: {row['crime_type']}")
-        G.add_node(victim, type="Victim", name=victim)
-        G.add_node(location, type="Location", name=location)
-        
-        # Add edges
-        G.add_edge(suspect, case, relation="committed")
-        G.add_edge(case, victim, relation="targeted")
-        G.add_edge(case, location, relation="occurred_at")
-        
-    # Run spring layout
-    pos = nx.spring_layout(G, k=0.4, seed=42)
-    
-    # Separate nodes by type for visual rendering
-    edge_x = []
-    edge_y = []
-    for edge in G.edges():
-        x0, y0 = pos[edge[0]]
-        x1, y1 = pos[edge[1]]
-        edge_x.extend([x0, x1, None])
-        edge_y.extend([y0, y1, None])
-        
-    edge_trace = go.Scatter(
-        x=edge_x, y=edge_y,
-        line=dict(width=1, color='#4b5563'),
-        hoverinfo='none',
-        mode='lines'
-    )
-    
-    # Create Node traces for different types
-    node_types = ["Suspect", "Case", "Victim", "Location"]
-    colors = {
-        "Suspect": "#ef4444",   # Red
-        "Case": "#f59e0b",      # Yellow
-        "Victim": "#10b981",    # Green
-        "Location": "#8b5cf6"  # Purple
-    }
-    sizes = {
-        "Suspect": 15,
-        "Case": 12,
-        "Victim": 10,
-        "Location": 14
-    }
-    
-    node_traces = []
-    
-    for nt in node_types:
-        nodes_x = []
-        nodes_y = []
-        node_text = []
-        
-        for node in G.nodes():
-            if G.nodes[node]["type"] == nt:
-                x, y = pos[node]
-                nodes_x.append(x)
-                nodes_y.append(y)
+        # We will filter resources by status to prevent node clutter
+        if net_mode == "Active Dispatches":
+            # Focus on Dispatched resources
+            res_subset = df_res[df_res["availability_status"] == "Dispatched"]
+            st.write(f"Displaying {len(res_subset)} active resource dispatches linking depots to target incident nodes.")
+        elif net_mode == "Depot Node Structure":
+            # Sample of available resources
+            res_subset = df_res.head(40)
+            st.write("Displaying depot structural organization showing fleet attachment hierarchies.")
+        else:
+            # Show simulated dispatches from session state
+            sim_logs = st.session_state["dispatched_logs"]
+            st.write(f"Displaying {len(sim_logs)} simulated dispatches registered in current session state.")
+            
+        if net_mode == "Simulated Incidents Network":
+            for log in st.session_state["dispatched_logs"]:
+                inc_node = f"Incident: {log['incident_type']} ({log['incident_id']})"
+                res_node = f"Resource: {log['resource_id']}"
+                dep_node = f"Depot: {log['agency']} HQ"
                 
-                # Check if repeat offender
-                if nt == "Suspect":
-                    num_crimes = len(df_crime[df_crime["suspect_id"] == node])
-                    node_text.append(f"Suspect: {node}<br/>Registered offenses: {num_crimes}")
-                elif nt == "Case":
-                    case_details = net_df[net_df["case_id"] == node].iloc[0]
-                    node_text.append(f"Case: {node}<br/>Type: {case_details['crime_type']}<br/>Severity: {case_details['severity']}<br/>MO: {case_details['modus_operandi']}")
-                elif nt == "Victim":
-                    node_text.append(f"Victim: {node}")
-                else:
-                    node_text.append(f"Location: {node}")
+                G.add_node(inc_node, type="Incident", label=log["incident_type"])
+                G.add_node(res_node, type="Resource", label=log["resource_type"])
+                G.add_node(dep_node, type="Depot", label=log["agency"])
+                
+                G.add_edge(dep_node, res_node, relation="allocates")
+                G.add_edge(res_node, inc_node, relation="responded")
+        else:
+            for idx, row in res_subset.iterrows():
+                depot = row["depot"]
+                res = f"Unit: {row['resource_id']}"
+                agency = row["agency"]
+                
+                G.add_node(depot, type="Depot", label=agency)
+                G.add_node(res, type="Resource", label=row["resource_type"])
+                G.add_edge(depot, res, relation="hosts")
+                
+                if row["availability_status"] == "Dispatched" and not pd.isna(row["current_incident_id"]):
+                    inc = f"Incident: {row['current_incident_id']}"
+                    G.add_node(inc, type="Incident", label="Active Dispatch")
+                    G.add_edge(res, inc, relation="dispatched_to")
                     
-        # Apply larger size for repeat offenders
-        node_size_list = []
-        for node in G.nodes():
-            if G.nodes[node]["type"] == nt:
-                if nt == "Suspect":
-                    num_crimes = len(df_crime[df_crime["suspect_id"] == node])
-                    node_size_list.append(sizes[nt] + (num_crimes * 2))
-                else:
-                    node_size_list.append(sizes[nt])
-                    
-        trace = go.Scatter(
-            x=nodes_x, y=nodes_y,
-            mode='markers+text',
-            hoverinfo='text',
-            text=[node for node in G.nodes() if G.nodes[node]["type"] == nt],
-            textposition="bottom center",
-            hovertext=node_text,
-            name=nt,
-            marker=dict(
-                showscale=False,
-                color=colors[nt],
-                size=node_size_list,
-                line=dict(width=2, color='white')
+        if len(G.nodes) == 0:
+            st.info("No active dispatch connections to visualize in this focus mode.")
+        else:
+            pos = nx.spring_layout(G, k=0.4, seed=42)
+            
+            # Edges
+            edge_x = []
+            edge_y = []
+            for edge in G.edges():
+                x0, y0 = pos[edge[0]]
+                x1, y1 = pos[edge[1]]
+                edge_x.extend([x0, x1, None])
+                edge_y.extend([y0, y1, None])
+                
+            edge_trace = go.Scatter(
+                x=edge_x, y=edge_y,
+                line=dict(width=1, color='#4b5563'),
+                hoverinfo='none',
+                mode='lines'
             )
-        )
-        node_traces.append(trace)
-        
-    # Render network in Plotly
-    fig_net = go.Figure(
-        data=[edge_trace] + node_traces,
-        layout=go.Layout(
-            showlegend=True,
-            hovermode='closest',
-            margin=dict(b=20, l=5, r=5, t=40),
-            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            template="plotly_dark",
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
-        )
-    )
-    fig_net.update_layout(
-        title=dict(
-            text="Link-Analysis Criminal Relationship Network",
-            font=dict(size=16)
-        )
-    )
-    
-    st.plotly_chart(fig_net, use_container_width=True)
-    
-    # Legend Explanation
-    st.markdown(
-        """
-        > [!NOTE]
-        > **Suspect node sizes** scale based on their total offenses in the system database. Large red nodes highlight prominent repeat offenders.
-        """
-    )
-    
-    # Detail analysis table for selected elements
-    st.markdown("### 📋 Network Connections Data")
-    st.dataframe(net_df[["case_id", "crime_type", "suspect_id", "victim_id", "district", "police_station", "severity"]], use_container_width=True)
+            
+            node_types = ["Depot", "Resource", "Incident"]
+            colors = {
+                "Depot": "#2563eb",      # Blue
+                "Resource": "#16a34a",   # Green
+                "Incident": "#dc2626"    # Red
+            }
+            sizes = {
+                "Depot": 15,
+                "Resource": 10,
+                "Incident": 14
+            }
+            
+            node_traces = []
+            for nt in node_types:
+                nodes_x = []
+                nodes_y = []
+                node_text = []
+                
+                for node in G.nodes():
+                    if G.nodes[node]["type"] == nt:
+                        x, y = pos[node]
+                        nodes_x.append(x)
+                        nodes_y.append(y)
+                        node_text.append(f"Node: {node}<br>Classification: {G.nodes[node]['type']}<br>Details: {G.nodes[node]['label']}")
+                        
+                trace = go.Scatter(
+                    x=nodes_x, y=nodes_y,
+                    mode='markers',
+                    hoverinfo='text',
+                    hovertext=node_text,
+                    name=nt,
+                    marker=dict(
+                        color=colors[nt],
+                        size=sizes[nt],
+                        line=dict(width=2, color='white')
+                    )
+                )
+                node_traces.append(trace)
+                
+            fig_net = go.Figure(
+                data=[edge_trace] + node_traces,
+                layout=go.Layout(
+                    showlegend=True,
+                    hovermode='closest',
+                    margin=dict(b=20, l=5, r=5, t=40),
+                    xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                    yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                    template="plotly_dark",
+                    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+                )
+            )
+            fig_net.update_layout(title="Crisis Dispatch Link Relationship Network")
+            st.plotly_chart(fig_net, use_container_width=True)
+            
+            st.markdown("### 📋 Responding Fleet Registry Overview")
+            st.dataframe(df_res[["resource_id", "resource_type", "agency", "depot", "availability_status", "capabilities", "current_incident_id"]], use_container_width=True)
 
 # ----------------- PAGE 6: ANOMALY ALERT -----------------
 elif current_page == "anomaly":
-    st.title("🚨 Anomaly & Spikes Alert System")
-    st.markdown("Our engine monitors sudden spikes in localized crime by comparing recent crime frequency against historical baselines.")
+    st.title("🚨 Emergency Surge Alerts")
+    st.markdown("Monitors sudden spikes in regional emergencies. Reallocates resources dynamically to minimize delay bottlenecks.")
     
-    # We will split data into Historical (first 10 months) and Current (last 2 months)
-    # The start_date generated was 365 days ago.
-    latest_date = df_crime["date"].max()
-    historical_cutoff = latest_date - timedelta(days=60)
+    # Historical cutoff (last 60 days)
+    latest_date = df_emergency["datetime"].max()
+    hist_cutoff = latest_date - timedelta(days=60)
     
-    hist_df = df_crime[df_crime["date"] < historical_cutoff]
-    curr_df = df_crime[df_crime["date"] >= historical_cutoff]
+    hist_df = df_emergency[df_emergency["datetime"] < hist_cutoff]
+    curr_df = df_emergency[df_emergency["datetime"] >= hist_cutoff]
     
-    # Number of months in historical and current periods
     num_hist_months = 10.0
     num_curr_months = 2.0
     
-    # Group by district and crime_type to calculate counts
-    hist_counts = hist_df.groupby(["district", "crime_type"]).size().reset_index(name="hist_count")
-    curr_counts = curr_df.groupby(["district", "crime_type"]).size().reset_index(name="curr_count")
+    hist_counts = hist_df.groupby(["district", "incident_type"]).size().reset_index(name="hist_count")
+    curr_counts = curr_df.groupby(["district", "incident_type"]).size().reset_index(name="curr_count")
     
-    # Merge counts
-    anomaly_df = pd.merge(hist_counts, curr_counts, on=["district", "crime_type"], how="outer").fillna(0)
-    
-    # Calculate monthly averages
+    anomaly_df = pd.merge(hist_counts, curr_counts, on=["district", "incident_type"], how="outer").fillna(0)
     anomaly_df["hist_avg_monthly"] = anomaly_df["hist_count"] / num_hist_months
     anomaly_df["curr_avg_monthly"] = anomaly_df["curr_count"] / num_curr_months
     
-    # Compute Anomaly Ratio (Current Month Avg / Hist Month Avg)
-    # Avoid division by zero
     anomaly_df["anomaly_ratio"] = anomaly_df.apply(
         lambda r: r["curr_avg_monthly"] / r["hist_avg_monthly"] if r["hist_avg_monthly"] > 0 
         else (r["curr_avg_monthly"] * 2.0 if r["curr_avg_monthly"] > 0 else 0),
         axis=1
     )
     
-    # Filter anomalies: Ratio > 1.5 and Current count is significant (>= 3 cases in last 2 months)
+    # Filter surge incidents
     anomalies = anomaly_df[
         (anomaly_df["anomaly_ratio"] >= 1.5) & 
         (anomaly_df["curr_count"] >= 3)
     ].sort_values("anomaly_ratio", ascending=False)
     
     col_al, col_cht = st.columns([1, 1])
-    
     with col_al:
-        st.markdown("### 🔔 Active Intelligence Alerts")
-        
+        st.markdown("### 🔔 Active Incident Surge Warnings")
         if anomalies.empty:
-            st.success("🟢 No critical crime spikes detected across districts. Crime frequencies are within normal statistical variance.")
+            st.success("🟢 Emergency indicators stable. All localized incident rates are within normal variance margins.")
         else:
             for idx, row in anomalies.iterrows():
                 dist = row["district"]
-                crime = row["crime_type"]
+                inc_t = row["incident_type"]
                 ratio = row["anomaly_ratio"]
                 curr_c = row["curr_count"]
                 hist_avg = row["hist_avg_monthly"]
                 
-                # Check status class (Critical vs Warning)
                 if ratio >= 2.2:
                     st.markdown(
                         f"""
                         <div class="alert-card">
-                            <div class="alert-title">🚨 CRITICAL SPIKE: {crime.upper()} in {dist}</div>
+                            <div class="alert-title">🚨 CRITICAL SURGE: {inc_t.upper()} in {dist}</div>
                             <div class="alert-desc">
-                                Registered cases surged to <b>{curr_c} cases</b> in the last 60 days (avg <b>{(curr_c/2.0):.1f}/mo</b>) 
-                                compared to the historical monthly average of <b>{hist_avg:.1f}/mo</b>. 
-                                <br><b>Anomalous multiplier: {ratio:.1f}x</b>. Recommend increased night patrols.
+                                Incidents scaled to <b>{curr_c} cases</b> recently (avg <b>{(curr_c/2.0):.1f}/mo</b>) 
+                                vs historical monthly baseline of <b>{hist_avg:.1f}/mo</b>. 
+                                <br><b>Surge Multiplier: {ratio:.1f}x</b>. Recommend pre-staging extra responding units.
                             </div>
                         </div>
                         """,
@@ -1203,177 +1116,153 @@ elif current_page == "anomaly":
                     st.markdown(
                         f"""
                         <div class="alert-card-warning">
-                            <div class="alert-title">⚠️ WARNING: {crime.upper()} in {dist}</div>
+                            <div class="alert-title">⚠️ WARNING: {inc_t.upper()} in {dist}</div>
                             <div class="alert-desc">
-                                Cases show an upward trend of <b>{curr_c} cases</b> in the last 60 days (avg <b>{(curr_c/2.0):.1f}/mo</b>) 
-                                vs historical monthly average of <b>{hist_avg:.1f}/mo</b>. 
-                                <br><b>Anomalous multiplier: {ratio:.1f}x</b>. Local division advised to audit modus operandi.
+                                Upward trend of <b>{curr_c} cases</b> recently (avg <b>{(curr_c/2.0):.1f}/mo</b>) 
+                                vs baseline of <b>{hist_avg:.1f}/mo</b>. 
+                                <br><b>Surge Multiplier: {ratio:.1f}x</b>. Alerting regional coordinators.
                             </div>
                         </div>
                         """,
                         unsafe_allow_html=True
                     )
-                    
     with col_cht:
-        st.markdown("### 📈 Visualizing Spikes")
+        st.markdown("### 📈 Historical vs Recent Rate Spikes")
         if not anomalies.empty:
-            # Show top 8 anomalies
             top_anom = anomalies.head(8)
-            
-            # Melt for side-by-side bar chart
             melted_anom = pd.melt(
                 top_anom,
-                id_vars=["district", "crime_type"],
+                id_vars=["district", "incident_type"],
                 value_vars=["hist_avg_monthly", "curr_avg_monthly"],
                 var_name="Period",
                 value_name="Monthly Average"
             )
             melted_anom["Period"] = melted_anom["Period"].map({
-                "hist_avg_monthly": "Historical Avg",
-                "curr_avg_monthly": "Recent Avg (Last 60d)"
+                "hist_avg_monthly": "Historical Baseline",
+                "curr_avg_monthly": "Recent Surge Rate"
             })
-            melted_anom["Location-Type"] = melted_anom["district"] + " - " + melted_anom["crime_type"]
+            melted_anom["Sect-Type"] = melted_anom["district"] + " - " + melted_anom["incident_type"]
             
             fig_anom = px.bar(
                 melted_anom,
-                x="Location-Type",
+                x="Sect-Type",
                 y="Monthly Average",
                 color="Period",
                 barmode="group",
-                title="Historical vs Recent Crime Rates for Spike Sectors",
+                title="Crisis Outbreak Analysis in Spike Sectors",
                 template="plotly_dark",
-                color_discrete_map={"Historical Avg": "#4b5563", "Recent Avg (Last 60d)": "#ef4444"}
+                color_discrete_map={"Historical Baseline": "#4b5563", "Recent Surge Rate": "#dc2626"}
             )
             fig_anom.update_layout(xaxis_tickangle=-45, height=450)
             st.plotly_chart(fig_anom, use_container_width=True)
         else:
-            st.info("No anomalies to graph.")
+            st.info("No active anomalies detected.")
 
 # ----------------- PAGE 7: REPORTS -----------------
 elif current_page == "reports":
-    st.title("📄 Intelligence Report Generator")
-    st.markdown("Compile comprehensive criminal intelligence briefs based on specific territorial and operational parameters.")
+    st.title("📄 Crisis Deployment Reports")
+    st.markdown("Compile executive crisis brief reports summarizing resources, dispatch parameters, and hospital margins.")
     
-    # Filter selection
-    st.markdown("### ⚙️ Select Briefing Scope")
+    st.markdown("### ⚙️ Select Deployment Briefing Scope")
     r_cols = st.columns(3)
     with r_cols[0]:
-        rep_dist = st.selectbox("Territory (District)", sorted(df_crime["district"].unique()))
+        rep_dist = st.selectbox("Select Territory (District)", sorted(df_emergency["district"].unique()))
     with r_cols[1]:
-        rep_crimes = st.multiselect("Incident Focus (Crime Types)", sorted(df_crime["crime_type"].unique()), default=["Theft", "Robbery", "Burglary"])
+        rep_incidents = st.multiselect("Incident Types to Audit", sorted(df_emergency["incident_type"].unique()), default=["Fire Outbreak", "Medical Emergency", "Road Accident"])
     with r_cols[2]:
-        rep_level = st.multiselect("Threat Categorization (Risk Levels)", ["Low", "Medium", "High"], default=["Medium", "High"])
+        rep_urgency = st.multiselect("Response Urgency", ["Low", "Medium", "High", "Critical"], default=["High", "Critical"])
         
-    generate_rep = st.button("Generate Intelligence Report", type="primary")
+    generate_btn = st.button("Generate Tactical Incident Brief", type="primary")
     
-    if generate_rep:
-        # Filter data for report
-        rep_df = df_crime[
-            (df_crime["district"] == rep_dist) &
-            (df_crime["crime_type"].isin(rep_crimes)) &
-            (df_crime["risk_level"].isin(rep_level))
+    if generate_btn:
+        rep_df = df_emergency[
+            (df_emergency["district"] == rep_dist) &
+            (df_emergency["incident_type"].isin(rep_incidents)) &
+            (df_emergency["urgency_level"].isin(rep_urgency))
         ]
         
         if rep_df.empty:
-            st.warning("No incidents matched the report constraints. Expand your query parameters.")
+            st.warning("No incidents match these criteria in the database. Expand filters.")
         else:
             total_cases = len(rep_df)
-            high_risk_cases = len(rep_df[rep_df["risk_level"] == "High"])
+            high_urgency_cases = len(rep_df[rep_df["urgency_level"].isin(["High", "Critical"])])
             
-            # Most frequent crime
-            top_crime = rep_df["crime_type"].value_counts().index[0]
-            top_crime_count = rep_df["crime_type"].value_counts().values[0]
-            top_crime_pct = (top_crime_count / total_cases) * 100
+            top_incident = rep_df["incident_type"].value_counts().index[0]
+            top_incident_count = rep_df["incident_type"].value_counts().values[0]
+            top_incident_pct = (top_incident_count / total_cases) * 100
             
-            # Most frequent location
-            top_loc = rep_df["location_type"].value_counts().index[0]
+            # Responding agencies stats
+            primary_agency_counts = rep_df["primary_agency"].value_counts()
+            top_agency = primary_agency_counts.index[0]
             
-            # Most active police station
-            top_ps = rep_df["police_station"].value_counts().index[0]
+            night_incidents = len(rep_df[(rep_df["hour"] >= 22) | (rep_df["hour"] <= 4)])
+            night_pct = (night_incidents / total_cases) * 100
             
-            # Repeat offender suspect
-            rep_susp_counts = rep_df["suspect_id"].value_counts()
-            top_susp = rep_susp_counts.index[0]
-            top_susp_cnt = rep_susp_counts.values[0]
+            avg_density = int(rep_df["population_density"].mean())
             
-            # Most common MO
-            top_mo = rep_df[rep_df["crime_type"] == top_crime]["modus_operandi"].value_counts().index[0]
-            
-            # Temporal concentration (night vs day)
-            night_crimes = len(rep_df[rep_df["time_of_day"] == "Night"])
-            night_pct = (night_crimes / total_cases) * 100
-            
-            # Format report content
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             
             report_text = f"""======================================================================
-CRIMENEXUS AI - CONFIDENTIAL INTELLIGENCE BRIEF
+CRISISNEXUS AI - JOINT COMMAND OPERATIONS BRIEF
 Generated: {timestamp}
-Territory Focus: {rep_dist} District, Karnataka
+Territory Focus: {rep_dist} District Joint Response Sector
+Classification: CONFIDENTIAL / INTER-AGENCY OPERATIONS
 ======================================================================
 
-1. EXECUTIVE BRIEF
-------------------
-This intelligence report compiles active criminal records in the {rep_dist} district 
-spanning the target focus sectors: {', '.join(rep_crimes)}.
+1. SITUATION REPORT BRIEFING
+----------------------------
+This crisis action brief reviews active emergency responses in the {rep_dist} sector 
+focusing on incident vectors: {', '.join(rep_incidents)}.
 
-A total of {total_cases} active cases have been cataloged matching these constraints. 
-Of these, {high_risk_cases} cases ({((high_risk_cases/total_cases)*100):.1f}%) are categorized as HIGH RISK. 
-The primary crime vector in this scope is {top_crime}, accounting for {top_crime_count} incidents 
-({top_crime_pct:.1f}% of total).
+A total of {total_cases} incidents are registered matching the query constraints. 
+Of these, {high_urgency_cases} cases ({((high_urgency_cases/total_cases)*100):.1f}%) are flagged as HIGH/CRITICAL URGENCY.
+The dominant emergency vector is {top_incident}, representing {top_incident_count} reports 
+({top_incident_pct:.1f}% of total).
 
-Key Hotspot Sector:
-The greatest density of incidents is registered under the jurisdiction of the 
-{top_ps} sector, with localized activities concentrated in {top_loc} zones.
+2. OPERATIONAL ENVIRONMENT DATA
+--------------------------------
+Sector Population Density: Avg {avg_density} people/sq km.
+Spatial Hotspot Vector: Sector patrols coordinate dispatch loads.
 
-2. CRIMINAL TACTICS (MODUS OPERANDI)
-------------------------------------
-Modus Operandi audit reveals a significant concentration of:
-  "{top_mo}"
-for {top_crime} cases.
+Temporal Allocation Alert:
+Approximately {night_pct:.1f}% of emergencies occurred during night hours (22:00 - 05:00). 
+This requires adjusting fleet shift rotations.
 
-Temporal Analysis:
-Incidents show high temporal concentration during NIGHT hours, with {night_pct:.1f}% 
-of occurrences falling between 22:00 and 05:00.
+3. RESOURCE AND AGENCY DISPATCH METRICS
+---------------------------------------
+The primary responding agency is {top_agency}. 
+Simulation logs record active dispatches to this sector.
 
-3. SUSPECT & LINK INTELLIGENCE
-------------------------------
-Suspect link auditing indicates that repeat offenders are actively driving crime volumes.
-The most active suspect link identified is:
-  Suspect Profile: {top_susp}
-  Linked Case Count in District: {top_susp_cnt} cases.
-This individual exhibits linkages across multiple victims and location types in {rep_dist}.
+Nearest Hospital Facility:
+Ambulance dispatches coordinate with the local district General Hospital. 
+Total patient routes have been routed to handle medical capacity.
 
-4. ACTIONABLE OPERATIONAL RECOMMENDATIONS
------------------------------------------
-Based on automated risk modeling and spatial-temporal trends, we advise the following:
-  * Deploy intensive motorized night patrols (22:00 - 05:00) in {top_loc} areas within the {top_ps} limits.
-  * Establish targeted checkpoint coordinates near coordinates {rep_df['latitude'].mean():.4f}°N, {rep_df['longitude'].mean():.4f}°E.
-  * Circulate suspect dossier for {top_susp} to all field teams in {rep_dist} for prompt tracking.
-  * Enhance public lighting and coordinate CCTV feeds in high-frequency {top_loc} nodes.
+4. ACTIONABLE TACTICAL RECOMMENDATIONS
+--------------------------------------
+To optimize multi-agency response metrics, the command board advises:
+  * Adjust fleet staging areas in {rep_dist} to concentrate within high-density zones.
+  * Mobilize {top_agency} units during nighttime window (22:00 - 05:00) to combat dispatch delay bottlenecks.
+  * Audit available hospital beds continuously before ambulance dispatch routing.
+  * Monitor surge indices in {rep_dist} for {top_incident} to trigger preemptive staging calls.
 
 ======================================================================
-END OF BRIEF - KARNATAKA STATE POLICE CRIME INTELLIGENCE DIVISION
+END OF BRIEF - KARNATAKA EMERGENCY SERVICES JOINT COMMAND BOARD
 ======================================================================
 """
             
-            st.markdown("### 📋 Generated Intelligence Brief")
-            st.text_area("Report Preview", report_text, height=450)
+            st.markdown("### 📋 Generated Tactical Briefing Preview")
+            st.text_area("Operations Report Text Preview", report_text, height=450)
             
-            # ---- Download Buttons: TXT + PDF ----
-            dl_col1, dl_col2 = st.columns(2)
-
-            with dl_col1:
+            dl_c1, dl_c2 = st.columns(2)
+            with dl_c1:
                 st.download_button(
-                    label="⬇️ Download Intelligence Brief (TXT)",
+                    label="⬇️ Download Operations Brief (TXT)",
                     data=report_text,
-                    file_name=f"CrimeNexus_Intelligence_Report_{rep_dist}.txt",
+                    file_name=f"CrisisNexus_Deployment_Report_{rep_dist}.txt",
                     mime="text/plain",
                     use_container_width=True
                 )
-
-            with dl_col2:
-                # Build PDF using ReportLab
+            with dl_c2:
                 if REPORTLAB_OK:
                     pdf_buffer = io.BytesIO()
                     doc = SimpleDocTemplate(
@@ -1383,26 +1272,25 @@ END OF BRIEF - KARNATAKA STATE POLICE CRIME INTELLIGENCE DIVISION
                         topMargin=2*cm, bottomMargin=2*cm
                     )
                     styles = getSampleStyleSheet()
-
-                    # Custom styles
+                    
                     title_style = ParagraphStyle(
                         "Title", parent=styles["Heading1"],
-                        fontSize=18, textColor=rl_colors.HexColor("#1e3a5f"),
+                        fontSize=18, textColor=rl_colors.HexColor("#1e3a8a"),
                         spaceAfter=6
                     )
                     subtitle_style = ParagraphStyle(
                         "Subtitle", parent=styles["Normal"],
-                        fontSize=10, textColor=rl_colors.HexColor("#64748b"),
+                        fontSize=10, textColor=rl_colors.HexColor("#4b5563"),
                         spaceAfter=12
                     )
                     section_style = ParagraphStyle(
                         "Section", parent=styles["Heading2"],
-                        fontSize=12, textColor=rl_colors.HexColor("#1e293b"),
+                        fontSize=12, textColor=rl_colors.HexColor("#1f2937"),
                         spaceBefore=14, spaceAfter=4
                     )
                     body_style = ParagraphStyle(
                         "Body", parent=styles["Normal"],
-                        fontSize=10, textColor=rl_colors.HexColor("#1e293b"),
+                        fontSize=10, textColor=rl_colors.HexColor("#1f2937"),
                         leading=15, spaceAfter=6
                     )
                     bullet_style = ParagraphStyle(
@@ -1415,144 +1303,113 @@ END OF BRIEF - KARNATAKA STATE POLICE CRIME INTELLIGENCE DIVISION
                         fontSize=9, textColor=rl_colors.HexColor("#64748b"),
                         spaceAfter=2
                     )
-
-                    # Determine overall risk from high_risk_cases share
-                    high_share = (high_risk_cases / total_cases) * 100
+                    
+                    high_share = (high_urgency_cases / total_cases) * 100 if total_cases > 0 else 0
                     if high_share >= 50:
-                        risk_badge = "HIGH"
-                        risk_color = rl_colors.HexColor("#dc2626")
+                        urg_badge = "CRITICAL LIMIT"
+                        badge_color = rl_colors.HexColor("#dc2626")
                     elif high_share >= 20:
-                        risk_badge = "MEDIUM"
-                        risk_color = rl_colors.HexColor("#d97706")
+                        urg_badge = "ELEVATED ROAD LOAD"
+                        badge_color = rl_colors.HexColor("#d97706")
                     else:
-                        risk_badge = "LOW"
-                        risk_color = rl_colors.HexColor("#059669")
-
-                    # Build flowables
+                        urg_badge = "STANDARD DEMAND"
+                        badge_color = rl_colors.HexColor("#16a34a")
+                        
                     story = []
-
-                    story.append(Paragraph("CrimeNexus AI", title_style))
+                    story.append(Paragraph("CrisisNexus AI Joint Command", title_style))
                     story.append(Paragraph(
-                        f"Confidential Intelligence Brief — {rep_dist} District, Karnataka",
+                        f"Tactical Action Briefing — {rep_dist} Response Sector",
                         subtitle_style
                     ))
-                    story.append(Paragraph(f"Generated: {timestamp}", label_style))
-                    story.append(HRFlowable(width="100%", thickness=1,
-                                            color=rl_colors.HexColor("#cbd5e1"), spaceAfter=10))
-
-                    # Summary table (key metrics)
+                    story.append(Paragraph(f"Generated: {timestamp} | System: SECURE_COMMS", label_style))
+                    story.append(HRFlowable(width="100%", thickness=1, color=rl_colors.HexColor("#cbd5e1"), spaceAfter=10))
+                    
                     summary_data = [
-                        ["Metric", "Value"],
-                        ["Total Cases Analyzed",      str(total_cases)],
-                        ["High-Risk Cases",            f"{high_risk_cases} ({high_share:.1f}%)"],
-                        ["Overall Risk Classification", risk_badge],
-                        ["Primary Crime Vector",        f"{top_crime} ({top_crime_pct:.1f}%)"],
-                        ["Key Hotspot Station",         top_ps],
-                        ["Dominant Location Type",      top_loc],
-                        ["Night-Time Crime Share",      f"{night_pct:.1f}%"],
+                        ["Operational Metric", "Sector Summary Details"],
+                        ["Total Incident Reports", str(total_cases)],
+                        ["High/Critical Urgency Cases", f"{high_urgency_cases} ({high_share:.1f}%)"],
+                        ["Sector Threat Status", urg_badge],
+                        ["Dominant Incident Vector", f"{top_incident} ({top_incident_pct:.1f}%)"],
+                        ["Primary Agency Dispatched", top_agency],
+                        ["Nighttime Incident Share", f"{night_pct:.1f}%"],
                     ]
                     tbl = Table(summary_data, colWidths=[7*cm, 9*cm])
                     tbl.setStyle(TableStyle([
-                        ("BACKGROUND",   (0, 0), (-1, 0), rl_colors.HexColor("#1e3a5f")),
-                        ("TEXTCOLOR",    (0, 0), (-1, 0), rl_colors.white),
-                        ("FONTNAME",     (0, 0), (-1, 0), "Helvetica-Bold"),
-                        ("FONTSIZE",     (0, 0), (-1, 0), 10),
-                        ("ROWBACKGROUNDS", (0, 1), (-1, -1),
-                         [rl_colors.HexColor("#f8fafc"), rl_colors.HexColor("#e2e8f0")]),
-                        ("FONTNAME",     (0, 1), (-1, -1), "Helvetica"),
-                        ("FONTSIZE",     (0, 1), (-1, -1), 9),
-                        ("TEXTCOLOR",    (0, 1), (-1, -1), rl_colors.HexColor("#1e293b")),
-                        ("GRID",         (0, 0), (-1, -1), 0.5, rl_colors.HexColor("#cbd5e1")),
-                        ("LEFTPADDING",  (0, 0), (-1, -1), 8),
+                        ("BACKGROUND", (0, 0), (-1, 0), rl_colors.HexColor("#1e3a8a")),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), rl_colors.white),
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 0), (-1, 0), 10),
+                        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [rl_colors.HexColor("#f8fafc"), rl_colors.HexColor("#f1f5f9")]),
+                        ("GRID", (0, 0), (-1, -1), 0.5, rl_colors.HexColor("#cbd5e1")),
+                        ("LEFTPADDING", (0, 0), (-1, -1), 8),
                         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                        ("TOPPADDING",   (0, 0), (-1, -1), 5),
+                        ("TOPPADDING", (0, 0), (-1, -1), 5),
                         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-                        # Highlight overall risk row
-                        ("TEXTCOLOR",    (1, 3), (1, 3), risk_color),
-                        ("FONTNAME",     (1, 3), (1, 3), "Helvetica-Bold"),
+                        ("TEXTCOLOR", (1, 3), (1, 3), badge_color),
+                        ("FONTNAME", (1, 3), (1, 3), "Helvetica-Bold"),
                     ]))
                     story.append(tbl)
                     story.append(Spacer(1, 14))
-
-                    # Section 1 – Executive Summary
-                    story.append(Paragraph("1. Executive Summary", section_style))
+                    
+                    story.append(Paragraph("1. Situation Report Briefing", section_style))
                     story.append(Paragraph(
-                        f"An analysis of {total_cases} cases in {rep_dist} district covering the crime types "
-                        f"{', '.join(rep_crimes)} reveals that {high_risk_cases} cases ({high_share:.1f}%) "
-                        f"are classified as HIGH RISK. The dominant crime vector is {top_crime} "
-                        f"({top_crime_pct:.1f}% of cases), primarily concentrated around {top_ps}.",
+                        f"An audit of {total_cases} reports in the {rep_dist} sector covering incident vectors "
+                        f"{', '.join(rep_incidents)} indicates that {high_urgency_cases} incidents are classified as High/Critical urgency. "
+                        f"The primary crisis type reported is {top_incident} ({top_incident_pct:.1f}% of total events), which is monitored by {top_agency}.",
                         body_style
                     ))
-
-                    # Section 2 – Trend Insight
-                    story.append(Paragraph("2. Trend Insight", section_style))
+                    
+                    story.append(Paragraph("2. Operational Environment Data", section_style))
                     story.append(Paragraph(
-                        f"{night_pct:.1f}% of incidents occur during night hours (22:00–05:00). "
-                        f"The leading modus operandi for {top_crime} is: \"{top_mo}\". "
-                        f"Activities are concentrated in {top_loc} zones.",
+                        f"Active incident load coordinates with average density profiles of {avg_density} people/sq km. "
+                        f"Approximately {night_pct:.1f}% of emergencies are reported during nighttime hours, which influences vehicle shift timings.",
                         body_style
                     ))
-
-                    # Section 3 – Suspect Intelligence
-                    story.append(Paragraph("3. Suspect & Link Intelligence", section_style))
-                    story.append(Paragraph(
-                        f"Repeat offender analysis identifies suspect {top_susp} as the most active "
-                        f"individual in this dataset, linked to {top_susp_cnt} case(s) within {rep_dist}.",
-                        body_style
-                    ))
-
-                    # Section 4 – Recommended Actions
-                    story.append(Paragraph("4. Recommended Actions", section_style))
-                    rec_actions = [
-                        f"Deploy intensive night patrols (22:00–05:00) in {top_loc} zones under {top_ps} jurisdiction.",
-                        f"Establish checkpoints near coordinates {rep_df['latitude'].mean():.4f}°N, {rep_df['longitude'].mean():.4f}°E.",
-                        f"Circulate suspect dossier for {top_susp} to all field teams in {rep_dist}.",
-                        f"Enhance CCTV coverage and public lighting in high-frequency {top_loc} nodes.",
+                    
+                    story.append(Paragraph("3. Tactical Recommendations", section_style))
+                    recs = [
+                        f"Adjust fleet staging coordinates in {rep_dist} district limits to cover dense traffic zones.",
+                        f"Increase nighttime patrol and standby capacity for {top_agency} units to reduce travel response times.",
+                        f"Monitor available hospital bed counts continuously during active patient routing operations.",
+                        f"Pre-stage disaster response gears in {rep_dist} during seasons showing higher risk of {top_incident} events."
                     ]
-                    for action in rec_actions:
-                        story.append(Paragraph(f"• {action}", bullet_style))
-
+                    for rec in recs:
+                        story.append(Paragraph(f"• {rec}", bullet_style))
+                        
                     story.append(Spacer(1, 16))
-                    story.append(HRFlowable(width="100%", thickness=0.5,
-                                            color=rl_colors.HexColor("#94a3b8")))
+                    story.append(HRFlowable(width="100%", thickness=0.5, color=rl_colors.HexColor("#94a3b8")))
                     story.append(Spacer(1, 6))
-                    story.append(Paragraph(
-                        "Karnataka State Police — Crime Intelligence Division | CrimeNexus AI v1.0",
-                        label_style
-                    ))
-
+                    story.append(Paragraph("CrisisNexus AI Joint Command Systems | Confidential tactical operations document", label_style))
+                    
                     doc.build(story)
                     pdf_bytes = pdf_buffer.getvalue()
-
+                    
                     st.download_button(
-                        label="⬇️ Download Intelligence Brief (PDF)",
+                        label="⬇️ Download Operations Brief (PDF)",
                         data=pdf_bytes,
-                        file_name=f"CrimeNexus_Intelligence_Report_{rep_dist}.pdf",
+                        file_name=f"CrisisNexus_Deployment_Report_{rep_dist}.pdf",
                         mime="application/pdf",
                         use_container_width=True
                     )
                 else:
-                    st.warning("PDF export unavailable. Run: `pip install reportlab`")
-            
-            # Simple PDF/HTML formatted layout for UI screenshot
+                    st.warning("PDF export requires reportlab library. Install reportlab to activate.")
+                    
             st.markdown("---")
-            st.markdown("### 🖥️ Briefing Presentation View")
+            st.markdown("### 🖥️ Operations Center Briefing View")
             st.markdown(
                 f"""
-                <div style="background-color:#1e293b; padding:25px; border-radius:10px; border:1px solid #475569">
-                    <h2 style="color:#60a5fa; margin-top:0; font-family:'Outfit'">EXECUTIVE INTELLIGENCE BRIEF</h2>
-                    <h4 style="color:#94a3b8; font-family:'Outfit'; margin-top:-10px">{rep_dist.upper()} DISTRICT</h4>
-                    <p style="font-size:0.95rem; line-height:1.6; color:#e2e8f0">
-                        Analysis of <b>{total_cases} cases</b> indicates a strong crime cluster centered around <b>{top_ps}</b>. 
-                        The primary threat type is <b>{top_crime}</b> (<b>{top_crime_pct:.1f}%</b>), with the dominant modus operandi identified as 
-                        <i>"{top_mo}"</i>.
+                <div style="background-color:#111827; padding:25px; border-radius:10px; border:1px solid #374151">
+                    <h2 style="color:#f97316; margin-top:0; font-family:'Outfit'">JOINT COMMAND OPERATIONS SUMMARY</h2>
+                    <h4 style="color:#9ca3af; font-family:'Outfit'; margin-top:-10px">{rep_dist.upper()} SECTOR BRIEF</h4>
+                    <p style="font-size:0.95rem; line-height:1.6; color:#e5e7eb">
+                        Analysis of <b>{total_cases} cases</b> indicates a strong coordination load on the <b>{top_agency}</b>. 
+                        The primary threat type is <b>{top_incident}</b> (<b>{top_incident_pct:.1f}%</b>), requiring focus of regional coordinators.
                     </p>
-                    <p style="font-size:0.95rem; line-height:1.6; color:#e2e8f0">
-                        <b>Temporal Spike:</b> Approximately <b>{night_pct:.1f}%</b> of incidents are executed during the night hours, 
-                        implying an operational need to shift patrol shifts.
+                    <p style="font-size:0.95rem; line-height:1.6; color:#e5e7eb">
+                        <b>Shift Staging:</b> Roughly <b>{night_pct:.1f}%</b> of emergencies occur overnight, highlighting the need to shift fleet distributions.
                     </p>
-                    <p style="font-size:0.95rem; line-height:1.6; color:#e2e8f0">
-                        <b>Repeat Offender Flag:</b> Suspect <b>{top_susp}</b> is linked to <b>{top_susp_cnt} cases</b>, representing a high-priority arrest target.
+                    <p style="font-size:0.95rem; line-height:1.6; color:#e5e7eb">
+                        <b>Staging Priority:</b> Focus resources at coordinates: <b>{rep_df['latitude'].mean():.4f}°N, {rep_df['longitude'].mean():.4f}°E</b>.
                     </p>
                 </div>
                 """,

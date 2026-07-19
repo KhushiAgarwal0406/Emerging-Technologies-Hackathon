@@ -11,241 +11,239 @@ os.makedirs("data", exist_ok=True)
 np.random.seed(42)
 random.seed(42)
 
-# Districts and metadata
+# Districts and metadata (from Karnataka state geometry context)
 districts_data = {
-    "Bengaluru": {"lat": 12.9716, "lon": 77.5946, "density": 4380, "stations": ["Koramangala PS", "Indiranagar PS", "Majestic PS", "Whitefield PS", "Jayanagar PS"]},
-    "Mysuru": {"lat": 12.2958, "lon": 76.6394, "density": 1200, "stations": ["Lashkar PS", "Devaraja PS", "Vidyaranyapuram PS", "Jayalakshmipuram PS"]},
-    "Mangaluru": {"lat": 12.9141, "lon": 74.8560, "density": 950, "stations": ["Pandeshwar PS", "Kadri PS", "Urwa PS", "Kavoor PS"]},
-    "Belagavi": {"lat": 15.8497, "lon": 74.4977, "density": 350, "stations": ["Khade Bazar PS", "Camp PS", "Shahapur PS", "Market PS"]},
-    "Hubballi": {"lat": 15.3647, "lon": 75.1240, "density": 450, "stations": ["Suburban PS", "Gokul Road PS", "Town PS", "Keshwapur PS"]},
-    "Shivamogga": {"lat": 13.9299, "lon": 75.5681, "density": 250, "stations": ["Doddapete PS", "Kote PS", "Tunga Nagar PS"]},
-    "Tumakuru": {"lat": 13.3392, "lon": 77.1140, "density": 300, "stations": ["Town PS", "Kyathsandra PS", "New Extension PS"]},
-    "Ballari": {"lat": 15.1394, "lon": 76.9214, "density": 200, "stations": ["Cowrabazaar PS", "Gandhinagar PS", "Brucepet PS"]},
-    "Hassan": {"lat": 13.0072, "lon": 76.1026, "density": 280, "stations": ["Extension PS", "Pension Mohalla PS", "Gorur PS"]},
-    "Kalaburagi": {"lat": 17.3297, "lon": 76.8343, "density": 180, "stations": ["Chowk PS", "Station Bazar PS", "Raghavendra Nagar PS"]}
+    "Bengaluru": {"lat": 12.9716, "lon": 77.5946, "density": 4380},
+    "Mysuru": {"lat": 12.2958, "lon": 76.6394, "density": 1200},
+    "Mangaluru": {"lat": 12.9141, "lon": 74.8560, "density": 950},
+    "Belagavi": {"lat": 15.8497, "lon": 74.4977, "density": 350},
+    "Hubballi": {"lat": 15.3647, "lon": 75.1240, "density": 450},
+    "Shivamogga": {"lat": 13.9299, "lon": 75.5681, "density": 250},
+    "Tumakuru": {"lat": 13.3392, "lon": 77.1140, "density": 300},
+    "Ballari": {"lat": 15.1394, "lon": 76.9214, "density": 200},
+    "Hassan": {"lat": 13.0072, "lon": 76.1026, "density": 280},
+    "Kalaburagi": {"lat": 17.3297, "lon": 76.8343, "density": 180}
 }
 
 districts = list(districts_data.keys())
 
-crime_types = ["Theft", "Robbery", "Assault", "Burglary", "Cybercrime", "Drug Trafficking", "Homicide"]
-
-crime_weights_map = {
-    "Homicide": 3,
-    "Drug Trafficking": 3,
-    "Robbery": 2,
-    "Burglary": 2,
-    "Assault": 1,
-    "Cybercrime": 1,
-    "Theft": 0
+# Incident types and associated agencies
+incident_types_info = {
+    "Fire Outbreak": {"primary_agency": "Fire Brigade", "base_urgency": 3, "description": "Structure fire reported in local urban zone"},
+    "Medical Emergency": {"primary_agency": "Ambulance", "base_urgency": 1, "description": "Cardiac arrest/respiratory distress caller"},
+    "Road Accident": {"primary_agency": "Ambulance", "base_urgency": 2, "description": "Multi-vehicle collision on main highway"},
+    "Natural Disaster": {"primary_agency": "Disaster-Response", "base_urgency": 4, "description": "Flash flooding and structural collapse danger"},
+    "Civil Unrest": {"primary_agency": "Police", "base_urgency": 3, "description": "Public protest escalating to violent clashes"},
+    "Hazmat Leak": {"primary_agency": "Fire Brigade", "base_urgency": 4, "description": "Industrial gas leak in manufacturing facility"},
+    "Search & Rescue": {"primary_agency": "Disaster-Response", "base_urgency": 2, "description": "Lost hikers reported in forested terrain"}
 }
 
-modus_operandi_map = {
-    "Theft": [
-        "Forced entry into locked house", 
-        "Pickpocketing in crowded bus", 
-        "Shoplifting during business hours", 
-        "Stealing parked two-wheeler using master key", 
-        "Snatching mobile phone from pedestrian"
+incident_types = list(incident_types_info.keys())
+reported_severities = ["Low", "Medium", "High", "Critical"]
+agencies = ["Ambulance", "Police", "Fire Brigade", "Disaster-Response"]
+
+# Resource details by agency
+resource_templates = {
+    "Ambulance": [
+        {"type": "ALS Ambulance", "capabilities": "Advanced Life Support,Patient Transport", "capacity": 1},
+        {"type": "BLS Ambulance", "capabilities": "Basic Life Support,Patient Transport", "capacity": 1}
     ],
-    "Robbery": [
-        "Highway robbery at knife-point", 
-        "Threatened shopkeeper with weapon", 
-        "Mugged pedestrian in dark alley", 
-        "ATM robbery by disabling CCTV"
+    "Fire Brigade": [
+        {"type": "Heavy Rescue Engine", "capabilities": "Fire Suppression,Extraction,Rescue", "capacity": 5},
+        {"type": "Hazmat Tender", "capabilities": "Hazmat Containment,Gas Detection", "capacity": 3}
     ],
-    "Assault": [
-        "Physical altercation in bar", 
-        "Domestic violence incident", 
-        "Street fight due to road rage", 
-        "Neighbor dispute turning violent"
+    "Police": [
+        {"type": "Patrol Cruiser", "capabilities": "Crowd Control,Patrol,Security", "capacity": 2},
+        {"type": "Riot Van", "capabilities": "Crowd Control,Tactical Response,Security", "capacity": 8}
     ],
-    "Burglary": [
-        "Night-time break-in through window", 
-        "Looted commercial warehouse", 
-        "Safe-cracking at retail store", 
-        "Residential break-in during holidays"
-    ],
-    "Cybercrime": [
-        "Phishing email stealing bank credentials", 
-        "Ransomware attack on local business", 
-        "Online identity theft and financial fraud", 
-        "SIM swapping and OTP interception"
-    ],
-    "Drug Trafficking": [
-        "Possession of synthetic drugs for distribution", 
-        "Interception of contraband in transport vehicle", 
-        "Peddling narcotics near educational institution"
-    ],
-    "Homicide": [
-        "Fatal stabbing during group clash", 
-        "Premeditated murder over property dispute", 
-        "Crime of passion following heated argument"
+    "Disaster-Response": [
+        {"type": "Rescue Boat", "capabilities": "Water Rescue,Flood Response", "capacity": 6},
+        {"type": "Drone Unit", "capabilities": "Aerial Reconnaissance,Search & Rescue", "capacity": 2}
     ]
 }
 
-location_types = ["Residential", "Commercial", "Highway", "Public Park", "Bank/ATM", "Industrial", "Remote Area"]
+# Resource status pool
+resource_statuses = ["Available", "Reserved", "Dispatched", "Unavailable", "Maintenance"]
+status_weights = [70, 5, 15, 5, 5]  # Keep most resources available
 
-# Generate suspect and victim pools
-suspect_first_names = ["Ramesh", "Vikram", "Anand", "Karthik", "Suresh", "Vijay", "Satish", "Prakash", "Manjunath", "Srinivas", "Rahul", "Amit", "Rajesh", "Sunil", "Abhishek", "Deepak", "Sandesh", "Ganesh", "Raghav", "Nikhil"]
-suspect_last_names = ["Kumar", "Singh", "Rao", "Gowda", "Patil", "Shetty", "Nayak", "Joshi", "Bhat", "Reddy", "Chavan", "Desai", "Mogaveera", "Hegde", "Acharya", "Prasad", "Naidu", "Siddaraju", "Kulkarni", "Kempanna"]
+# Incident status pool
+incident_statuses = ["Reported", "Assessed", "Dispatched", "En Route", "On Scene", "Resolved"]
 
-victim_first_names = ["Sunita", "Aarav", "Priya", "Siddharth", "Meera", "Aditya", "Rohan", "Ananya", "Divya", "Karan", "Sneha", "Varun", "Neha", "Preeti", "Sanjay", "Kavitha", "Shwetha", "Harish", "Gita", "Vinay"]
-victim_last_names = ["Sharma", "Hegde", "Iyengar", "Memon", "Pai", "Naik", "D'Souza", "Kaur", "Das", "Menon", "Shenoy", "Babu", "Aradhya", "Venkatesh", "Kurian", "Gopinath", "Swamy", "Namboothiri", "Chawla", "Sen"]
+# ----------------- GENERATE HOSPITALS -----------------
+print("Generating hospitals dataset...")
+hospitals = []
+hosp_counter = 1
+for district, info in districts_data.items():
+    # 1 to 2 hospitals per district
+    num_hosp = random.choice([1, 2])
+    for i in range(num_hosp):
+        hosp_id = f"HOSP-{hosp_counter:03d}"
+        hosp_name = f"{district} General Hospital" if i == 0 else f"{district} Emergency Care Center"
+        lat = info["lat"] + random.uniform(-0.03, 0.03)
+        lon = info["lon"] + random.uniform(-0.03, 0.03)
+        total_beds = random.randint(50, 300)
+        available_beds = int(total_beds * random.uniform(0.1, 0.4))  # 10% to 40% beds available
+        hospitals.append({
+            "hospital_id": hosp_id,
+            "hospital_name": hosp_name,
+            "district": district,
+            "latitude": round(lat, 5),
+            "longitude": round(lon, 5),
+            "total_beds": total_beds,
+            "available_beds": available_beds
+        })
+        hosp_counter += 1
 
-suspect_pool = []
-for i in range(1, 151):
-    f = random.choice(suspect_first_names)
-    l = random.choice(suspect_last_names)
-    suspect_pool.append(f"S-{1000 + i:04d} ({f} {l})")
+df_hospitals = pd.DataFrame(hospitals)
+df_hospitals.to_csv("data/hospitals.csv", index=False)
 
-victim_pool = []
-for i in range(1, 401):
-    f = random.choice(victim_first_names)
-    l = random.choice(victim_last_names)
-    victim_pool.append(f"V-{2000 + i:04d} ({f} {l})")
+# ----------------- GENERATE DEPOTS -----------------
+print("Generating depots dataset...")
+depots = []
+depot_counter = 1
+for district, info in districts_data.items():
+    # 1 depot per agency in each district
+    for agency in agencies:
+        depot_id = f"DEP-{depot_counter:03d}"
+        depot_name = f"{district} {agency} HQ Depot"
+        lat = info["lat"] + random.uniform(-0.04, 0.04)
+        lon = info["lon"] + random.uniform(-0.04, 0.04)
+        depots.append({
+            "depot_id": depot_id,
+            "depot_name": depot_name,
+            "district": district,
+            "agency": agency,
+            "latitude": round(lat, 5),
+            "longitude": round(lon, 5)
+        })
+        depot_counter += 1
 
-# We want some suspects to be repeat offenders.
-# Top 15 suspects are repeat offenders.
-repeat_suspects = suspect_pool[:15]
-other_suspects = suspect_pool[15:]
+df_depots = pd.DataFrame(depots)
+df_depots.to_csv("data/depots.csv", index=False)
 
-# Base date range (last 1 year)
+# ----------------- GENERATE RESOURCES -----------------
+print("Generating resources dataset...")
+resources = []
+res_counter = 1
+for depot_row in depots:
+    # 3 to 6 resources per depot
+    num_res = random.randint(3, 6)
+    agency = depot_row["agency"]
+    for _ in range(num_res):
+        res_id = f"RES-{res_counter:04d}"
+        template = random.choice(resource_templates[agency])
+        status = random.choices(resource_statuses, weights=status_weights)[0]
+        # Add slight offset from depot location
+        lat = depot_row["latitude"] + random.uniform(-0.005, 0.005)
+        lon = depot_row["longitude"] + random.uniform(-0.005, 0.005)
+        
+        resources.append({
+            "resource_id": res_id,
+            "resource_type": template["type"],
+            "agency": agency,
+            "depot": depot_row["depot_name"],
+            "latitude": round(lat, 5),
+            "longitude": round(lon, 5),
+            "availability_status": status,
+            "capabilities": template["capabilities"],
+            "current_incident_id": np.nan if status != "Dispatched" else f"INC-{random.randint(5000, 9999)}",
+            "capacity": template["capacity"]
+        })
+        res_counter += 1
+
+df_resources = pd.DataFrame(resources)
+df_resources.to_csv("data/resources.csv", index=False)
+
+# ----------------- GENERATE INCIDENTS (TRAINING DATA) -----------------
+print("Generating incidents dataset...")
+incidents = []
+inc_counter = 1001
+
+# Start dates (last 365 days)
 start_date = datetime.now() - timedelta(days=365)
 
-# Rejection Sampling loop to create balanced dataset (exactly 250 of each class)
-target_per_class = 250
-counts = {"Low": 0, "Medium": 0, "High": 0}
-records = []
-case_counter = 1001
+# Generate 1000 incidents
+num_incidents = 1000
 
-print("Generating balanced dataset using rejection sampling...")
-
-# Define explicit function to compute score
-def calculate_score(crime_type, severity, prev_crimes, density, hour):
-    # 1. Crime Type weight
-    c_w = crime_weights_map[crime_type]
-    # 2. Severity weight
-    s_w = {"Low": 1, "Medium": 2, "High": 3, "Critical": 4}[severity]
-    # 3. Previous crime count weight
-    if prev_crimes >= 8:
-        p_w = 4
-    elif prev_crimes >= 3:
-        p_w = 2
-    elif prev_crimes >= 1:
-        p_w = 1
-    else:
-        p_w = 0
-    # 4. Population density weight
-    if density >= 3000:
-        d_w = 3
-    elif density >= 1000:
-        d_w = 2
-    elif density >= 300:
-        d_w = 1
-    else:
-        d_w = 0
-    # 5. Hour weight
-    if hour >= 22 or hour <= 4:
-        h_w = 2
-    elif hour >= 17 and hour < 22:
-        h_w = 1
-    else:
-        h_w = 0
-        
-    return c_w + s_w + p_w + d_w + h_w
-
-# Loop until all classes have enough records
-while min(counts.values()) < target_per_class:
-    # 1. Choose district
+for i in range(num_incidents):
+    # 1. Choose district & location
     district = random.choice(districts)
     dist_info = districts_data[district]
-    police_station = random.choice(dist_info["stations"])
-    
-    # 2. Coordinates
     lat = dist_info["lat"] + random.uniform(-0.06, 0.06)
     lon = dist_info["lon"] + random.uniform(-0.06, 0.06)
     
-    # 3. Choose crime type
-    # For Homicide and Drug Trafficking, we want higher severity
-    crime_type = random.choice(crime_types)
-    location_type = random.choice(location_types)
-    modus_operandi = random.choice(modus_operandi_map[crime_type])
+    # 2. Incident parameters
+    incident_type = random.choice(incident_types)
+    type_info = incident_types_info[incident_type]
+    primary_agency = type_info["primary_agency"]
+    base_urg = type_info["base_urgency"]
     
-    # 4. Choose severity
-    if crime_type == "Homicide":
-        severity = "Critical"
-    elif crime_type == "Drug Trafficking":
-        severity = random.choices(["High", "Critical"], weights=[60, 40])[0]
-    elif crime_type == "Robbery":
-        severity = random.choices(["Medium", "High", "Critical"], weights=[30, 50, 20])[0]
-    elif crime_type == "Burglary":
-        severity = random.choices(["Medium", "High", "Critical"], weights=[50, 40, 10])[0]
-    elif crime_type == "Assault":
-        severity = random.choices(["Low", "Medium", "High"], weights=[25, 55, 20])[0]
-    elif crime_type == "Cybercrime":
-        severity = random.choices(["Low", "Medium", "High"], weights=[30, 50, 20])[0]
-    else: # Theft
-        severity = random.choices(["Low", "Medium", "High"], weights=[65, 25, 10])[0]
-        
-    # 5. Choose suspect and previous crime count
-    # 35% chance to assign a repeat suspect, 65% for a normal suspect
-    if random.random() < 0.35:
-        suspect = random.choice(repeat_suspects)
-        previous_crime_count = random.randint(3, 18)
-    else:
-        suspect = random.choice(other_suspects)
-        previous_crime_count = random.choices([0, 1, 2], weights=[75, 18, 7])[0]
-        
-    victim = random.choice(victim_pool)
-    population_density = int(dist_info["density"] + random.uniform(-120, 120))
+    reported_severity = random.choice(reported_severities)
+    sev_val = {"Low": 1, "Medium": 2, "High": 3, "Critical": 4}[reported_severity]
     
-    # 6. Hour and date
+    # 3. Active incidents load in vicinity (0 to 8)
+    active_incidents = random.choices([0, 1, 2, 3, 4, 5, 8], weights=[50, 25, 12, 6, 4, 2, 1])[0]
+    active_val = 3 if active_incidents >= 5 else (2 if active_incidents >= 3 else (1 if active_incidents >= 1 else 0))
+    
+    # 4. Population density
+    pop_density = int(dist_info["density"] + random.uniform(-100, 100))
+    density_val = 2 if pop_density >= 3000 else (1 if pop_density >= 1000 else 0)
+    
+    # 5. Temporal
     days_offset = random.randint(0, 364)
-    crime_date = start_date + timedelta(days=days_offset)
-    date_str = crime_date.strftime("%Y-%m-%d")
-    
+    incident_date = start_date + timedelta(days=days_offset)
     hour = random.randint(0, 23)
     minute = random.randint(0, 59)
-    time_str = f"{hour:02d}:{minute:02d}"
+    inc_datetime = incident_date.replace(hour=hour, minute=minute).strftime("%Y-%m-%d %H:%M:%S")
     
-    # 7. Compute score and risk level
-    score = calculate_score(crime_type, severity, previous_crime_count, population_density, hour)
-    
-    if score >= 10:
-        risk_level = "High"
-    elif score >= 5:
-        risk_level = "Medium"
+    # Hour weighting
+    if hour >= 22 or hour <= 4:
+        hour_val = 2  # late night escalation risk
+    elif (8 <= hour <= 10) or (17 <= hour <= 21):
+        hour_val = 1  # peak transit/activity times
     else:
-        risk_level = "Low"
+        hour_val = 0
         
-    # Rejection sampling check
-    if counts[risk_level] < target_per_class:
-        case_id = f"CN-{datetime.now().year}-{case_counter}"
-        case_counter += 1
+    # 6. Calculate total urgency score & map to 4-class urgency_level
+    score = base_urg + sev_val + active_val + density_val + hour_val
+    
+    # Thresholds for four classes: Low (score <= 5), Medium (6-8), High (9-11), Critical (>= 12)
+    if score >= 12:
+        urgency_level = "Critical"
+    elif score >= 9:
+        urgency_level = "High"
+    elif score >= 6:
+        urgency_level = "Medium"
+    else:
+        urgency_level = "Low"
         
-        records.append({
-            "case_id": case_id,
-            "date": date_str,
-            "time": time_str,
-            "district": district,
-            "police_station": police_station,
-            "crime_type": crime_type,
-            "latitude": round(lat, 5),
-            "longitude": round(lon, 5),
-            "suspect_id": suspect,
-            "victim_id": victim,
-            "location_type": location_type,
-            "modus_operandi": modus_operandi,
-            "severity": severity,
-            "population_density": population_density,
-            "previous_crime_count": previous_crime_count,
-            "risk_level": risk_level
-        })
-        counts[risk_level] += 1
+    status = random.choice(incident_statuses)
+    
+    incidents.append({
+        "incident_id": f"INC-{inc_counter}",
+        "datetime": inc_datetime,
+        "district": district,
+        "incident_type": incident_type,
+        "latitude": round(lat, 5),
+        "longitude": round(lon, 5),
+        "reported_severity": reported_severity,
+        "active_incidents_in_area": active_incidents,
+        "population_density": pop_density,
+        "hour": hour,
+        "urgency_level": urgency_level,
+        "status": status,
+        "primary_agency": primary_agency,
+        "description": f"{type_info['description']} in {district} sector."
+    })
+    inc_counter += 1
 
-# Save to DataFrame and CSV
-df = pd.DataFrame(records)
-df.to_csv("data/crime_data.csv", index=False)
-print(f"Successfully generated balanced dataset with {len(df)} records in data/crime_data.csv!")
-print("Class counts:")
-print(df["risk_level"].value_counts())
+df_incidents = pd.DataFrame(incidents)
+df_incidents.to_csv("data/incidents.csv", index=False)
+
+print(f"Successfully generated datasets:")
+print(f" - data/hospitals.csv: {len(df_hospitals)} records")
+print(f" - data/depots.csv: {len(df_depots)} records")
+print(f" - data/resources.csv: {len(df_resources)} records")
+print(f" - data/incidents.csv: {len(df_incidents)} records")
+print("\nIncident Urgency Distribution:")
+print(df_incidents["urgency_level"].value_counts())

@@ -1,0 +1,1001 @@
+incident_id,datetime,district,incident_type,latitude,longitude,reported_severity,active_incidents_in_area,population_density,hour,urgency_level,status,primary_agency,description
+INC-1001,2025-12-20 06:24:41,Ballari,Road Accident,15.19283,76.97992,Critical,1,191,6,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1002,2026-06-21 12:17:41,Mysuru,Civil Unrest,12.26426,76.64803,High,8,1159,12,High,Reported,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1003,2025-11-13 19:51:41,Kalaburagi,Fire Outbreak,17.37351,76.8677,Critical,2,260,19,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1004,2026-06-14 01:19:41,Belagavi,Hazmat Leak,15.86609,74.51221,Medium,1,430,1,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1005,2025-10-29 04:50:41,Bengaluru,Fire Outbreak,12.98115,77.62248,High,0,4363,4,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1006,2026-03-22 09:47:41,Shivamogga,Search & Rescue,13.9336,75.61772,Medium,0,314,9,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1007,2026-02-07 17:23:41,Mysuru,Search & Rescue,12.292,76.58844,Medium,2,1244,17,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1008,2026-05-14 12:52:41,Tumakuru,Natural Disaster,13.28087,77.11839,High,1,334,12,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1009,2025-08-20 20:52:41,Shivamogga,Fire Outbreak,13.8829,75.53616,High,3,194,20,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1010,2025-09-06 07:56:41,Hubballi,Fire Outbreak,15.38261,75.078,Low,0,448,7,Low,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1011,2026-02-16 20:06:41,Mangaluru,Hazmat Leak,12.90074,74.84052,Critical,1,995,20,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1012,2025-11-16 11:06:41,Kalaburagi,Fire Outbreak,17.31867,76.88848,High,0,168,11,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1013,2025-09-19 14:05:41,Shivamogga,Road Accident,13.93524,75.62544,Low,0,187,14,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1014,2025-09-21 18:13:41,Belagavi,Fire Outbreak,15.8667,74.50936,Low,2,298,18,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1015,2026-05-20 00:17:41,Hassan,Search & Rescue,12.97206,76.06851,Medium,0,209,0,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1016,2025-11-17 18:20:41,Mangaluru,Fire Outbreak,12.91893,74.89182,Low,0,921,18,Low,Reported,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1017,2026-01-20 16:37:41,Mangaluru,Natural Disaster,12.88594,74.81121,Low,1,945,16,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1018,2025-08-19 15:54:41,Ballari,Fire Outbreak,15.13986,76.97485,High,0,292,15,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1019,2025-10-02 02:08:41,Tumakuru,Natural Disaster,13.36153,77.11283,Low,3,264,2,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1020,2026-03-08 16:38:41,Kalaburagi,Road Accident,17.34567,76.8401,Critical,8,186,16,High,En Route,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1021,2026-02-15 10:52:41,Mysuru,Hazmat Leak,12.33097,76.59313,Medium,0,1277,10,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1022,2025-10-05 21:59:41,Tumakuru,Natural Disaster,13.32912,77.06541,High,1,274,21,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1023,2025-09-23 17:03:41,Mysuru,Natural Disaster,12.24675,76.58964,Low,1,1174,17,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1024,2026-02-20 23:03:41,Hassan,Natural Disaster,13.0146,76.123,High,3,368,23,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1025,2025-09-12 11:54:41,Kalaburagi,Civil Unrest,17.30719,76.78673,Medium,0,176,11,Low,On Scene,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1026,2026-06-02 19:43:41,Shivamogga,Medical Emergency,13.88369,75.54153,Critical,2,344,19,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1027,2025-12-24 10:22:41,Hassan,Search & Rescue,12.95035,76.15409,High,0,234,10,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1028,2025-08-03 02:47:41,Mangaluru,Natural Disaster,12.95848,74.86396,Low,0,976,2,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1029,2026-05-05 19:05:41,Belagavi,Medical Emergency,15.83484,74.49214,High,0,314,19,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1030,2026-03-24 19:28:41,Mangaluru,Hazmat Leak,12.87299,74.87014,Low,0,982,19,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1031,2026-05-18 15:33:41,Hubballi,Road Accident,15.33057,75.12548,Critical,0,485,15,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1032,2025-11-04 04:48:41,Hubballi,Civil Unrest,15.31015,75.11143,Low,0,410,4,Medium,Dispatched,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1033,2026-07-14 07:32:41,Hubballi,Hazmat Leak,15.34407,75.06493,Critical,0,426,7,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1034,2025-12-26 18:27:41,Shivamogga,Fire Outbreak,13.87855,75.61151,Critical,0,334,18,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1035,2026-05-31 14:53:41,Tumakuru,Fire Outbreak,13.36434,77.10412,Critical,0,264,14,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1036,2026-02-06 09:47:41,Shivamogga,Medical Emergency,13.88048,75.60944,Critical,1,254,9,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1037,2026-01-13 11:46:41,Belagavi,Civil Unrest,15.82967,74.45788,Low,1,288,11,Low,Resolved,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1038,2026-06-19 02:11:41,Mangaluru,Medical Emergency,12.88245,74.81357,Medium,1,1002,2,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1039,2026-06-13 20:39:41,Ballari,Civil Unrest,15.13507,76.92905,Critical,1,276,20,High,Dispatched,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1040,2026-01-15 16:04:41,Shivamogga,Natural Disaster,13.88801,75.51629,High,2,268,16,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1041,2025-09-03 19:38:41,Ballari,Search & Rescue,15.13363,76.86823,High,0,272,19,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1042,2026-06-17 06:20:41,Tumakuru,Search & Rescue,13.33473,77.12052,Low,0,361,6,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1043,2025-08-31 16:41:41,Ballari,Natural Disaster,15.13956,76.97633,Low,2,267,16,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1044,2026-02-02 13:49:41,Bengaluru,Natural Disaster,12.94133,77.58713,Medium,0,4463,13,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1045,2026-02-01 09:16:41,Kalaburagi,Road Accident,17.27598,76.85001,Low,0,191,9,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1046,2026-06-19 22:42:41,Kalaburagi,Civil Unrest,17.37449,76.8143,Medium,3,142,22,High,En Route,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1047,2025-09-22 21:44:41,Mangaluru,Road Accident,12.9255,74.90856,Critical,1,915,21,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1048,2025-11-05 10:49:41,Hassan,Civil Unrest,12.95841,76.12305,High,0,241,10,Medium,En Route,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1049,2026-04-21 23:56:41,Belagavi,Fire Outbreak,15.81689,74.45421,High,2,270,23,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1050,2025-10-19 22:49:41,Bengaluru,Civil Unrest,12.99103,77.63977,Medium,1,4310,22,High,On Scene,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1051,2026-03-05 07:34:41,Mangaluru,Road Accident,12.94064,74.80124,Medium,4,972,7,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1052,2026-03-01 14:49:41,Hubballi,Search & Rescue,15.42057,75.15812,Medium,0,539,14,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1053,2025-11-24 01:41:41,Tumakuru,Medical Emergency,13.33955,77.10424,Medium,2,227,1,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1054,2025-12-05 14:57:41,Shivamogga,Search & Rescue,13.93644,75.52041,Low,0,302,14,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1055,2026-02-16 01:25:41,Mangaluru,Medical Emergency,12.95383,74.80701,Critical,3,1036,1,High,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1056,2026-06-16 10:50:41,Shivamogga,Road Accident,13.89819,75.62744,Medium,0,336,10,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1057,2026-05-30 00:57:41,Mangaluru,Natural Disaster,12.8587,74.90609,Medium,2,943,0,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1058,2025-12-20 03:03:41,Bengaluru,Civil Unrest,12.94231,77.6348,Critical,0,4337,3,High,Assessed,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1059,2026-04-19 00:40:41,Tumakuru,Fire Outbreak,13.35587,77.12874,Low,2,299,0,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1060,2026-02-17 05:42:41,Kalaburagi,Natural Disaster,17.29873,76.79153,Low,1,128,5,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1061,2026-06-09 12:23:41,Mysuru,Civil Unrest,12.29862,76.62267,Low,0,1194,12,Low,Dispatched,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1062,2026-01-05 04:02:41,Bengaluru,Medical Emergency,12.95445,77.54271,Low,2,4427,4,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1063,2025-10-20 04:04:41,Hassan,Search & Rescue,12.98783,76.11974,Critical,5,275,4,High,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1064,2025-12-24 16:25:41,Ballari,Search & Rescue,15.08384,76.88559,Medium,3,163,16,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1065,2026-06-19 10:17:41,Ballari,Medical Emergency,15.1098,76.95179,High,0,256,10,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1066,2026-07-08 15:23:41,Shivamogga,Natural Disaster,13.92233,75.5561,Critical,0,187,15,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1067,2026-04-24 09:20:41,Hubballi,Fire Outbreak,15.40084,75.15125,Critical,1,514,9,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1068,2026-03-04 01:46:41,Mysuru,Natural Disaster,12.27515,76.61488,Critical,0,1188,1,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1069,2026-01-21 16:51:41,Kalaburagi,Search & Rescue,17.38948,76.80725,Low,0,207,16,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1070,2026-06-14 11:23:41,Mangaluru,Civil Unrest,12.96843,74.81313,Critical,0,863,11,Medium,En Route,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1071,2026-05-08 04:33:41,Kalaburagi,Natural Disaster,17.27359,76.79271,High,0,232,4,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1072,2026-02-02 17:07:41,Tumakuru,Fire Outbreak,13.31693,77.08744,Low,1,299,17,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1073,2025-10-29 03:08:41,Hubballi,Civil Unrest,15.38918,75.08975,High,1,549,3,High,Reported,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1074,2026-04-26 17:18:41,Ballari,Fire Outbreak,15.10012,76.947,High,1,241,17,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1075,2025-09-19 06:50:41,Mangaluru,Hazmat Leak,12.93952,74.90728,Medium,2,951,6,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1076,2025-09-23 19:56:41,Belagavi,Civil Unrest,15.88454,74.44085,High,0,446,19,Medium,Reported,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1077,2026-05-09 02:08:41,Mysuru,Hazmat Leak,12.27291,76.69935,Critical,1,1253,2,Critical,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1078,2026-06-11 18:11:41,Mysuru,Road Accident,12.2898,76.66101,Medium,3,1256,18,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1079,2025-10-09 10:59:41,Tumakuru,Search & Rescue,13.33954,77.15819,Low,1,260,10,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1080,2026-04-27 08:08:41,Belagavi,Road Accident,15.83122,74.55061,Low,0,377,8,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1081,2025-10-14 21:39:41,Hubballi,Hazmat Leak,15.37843,75.07521,Medium,1,466,21,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1082,2026-05-10 08:41:41,Kalaburagi,Fire Outbreak,17.31021,76.88517,Low,0,269,8,Low,Assessed,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1083,2025-11-21 21:25:41,Kalaburagi,Natural Disaster,17.31969,76.85098,High,1,140,21,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1084,2026-05-25 04:20:41,Ballari,Natural Disaster,15.08816,76.86859,Critical,0,140,4,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1085,2025-09-11 10:15:41,Shivamogga,Natural Disaster,13.958,75.61139,Medium,2,252,10,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1086,2026-05-30 13:15:41,Mysuru,Fire Outbreak,12.2679,76.60915,Low,0,1176,13,Low,Assessed,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1087,2026-03-31 09:31:41,Shivamogga,Medical Emergency,13.98195,75.59464,Medium,0,252,9,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1088,2025-12-10 15:38:41,Mysuru,Medical Emergency,12.34923,76.64005,Medium,1,1109,15,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1089,2026-01-22 12:23:41,Ballari,Fire Outbreak,15.11369,76.86238,Critical,0,152,12,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1090,2026-04-26 08:52:41,Tumakuru,Road Accident,13.28534,77.12142,High,0,300,8,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1091,2026-01-22 04:12:41,Kalaburagi,Natural Disaster,17.28396,76.89131,High,2,147,4,High,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1092,2026-04-10 14:09:41,Hassan,Fire Outbreak,12.99537,76.04743,Medium,1,340,14,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1093,2025-12-19 18:21:41,Hassan,Road Accident,12.96397,76.15436,Medium,0,303,18,Low,On Scene,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1094,2026-06-28 03:26:41,Hassan,Road Accident,13.01108,76.12765,Critical,2,253,3,High,On Scene,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1095,2026-06-19 18:36:41,Hubballi,Hazmat Leak,15.40031,75.15104,Low,1,403,18,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1096,2025-08-04 18:44:41,Bengaluru,Hazmat Leak,12.98162,77.55506,Critical,0,4416,18,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1097,2026-05-28 15:55:41,Belagavi,Medical Emergency,15.79197,74.47534,Critical,1,332,15,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1098,2026-01-27 10:11:41,Bengaluru,Civil Unrest,12.99629,77.59684,High,8,4375,10,Critical,En Route,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1099,2025-11-22 08:35:41,Hassan,Search & Rescue,12.98828,76.08511,High,1,218,8,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1100,2026-03-26 10:30:41,Belagavi,Search & Rescue,15.90268,74.55557,High,1,388,10,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1101,2026-01-29 12:52:41,Hassan,Road Accident,13.05924,76.13805,High,0,315,12,Low,Dispatched,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1102,2025-11-27 23:30:41,Mangaluru,Hazmat Leak,12.88895,74.83052,Low,0,938,23,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1103,2026-05-15 07:15:41,Belagavi,Civil Unrest,15.88905,74.47024,High,0,373,7,Medium,Reported,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1104,2026-07-02 04:00:41,Hassan,Fire Outbreak,12.97428,76.07054,Critical,0,274,4,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1105,2025-12-13 10:18:41,Mangaluru,Natural Disaster,12.90293,74.9082,Critical,1,1001,10,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1106,2025-08-07 05:26:41,Bengaluru,Civil Unrest,13.02055,77.54534,Medium,1,4424,5,Medium,Assessed,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1107,2025-12-14 01:00:41,Bengaluru,Natural Disaster,13.03126,77.58224,Medium,4,4472,1,Critical,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1108,2026-04-13 15:56:41,Kalaburagi,Road Accident,17.34203,76.88571,High,0,208,15,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1109,2025-11-27 22:11:41,Hassan,Fire Outbreak,13.00336,76.06574,High,0,271,22,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1110,2026-02-11 13:32:41,Shivamogga,Search & Rescue,13.96479,75.57623,Medium,0,321,13,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1111,2025-11-29 12:15:41,Mysuru,Medical Emergency,12.2839,76.59085,Critical,0,1149,12,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1112,2025-11-16 01:42:41,Hubballi,Hazmat Leak,15.41918,75.10023,Low,0,421,1,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1113,2025-12-17 11:39:41,Ballari,Civil Unrest,15.11622,76.91005,High,1,227,11,Medium,Assessed,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1114,2026-03-17 17:51:41,Belagavi,Natural Disaster,15.90458,74.49508,High,0,359,17,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1115,2026-01-20 02:58:41,Belagavi,Civil Unrest,15.88112,74.51934,Low,1,355,2,Medium,On Scene,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1116,2026-01-02 16:28:41,Mysuru,Civil Unrest,12.24321,76.64512,Medium,1,1129,16,Medium,Reported,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1117,2026-04-07 13:29:41,Belagavi,Civil Unrest,15.87573,74.49636,Critical,2,340,13,Medium,On Scene,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1118,2025-11-07 18:04:41,Bengaluru,Road Accident,12.97866,77.61533,Low,0,4443,18,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1119,2025-12-12 13:11:41,Tumakuru,Fire Outbreak,13.32054,77.06165,Low,5,294,13,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1120,2026-06-22 17:08:41,Tumakuru,Natural Disaster,13.32414,77.16096,Critical,0,336,17,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1121,2025-07-20 00:19:41,Shivamogga,Natural Disaster,13.88414,75.62724,Medium,1,194,0,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1122,2025-10-23 23:48:41,Hassan,Medical Emergency,12.9981,76.08811,Medium,0,211,23,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1123,2026-05-19 01:28:41,Bengaluru,Search & Rescue,13.00874,77.58491,Low,0,4293,1,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1124,2025-08-16 04:32:41,Bengaluru,Natural Disaster,12.94097,77.53991,Medium,1,4430,4,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1125,2026-06-22 16:14:41,Belagavi,Road Accident,15.88759,74.52548,High,0,425,16,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1126,2026-03-29 01:22:41,Hubballi,Civil Unrest,15.33772,75.13081,Medium,1,435,1,Medium,Resolved,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1127,2026-04-20 15:15:41,Tumakuru,Natural Disaster,13.3735,77.09225,Critical,0,275,15,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1128,2026-04-30 16:08:41,Hubballi,Natural Disaster,15.4076,75.08132,Low,1,543,16,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1129,2025-10-24 01:17:41,Belagavi,Fire Outbreak,15.8203,74.47733,Critical,2,268,1,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1130,2026-01-05 09:58:41,Kalaburagi,Medical Emergency,17.34205,76.87913,Medium,0,253,9,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1131,2026-07-14 06:25:41,Belagavi,Fire Outbreak,15.90216,74.55315,Critical,3,389,6,High,Assessed,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1132,2026-03-30 14:06:41,Hassan,Natural Disaster,12.98579,76.07657,High,0,251,14,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1133,2025-11-09 23:09:41,Ballari,Medical Emergency,15.1708,76.89983,High,0,109,23,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1134,2025-11-13 12:36:41,Hubballi,Hazmat Leak,15.3711,75.13408,Critical,0,389,12,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1135,2026-06-12 23:31:41,Ballari,Road Accident,15.14548,76.97462,High,2,197,23,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1136,2026-06-12 01:33:41,Mangaluru,Medical Emergency,12.94203,74.83826,Critical,0,1027,1,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1137,2025-11-14 02:45:41,Mysuru,Search & Rescue,12.34922,76.65959,Low,0,1268,2,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1138,2026-04-17 17:26:41,Bengaluru,Fire Outbreak,12.93785,77.58932,Critical,1,4283,17,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1139,2026-02-24 05:06:41,Bengaluru,Road Accident,12.97513,77.56757,Low,1,4419,5,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1140,2026-02-07 02:23:41,Hassan,Civil Unrest,12.96507,76.06563,High,2,233,2,High,En Route,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1141,2026-06-18 20:48:41,Ballari,Medical Emergency,15.1472,76.98023,High,1,269,20,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1142,2025-08-30 15:54:41,Mysuru,Natural Disaster,12.28443,76.62466,Low,1,1240,15,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1143,2026-07-08 18:30:41,Shivamogga,Fire Outbreak,13.9378,75.61106,Low,0,330,18,Low,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1144,2025-07-27 06:37:41,Bengaluru,Road Accident,13.0225,77.61673,Low,0,4450,6,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1145,2026-06-30 17:21:41,Tumakuru,Civil Unrest,13.39066,77.08991,Medium,1,369,17,Medium,En Route,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1146,2025-08-26 10:38:41,Mangaluru,Fire Outbreak,12.94896,74.87872,High,0,937,10,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1147,2025-11-12 11:35:41,Kalaburagi,Fire Outbreak,17.3173,76.86713,High,2,170,11,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1148,2025-11-22 22:04:41,Tumakuru,Natural Disaster,13.30149,77.12431,Low,2,259,22,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1149,2025-09-11 02:00:41,Hubballi,Hazmat Leak,15.32321,75.1494,Medium,1,413,2,High,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1150,2026-04-29 16:26:41,Ballari,Medical Emergency,15.12259,76.89377,Low,0,189,16,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1151,2026-02-15 12:49:41,Bengaluru,Civil Unrest,12.92235,77.60111,High,2,4282,12,High,Reported,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1152,2025-12-03 09:17:41,Hassan,Civil Unrest,13.05582,76.15998,Medium,1,213,9,Medium,En Route,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1153,2025-11-24 07:46:41,Mangaluru,Natural Disaster,12.86169,74.84816,High,0,865,7,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1154,2026-01-05 19:24:41,Ballari,Fire Outbreak,15.15066,76.88487,Medium,0,289,19,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1155,2026-07-09 06:30:41,Ballari,Search & Rescue,15.11957,76.95926,Medium,0,220,6,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1156,2026-01-01 12:17:41,Mangaluru,Road Accident,12.96985,74.91225,Critical,4,1006,12,High,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1157,2026-03-12 22:13:41,Shivamogga,Civil Unrest,13.88357,75.57576,Medium,1,260,22,Medium,En Route,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1158,2025-12-21 07:16:41,Hubballi,Search & Rescue,15.40445,75.0723,Critical,1,377,7,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1159,2026-02-09 17:32:41,Mangaluru,Fire Outbreak,12.93993,74.89069,Critical,8,945,17,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1160,2026-06-24 11:10:41,Tumakuru,Road Accident,13.34444,77.14889,Low,0,249,11,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1161,2026-02-24 03:00:41,Kalaburagi,Hazmat Leak,17.27502,76.89233,Critical,4,146,3,Critical,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1162,2026-07-01 18:44:41,Hubballi,Civil Unrest,15.33134,75.15362,Medium,0,428,18,Medium,On Scene,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1163,2025-09-16 23:09:41,Mangaluru,Fire Outbreak,12.8955,74.79895,High,0,1042,23,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1164,2026-07-10 14:20:41,Hubballi,Civil Unrest,15.34587,75.15811,Critical,0,369,14,Medium,Reported,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1165,2025-10-11 23:15:41,Hubballi,Fire Outbreak,15.31006,75.14929,High,1,485,23,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1166,2025-10-21 05:40:41,Mangaluru,Natural Disaster,12.92033,74.83572,Critical,0,931,5,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1167,2026-07-14 06:13:41,Tumakuru,Medical Emergency,13.32667,77.14249,Critical,1,277,6,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1168,2025-09-15 08:42:41,Mysuru,Civil Unrest,12.30508,76.67534,Medium,0,1139,8,Medium,En Route,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1169,2026-03-10 19:11:41,Hassan,Natural Disaster,13.06311,76.08021,Critical,1,249,19,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1170,2025-09-16 05:23:41,Hubballi,Hazmat Leak,15.41494,75.13482,Medium,0,397,5,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1171,2026-04-20 22:58:41,Mangaluru,Medical Emergency,12.9154,74.84619,Critical,0,947,22,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1172,2025-08-15 11:00:41,Mangaluru,Medical Emergency,12.92069,74.85476,Medium,0,940,11,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1173,2026-07-17 14:31:41,Mangaluru,Civil Unrest,12.87752,74.84207,Critical,0,948,14,Medium,Assessed,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1174,2025-12-13 05:49:41,Mysuru,Medical Emergency,12.30365,76.67491,High,0,1144,5,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1175,2026-04-23 11:34:41,Kalaburagi,Civil Unrest,17.3588,76.86621,Low,1,133,11,Low,Reported,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1176,2026-03-06 08:22:41,Ballari,Fire Outbreak,15.14496,76.98017,Medium,0,299,8,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1177,2026-07-06 11:55:41,Ballari,Search & Rescue,15.18323,76.87549,Medium,0,247,11,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1178,2026-05-06 11:34:41,Kalaburagi,Medical Emergency,17.34563,76.79422,Medium,2,241,11,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1179,2026-04-08 21:52:41,Kalaburagi,Hazmat Leak,17.33435,76.81314,High,0,133,21,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1180,2025-09-24 07:09:41,Mangaluru,Fire Outbreak,12.96963,74.89028,High,2,875,7,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1181,2025-12-03 20:26:41,Shivamogga,Hazmat Leak,13.96932,75.59948,Critical,0,265,20,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1182,2026-07-09 11:29:41,Ballari,Search & Rescue,15.08846,76.95675,Low,0,249,11,Low,En Route,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1183,2026-06-24 22:22:41,Shivamogga,Search & Rescue,13.93973,75.61237,Low,1,241,22,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1184,2025-12-11 10:35:41,Hassan,Search & Rescue,12.99493,76.15878,Medium,0,244,10,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1185,2026-03-11 00:07:41,Mangaluru,Road Accident,12.92204,74.85424,Low,0,975,0,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1186,2026-06-16 09:10:41,Ballari,Natural Disaster,15.13418,76.98042,Medium,8,281,9,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1187,2026-07-12 07:27:41,Mysuru,Road Accident,12.31435,76.60945,Medium,0,1225,7,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1188,2026-07-02 14:00:41,Mysuru,Natural Disaster,12.32024,76.57953,Low,0,1145,14,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1189,2025-09-02 23:51:41,Shivamogga,Natural Disaster,13.96795,75.62668,Medium,0,195,23,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1190,2025-09-25 20:43:41,Mysuru,Medical Emergency,12.2734,76.68512,Critical,2,1250,20,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1191,2026-06-05 23:09:41,Mysuru,Hazmat Leak,12.29946,76.58042,Medium,0,1244,23,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1192,2026-01-31 11:27:41,Kalaburagi,Fire Outbreak,17.35209,76.8775,Low,0,104,11,Low,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1193,2026-06-21 09:13:41,Mangaluru,Medical Emergency,12.88383,74.87335,High,2,988,9,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1194,2025-11-18 15:24:41,Kalaburagi,Road Accident,17.33084,76.86404,Low,2,238,15,Low,Reported,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1195,2025-09-24 12:55:41,Belagavi,Civil Unrest,15.84965,74.50897,Low,5,436,12,Medium,On Scene,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1196,2025-07-27 18:04:41,Tumakuru,Search & Rescue,13.32305,77.13595,Critical,4,354,18,High,Reported,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1197,2026-04-01 13:27:41,Hubballi,Search & Rescue,15.33059,75.17471,Critical,1,475,13,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1198,2026-04-06 06:51:41,Tumakuru,Civil Unrest,13.28909,77.11839,Medium,0,261,6,Low,Assessed,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1199,2025-11-18 01:15:41,Hassan,Search & Rescue,12.98641,76.11297,Low,0,267,1,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1200,2025-10-16 03:00:41,Tumakuru,Fire Outbreak,13.29312,77.12748,High,1,331,3,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1201,2025-12-03 23:56:41,Mangaluru,Road Accident,12.93828,74.81566,High,0,875,23,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1202,2026-06-05 02:31:41,Bengaluru,Civil Unrest,12.9518,77.58612,Low,0,4475,2,Medium,En Route,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1203,2025-09-09 18:43:41,Hassan,Civil Unrest,12.99041,76.10255,Medium,0,231,18,Medium,Resolved,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1204,2026-01-31 04:11:41,Mysuru,Fire Outbreak,12.26321,76.64046,Low,0,1194,4,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1205,2025-12-29 08:52:41,Hassan,Hazmat Leak,13.04357,76.12828,Critical,0,229,8,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1206,2025-08-11 12:04:41,Kalaburagi,Fire Outbreak,17.31444,76.83454,Medium,0,183,12,Low,En Route,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1207,2026-05-03 09:47:41,Hubballi,Fire Outbreak,15.39752,75.10128,Critical,0,390,9,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1208,2025-11-21 04:00:41,Belagavi,Natural Disaster,15.84537,74.5087,Medium,1,359,4,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1209,2026-06-20 12:54:41,Bengaluru,Search & Rescue,12.93956,77.57617,Low,4,4280,12,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1210,2025-09-29 22:17:41,Hubballi,Medical Emergency,15.31717,75.12758,Critical,0,361,22,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1211,2025-08-31 18:06:41,Bengaluru,Civil Unrest,13.02215,77.64227,Critical,1,4354,18,High,On Scene,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1212,2025-11-17 09:16:41,Mangaluru,Civil Unrest,12.93057,74.84332,Low,0,1042,9,Medium,Dispatched,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1213,2025-10-30 04:49:41,Tumakuru,Road Accident,13.36329,77.14224,Critical,0,214,4,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1214,2025-11-02 14:19:41,Mysuru,Natural Disaster,12.25445,76.59912,High,0,1207,14,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1215,2025-08-08 06:53:41,Hubballi,Search & Rescue,15.407,75.07485,High,2,489,6,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1216,2025-11-29 05:01:41,Mangaluru,Road Accident,12.86505,74.82579,Critical,1,985,5,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1217,2025-09-19 00:03:41,Ballari,Fire Outbreak,15.14611,76.92741,Critical,0,258,0,High,Assessed,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1218,2025-08-26 00:04:41,Mangaluru,Hazmat Leak,12.87788,74.84407,Low,1,901,0,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1219,2025-08-13 05:59:41,Ballari,Search & Rescue,15.17652,76.87244,High,0,288,5,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1220,2025-11-05 05:17:41,Tumakuru,Fire Outbreak,13.3778,77.1014,Critical,1,234,5,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1221,2026-04-26 15:03:41,Ballari,Civil Unrest,15.18541,76.86556,Medium,1,199,15,Medium,Reported,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1222,2025-07-28 12:50:41,Hubballi,Hazmat Leak,15.35066,75.11431,Medium,1,510,12,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1223,2025-12-29 19:14:41,Shivamogga,Road Accident,13.92746,75.60187,High,0,185,19,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1224,2025-10-08 03:15:41,Hubballi,Civil Unrest,15.31173,75.18298,High,2,549,3,High,Resolved,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1225,2026-05-09 12:22:41,Belagavi,Hazmat Leak,15.82168,74.53565,Low,2,439,12,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1226,2026-07-12 11:36:41,Mangaluru,Hazmat Leak,12.88249,74.83416,High,3,855,11,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1227,2025-08-07 02:03:41,Mangaluru,Search & Rescue,12.92167,74.81859,Critical,1,885,2,High,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1228,2025-09-23 10:45:41,Kalaburagi,Fire Outbreak,17.29596,76.83747,High,3,120,10,High,Assessed,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1229,2026-01-21 02:23:41,Shivamogga,Hazmat Leak,13.87705,75.52583,Medium,2,319,2,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1230,2026-02-27 20:31:41,Tumakuru,Road Accident,13.34952,77.09439,Medium,5,346,20,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1231,2025-10-16 12:19:41,Shivamogga,Hazmat Leak,13.8908,75.62435,High,0,267,12,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1232,2026-05-05 01:11:41,Hubballi,Hazmat Leak,15.31998,75.15146,Critical,2,504,1,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1233,2025-08-27 07:22:41,Shivamogga,Medical Emergency,13.98042,75.6242,Low,4,178,7,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1234,2025-11-23 22:04:41,Mangaluru,Search & Rescue,12.93044,74.91157,High,0,903,22,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1235,2025-10-12 13:31:41,Hubballi,Fire Outbreak,15.39914,75.15045,Critical,0,433,13,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1236,2025-08-05 09:01:41,Shivamogga,Natural Disaster,13.93542,75.52027,Medium,0,164,9,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1237,2025-09-04 10:38:41,Hubballi,Medical Emergency,15.4189,75.0729,Critical,0,365,10,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1238,2025-08-15 03:21:41,Ballari,Hazmat Leak,15.16394,76.91316,Medium,1,186,3,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1239,2025-09-06 01:25:41,Belagavi,Hazmat Leak,15.83881,74.50419,High,1,309,1,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1240,2026-06-22 20:38:41,Hassan,Road Accident,13.04798,76.06103,Low,0,238,20,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1241,2025-09-16 09:50:41,Belagavi,Hazmat Leak,15.80134,74.46253,High,5,344,9,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1242,2026-01-24 05:28:41,Ballari,Fire Outbreak,15.13809,76.94072,Critical,0,277,5,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1243,2026-07-10 21:06:41,Hubballi,Search & Rescue,15.35747,75.09561,High,1,380,21,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1244,2026-04-12 13:34:41,Shivamogga,Search & Rescue,13.96688,75.55778,Medium,1,318,13,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1245,2025-08-05 16:36:41,Ballari,Road Accident,15.14813,76.88968,Low,0,270,16,Low,On Scene,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1246,2025-11-04 06:08:41,Kalaburagi,Fire Outbreak,17.351,76.84873,Critical,0,276,6,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1247,2025-08-22 02:24:41,Tumakuru,Medical Emergency,13.2886,77.13598,Medium,2,251,2,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1248,2026-07-12 19:37:41,Tumakuru,Civil Unrest,13.34545,77.15679,Critical,3,202,19,High,On Scene,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1249,2025-09-08 09:55:41,Tumakuru,Civil Unrest,13.2927,77.07196,Low,3,312,9,Medium,On Scene,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1250,2025-10-15 08:25:41,Shivamogga,Hazmat Leak,13.97525,75.5398,Critical,1,244,8,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1251,2025-11-17 01:47:41,Kalaburagi,Fire Outbreak,17.34274,76.85754,Critical,3,146,1,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1252,2026-07-10 21:06:41,Hubballi,Search & Rescue,15.41234,75.06643,High,0,518,21,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1253,2026-06-14 02:12:41,Mangaluru,Search & Rescue,12.89016,74.88525,High,0,933,2,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1254,2025-10-08 02:19:41,Belagavi,Natural Disaster,15.89931,74.48656,High,2,353,2,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1255,2025-10-29 01:15:41,Hassan,Civil Unrest,12.99561,76.13626,Low,0,355,1,Medium,Reported,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1256,2026-02-07 20:59:41,Ballari,Medical Emergency,15.08547,76.90465,High,0,192,20,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1257,2026-04-27 11:22:41,Bengaluru,Natural Disaster,12.94063,77.59325,Medium,4,4374,11,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1258,2026-05-07 06:54:41,Hubballi,Road Accident,15.39458,75.14666,Low,0,382,6,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1259,2026-07-03 00:30:41,Belagavi,Natural Disaster,15.87102,74.46999,Low,2,443,0,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1260,2025-12-06 13:57:41,Mangaluru,Road Accident,12.92624,74.79702,High,1,991,13,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1261,2026-06-23 11:35:41,Shivamogga,Road Accident,13.92498,75.53429,Critical,1,151,11,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1262,2026-06-11 10:55:41,Kalaburagi,Fire Outbreak,17.34279,76.81012,Critical,0,277,10,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1263,2025-11-19 01:51:41,Hubballi,Hazmat Leak,15.38343,75.17826,High,0,453,1,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1264,2025-11-28 13:25:41,Tumakuru,Hazmat Leak,13.35846,77.13569,Low,1,399,13,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1265,2026-07-05 17:40:41,Bengaluru,Search & Rescue,12.98156,77.65397,Medium,0,4422,17,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1266,2025-11-28 23:51:41,Shivamogga,Search & Rescue,13.93078,75.60955,Medium,0,244,23,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1267,2025-12-23 13:50:41,Mangaluru,Hazmat Leak,12.96773,74.90395,Low,0,894,13,Low,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1268,2026-05-13 18:39:41,Shivamogga,Search & Rescue,13.90117,75.54339,Low,0,323,18,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1269,2025-10-04 04:12:41,Ballari,Search & Rescue,15.18613,76.92146,Critical,1,182,4,High,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1270,2025-08-29 15:21:41,Tumakuru,Natural Disaster,13.39766,77.16114,Medium,0,343,15,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1271,2026-05-10 05:31:41,Mangaluru,Natural Disaster,12.89171,74.80296,High,0,1004,5,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1272,2025-08-07 17:12:41,Mangaluru,Natural Disaster,12.92784,74.87202,Critical,4,926,17,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1273,2025-11-23 07:44:41,Shivamogga,Search & Rescue,13.98391,75.61514,Medium,0,150,7,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1274,2025-12-18 09:29:41,Hubballi,Civil Unrest,15.32017,75.11003,High,0,514,9,Medium,Resolved,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1275,2026-01-18 06:10:41,Hassan,Hazmat Leak,13.01876,76.08314,Medium,0,360,6,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1276,2025-10-13 03:23:41,Bengaluru,Medical Emergency,12.93901,77.62186,Medium,1,4397,3,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1277,2025-09-12 20:53:41,Bengaluru,Search & Rescue,12.95662,77.61144,Low,1,4289,20,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1278,2025-10-05 06:44:41,Bengaluru,Natural Disaster,12.99437,77.58461,Low,1,4374,6,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1279,2026-02-18 03:32:41,Bengaluru,Hazmat Leak,12.94773,77.614,High,1,4420,3,Critical,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1280,2025-11-30 16:12:41,Kalaburagi,Fire Outbreak,17.28383,76.78798,Critical,0,119,16,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1281,2025-11-16 00:00:41,Tumakuru,Natural Disaster,13.31464,77.05873,Medium,1,296,0,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1282,2026-04-06 02:46:41,Mysuru,Hazmat Leak,12.34463,76.67963,Critical,0,1118,2,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1283,2025-10-16 01:54:41,Mysuru,Natural Disaster,12.34437,76.65672,High,0,1110,1,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1284,2025-08-11 00:54:41,Shivamogga,Hazmat Leak,13.96609,75.54562,Low,0,301,0,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1285,2026-01-10 05:07:41,Mangaluru,Civil Unrest,12.89354,74.90334,High,3,868,5,Medium,En Route,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1286,2025-10-12 03:08:41,Tumakuru,Natural Disaster,13.39468,77.08662,Critical,2,329,3,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1287,2026-05-06 21:28:41,Bengaluru,Fire Outbreak,13.02939,77.63592,Critical,3,4376,21,Critical,Assessed,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1288,2026-02-14 14:02:41,Kalaburagi,Fire Outbreak,17.31527,76.81733,Medium,0,177,14,Low,Reported,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1289,2026-01-08 16:33:41,Hubballi,Search & Rescue,15.3833,75.06548,Medium,5,483,16,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1290,2026-02-01 04:53:41,Kalaburagi,Medical Emergency,17.28113,76.85371,Critical,0,215,4,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1291,2025-08-26 15:20:41,Kalaburagi,Medical Emergency,17.27625,76.85151,Critical,2,253,15,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1292,2026-03-11 14:51:41,Shivamogga,Medical Emergency,13.98632,75.51414,Critical,0,196,14,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1293,2025-07-28 03:25:41,Ballari,Road Accident,15.08996,76.92121,Low,5,249,3,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1294,2026-06-19 21:29:41,Bengaluru,Fire Outbreak,12.97846,77.53462,High,3,4392,21,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1295,2026-05-22 15:45:41,Shivamogga,Search & Rescue,13.96894,75.60609,Critical,0,303,15,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1296,2026-06-08 09:35:41,Shivamogga,Search & Rescue,13.95581,75.52178,Medium,0,221,9,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1297,2026-02-13 03:16:41,Shivamogga,Medical Emergency,13.95415,75.51359,Critical,0,293,3,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1298,2026-01-08 03:48:41,Belagavi,Natural Disaster,15.81221,74.54933,Medium,0,406,3,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1299,2026-06-21 18:32:41,Bengaluru,Civil Unrest,13.0228,77.6351,Low,2,4370,18,Medium,Assessed,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1300,2026-04-05 05:44:41,Ballari,Civil Unrest,15.07992,76.94975,Critical,2,196,5,Medium,On Scene,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1301,2026-05-26 22:48:41,Mangaluru,Natural Disaster,12.94176,74.81141,High,1,926,22,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1302,2026-05-23 22:56:41,Hubballi,Road Accident,15.35244,75.10514,Critical,2,377,22,High,Resolved,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1303,2026-06-07 06:12:41,Hassan,Search & Rescue,12.98307,76.12678,High,1,367,6,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1304,2025-10-18 16:34:41,Kalaburagi,Hazmat Leak,17.35543,76.85669,Medium,5,210,16,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1305,2026-07-17 13:43:41,Shivamogga,Civil Unrest,13.95514,75.59939,Critical,1,338,13,Medium,Resolved,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1306,2025-10-01 01:42:41,Hassan,Search & Rescue,12.98151,76.14428,Low,1,185,1,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1307,2025-12-17 06:48:41,Belagavi,Road Accident,15.82174,74.53196,High,0,262,6,Low,On Scene,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1308,2025-11-17 16:50:41,Bengaluru,Civil Unrest,12.95464,77.58891,Medium,1,4392,16,Medium,Resolved,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1309,2026-07-04 10:35:41,Hubballi,Natural Disaster,15.38785,75.06964,Critical,0,507,10,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1310,2026-07-14 22:41:41,Bengaluru,Search & Rescue,13.00084,77.55897,Critical,2,4462,22,High,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1311,2026-07-03 02:11:41,Kalaburagi,Search & Rescue,17.33529,76.84671,Medium,0,115,2,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1312,2025-11-26 00:21:41,Hassan,Road Accident,12.96152,76.04748,High,0,296,0,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1313,2026-06-22 09:31:41,Mangaluru,Civil Unrest,12.85889,74.90744,Low,2,975,9,Medium,On Scene,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1314,2026-04-03 05:26:41,Hassan,Road Accident,12.99017,76.13668,Medium,4,284,5,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1315,2026-05-31 16:30:41,Hassan,Medical Emergency,12.99561,76.08453,High,0,238,16,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1316,2025-12-30 12:58:41,Bengaluru,Medical Emergency,12.92537,77.57612,Medium,4,4416,12,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1317,2026-03-25 01:18:41,Tumakuru,Fire Outbreak,13.30999,77.14088,High,1,301,1,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1318,2026-04-18 00:40:41,Belagavi,Fire Outbreak,15.82814,74.44758,Medium,5,404,0,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1319,2026-07-13 23:49:41,Belagavi,Search & Rescue,15.87014,74.53053,Critical,2,291,23,High,En Route,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1320,2025-10-18 08:35:41,Mysuru,Natural Disaster,12.32543,76.59785,High,0,1114,8,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1321,2025-12-27 00:24:41,Kalaburagi,Natural Disaster,17.36829,76.88362,Critical,0,160,0,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1322,2026-07-12 02:22:41,Mysuru,Civil Unrest,12.29998,76.65637,Low,2,1217,2,Medium,On Scene,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1323,2026-01-30 12:52:41,Mysuru,Civil Unrest,12.27058,76.66171,Low,0,1285,12,Low,Resolved,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1324,2025-12-17 20:09:41,Bengaluru,Medical Emergency,12.96848,77.59862,Critical,2,4449,20,High,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1325,2026-05-20 12:34:41,Shivamogga,Search & Rescue,13.98479,75.50944,Medium,0,151,12,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1326,2026-04-07 04:10:41,Mysuru,Hazmat Leak,12.27236,76.6692,High,0,1281,4,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1327,2025-08-15 17:29:41,Belagavi,Fire Outbreak,15.86373,74.46803,Medium,1,363,17,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1328,2026-01-04 11:08:41,Hassan,Road Accident,12.95598,76.1232,Low,0,296,11,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1329,2026-06-21 09:44:41,Belagavi,Medical Emergency,15.80171,74.51204,High,0,315,9,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1330,2025-11-09 22:47:41,Mangaluru,Road Accident,12.92197,74.83974,Critical,0,912,22,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1331,2026-01-18 09:31:41,Tumakuru,Hazmat Leak,13.3124,77.09714,High,3,292,9,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1332,2026-04-20 06:16:41,Mysuru,Search & Rescue,12.25689,76.6522,High,2,1128,6,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1333,2026-05-17 06:58:41,Mysuru,Search & Rescue,12.32309,76.68645,Low,2,1215,6,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1334,2026-02-04 07:57:41,Hassan,Civil Unrest,12.97847,76.14988,Critical,1,209,7,Medium,On Scene,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1335,2025-11-18 19:43:41,Hubballi,Fire Outbreak,15.32077,75.12413,Critical,0,352,19,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1336,2026-01-18 01:14:41,Hassan,Civil Unrest,12.96404,76.06171,Medium,1,276,1,Medium,En Route,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1337,2026-02-02 15:58:41,Belagavi,Fire Outbreak,15.79724,74.48203,Medium,1,408,15,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1338,2026-04-23 18:11:41,Bengaluru,Fire Outbreak,12.91639,77.61242,High,2,4332,18,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1339,2025-11-10 16:25:41,Tumakuru,Search & Rescue,13.32304,77.1324,Low,1,275,16,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1340,2025-10-11 07:04:41,Shivamogga,Civil Unrest,13.92832,75.56595,Low,1,177,7,Low,On Scene,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1341,2026-01-04 23:07:41,Hubballi,Road Accident,15.33008,75.08643,Low,1,432,23,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1342,2026-05-08 18:10:41,Ballari,Hazmat Leak,15.13688,76.93229,Critical,0,108,18,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1343,2026-02-11 19:36:41,Hassan,Fire Outbreak,12.9519,76.11127,Medium,0,216,19,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1344,2026-05-25 15:55:41,Bengaluru,Search & Rescue,13.01702,77.62196,High,4,4323,15,High,En Route,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1345,2025-10-12 23:43:41,Mangaluru,Medical Emergency,12.88042,74.84529,Medium,1,952,23,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1346,2026-04-12 16:43:41,Ballari,Natural Disaster,15.15098,76.86966,Critical,0,103,16,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1347,2025-09-17 02:30:41,Mangaluru,Civil Unrest,12.92676,74.81729,Low,3,956,2,Medium,Resolved,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1348,2025-08-10 22:33:41,Mangaluru,Fire Outbreak,12.96234,74.86071,Critical,1,924,22,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1349,2026-07-10 18:06:41,Belagavi,Search & Rescue,15.90231,74.49555,Critical,0,410,18,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1350,2026-02-13 08:12:41,Mangaluru,Search & Rescue,12.88464,74.8879,Low,0,1025,8,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1351,2025-12-27 13:23:41,Bengaluru,Fire Outbreak,12.98096,77.54874,Critical,1,4417,13,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1352,2026-07-02 12:48:41,Mangaluru,Road Accident,12.90523,74.86624,Critical,1,972,12,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1353,2025-12-23 18:22:41,Tumakuru,Medical Emergency,13.34545,77.12091,High,1,296,18,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1354,2026-07-12 05:06:41,Tumakuru,Hazmat Leak,13.36749,77.1566,Low,1,289,5,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1355,2025-07-21 02:52:41,Hassan,Civil Unrest,12.99527,76.08321,Low,0,372,2,Medium,Assessed,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1356,2025-08-07 23:24:41,Ballari,Fire Outbreak,15.1905,76.91365,High,0,116,23,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1357,2026-06-11 15:28:41,Kalaburagi,Civil Unrest,17.34844,76.80868,Low,4,244,15,Medium,Reported,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1358,2026-04-06 16:44:41,Belagavi,Civil Unrest,15.89177,74.54939,High,0,406,16,Medium,Assessed,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1359,2025-12-07 12:22:41,Kalaburagi,Medical Emergency,17.29004,76.77863,Low,5,97,12,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1360,2026-05-01 18:22:41,Tumakuru,Fire Outbreak,13.32785,77.07804,Low,3,309,18,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1361,2026-02-12 16:06:41,Hubballi,Natural Disaster,15.33186,75.17957,Critical,1,402,16,High,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1362,2026-05-09 08:44:41,Mysuru,Fire Outbreak,12.29618,76.6202,High,3,1262,8,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1363,2026-03-11 18:55:41,Tumakuru,Search & Rescue,13.34678,77.1464,High,4,291,18,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1364,2025-12-27 13:22:41,Ballari,Hazmat Leak,15.09335,76.86951,Medium,1,145,13,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1365,2026-01-10 02:35:41,Hassan,Medical Emergency,12.94837,76.14246,High,0,314,2,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1366,2025-10-24 15:47:41,Ballari,Civil Unrest,15.11706,76.88763,High,0,249,15,Medium,Assessed,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1367,2026-05-31 11:09:41,Belagavi,Medical Emergency,15.87795,74.54243,Medium,0,299,11,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1368,2026-04-22 01:54:41,Mysuru,Hazmat Leak,12.34622,76.6605,Critical,1,1252,1,Critical,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1369,2026-04-06 08:25:41,Shivamogga,Civil Unrest,13.94438,75.56718,High,0,346,8,Medium,Assessed,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1370,2026-01-12 12:55:41,Kalaburagi,Natural Disaster,17.28509,76.83739,Critical,4,86,12,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1371,2026-06-29 06:24:41,Mangaluru,Civil Unrest,12.90896,74.81044,Critical,0,851,6,Medium,On Scene,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1372,2026-03-17 19:21:41,Mysuru,Road Accident,12.27485,76.65293,Medium,1,1147,19,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1373,2026-03-06 05:36:41,Mangaluru,Hazmat Leak,12.91395,74.82126,High,0,930,5,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1374,2026-01-30 06:09:41,Kalaburagi,Hazmat Leak,17.35202,76.872,High,2,191,6,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1375,2026-06-06 16:34:41,Mangaluru,Natural Disaster,12.91086,74.79717,Critical,0,1028,16,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1376,2025-08-18 06:52:41,Shivamogga,Civil Unrest,13.96414,75.5441,Low,0,288,6,Low,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1377,2026-04-30 08:22:41,Ballari,Hazmat Leak,15.18008,76.87296,High,0,172,8,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1378,2026-04-20 05:49:41,Tumakuru,Civil Unrest,13.29375,77.15808,Medium,1,329,5,Medium,Dispatched,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1379,2025-12-12 14:40:41,Shivamogga,Search & Rescue,13.90891,75.56935,Critical,3,226,14,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1380,2025-10-09 10:14:41,Mangaluru,Natural Disaster,12.93097,74.90743,Critical,2,864,10,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1381,2026-01-20 23:37:41,Shivamogga,Civil Unrest,13.94826,75.59335,Critical,0,238,23,High,On Scene,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1382,2026-07-12 23:05:41,Ballari,Fire Outbreak,15.12908,76.88347,Medium,1,232,23,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1383,2025-08-30 03:16:41,Mangaluru,Natural Disaster,12.90175,74.80747,Low,0,929,3,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1384,2026-03-02 20:08:41,Mangaluru,Natural Disaster,12.86422,74.90779,High,0,997,20,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1385,2026-03-19 14:55:41,Hassan,Hazmat Leak,13.04782,76.04603,High,2,245,14,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1386,2026-06-09 18:27:41,Hubballi,Hazmat Leak,15.37053,75.08021,Medium,1,441,18,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1387,2026-01-22 13:16:41,Hassan,Civil Unrest,12.98436,76.08426,Medium,2,268,13,Medium,Assessed,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1388,2025-07-23 22:59:41,Hubballi,Search & Rescue,15.30597,75.1268,Medium,0,443,22,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1389,2026-04-25 11:12:41,Ballari,Search & Rescue,15.11535,76.9533,High,1,259,11,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1390,2025-08-28 13:40:41,Hassan,Hazmat Leak,12.99965,76.07259,Critical,2,224,13,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1391,2025-12-03 13:12:41,Hassan,Search & Rescue,13.03894,76.15179,High,0,328,13,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1392,2025-10-23 10:01:41,Mangaluru,Natural Disaster,12.87049,74.80924,Critical,0,974,10,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1393,2025-07-23 07:05:41,Bengaluru,Fire Outbreak,13.02797,77.53726,High,0,4423,7,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1394,2025-08-04 10:05:41,Bengaluru,Road Accident,12.97083,77.57563,Critical,8,4372,10,Critical,Assessed,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1395,2025-11-24 12:53:41,Bengaluru,Civil Unrest,12.94358,77.58169,Critical,0,4459,12,High,Reported,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1396,2025-10-28 14:47:41,Mysuru,Natural Disaster,12.35275,76.66516,Critical,0,1298,14,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1397,2025-08-09 23:59:41,Hassan,Natural Disaster,13.02712,76.06761,High,4,211,23,High,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1398,2026-06-25 06:07:41,Hassan,Road Accident,12.96186,76.10035,Medium,0,190,6,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1399,2025-08-09 18:50:41,Tumakuru,Road Accident,13.31814,77.07408,Low,0,248,18,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1400,2026-07-05 19:21:41,Ballari,Search & Rescue,15.16201,76.88,Low,0,199,19,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1401,2026-04-30 20:48:41,Bengaluru,Hazmat Leak,12.91877,77.61195,Low,0,4326,20,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1402,2025-08-08 15:45:41,Ballari,Natural Disaster,15.16738,76.86396,High,1,150,15,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1403,2026-03-15 08:55:41,Hassan,Medical Emergency,12.98257,76.12624,Medium,1,244,8,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1404,2026-03-08 00:49:41,Hassan,Natural Disaster,12.96644,76.10634,High,2,288,0,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1405,2025-08-20 21:34:41,Hassan,Fire Outbreak,12.99269,76.06486,High,2,227,21,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1406,2026-06-12 10:07:41,Belagavi,Civil Unrest,15.85259,74.49741,Medium,1,314,10,Medium,Reported,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1407,2026-03-24 06:06:41,Hassan,Medical Emergency,13.02627,76.04785,Medium,3,220,6,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1408,2025-08-24 00:59:41,Kalaburagi,Natural Disaster,17.34671,76.82093,High,0,124,0,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1409,2026-02-16 11:50:41,Ballari,Natural Disaster,15.19081,76.96125,Low,0,248,11,Low,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1410,2025-11-06 16:06:41,Bengaluru,Fire Outbreak,13.01044,77.5665,Low,2,4295,16,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1411,2026-04-30 23:35:41,Belagavi,Civil Unrest,15.8535,74.46044,Medium,1,439,23,Medium,En Route,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1412,2025-09-10 05:50:41,Mysuru,Hazmat Leak,12.32775,76.64859,Critical,1,1185,5,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1413,2026-04-26 10:54:41,Hassan,Medical Emergency,12.99539,76.0831,Critical,4,360,10,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1414,2025-11-05 12:49:41,Tumakuru,Hazmat Leak,13.3709,77.10567,High,1,312,12,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1415,2026-05-20 00:33:41,Hubballi,Natural Disaster,15.3479,75.11829,Low,1,546,0,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1416,2026-07-07 08:58:41,Hubballi,Medical Emergency,15.30549,75.18213,High,0,514,8,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1417,2025-09-27 08:23:41,Hassan,Medical Emergency,13.01396,76.15371,Low,0,251,8,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1418,2025-08-27 23:20:41,Belagavi,Fire Outbreak,15.81766,74.53503,Critical,1,293,23,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1419,2026-05-10 12:05:41,Mangaluru,Hazmat Leak,12.91269,74.90388,Low,1,910,12,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1420,2026-06-18 19:59:41,Shivamogga,Natural Disaster,13.91165,75.60616,Low,2,195,19,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1421,2025-10-05 01:43:41,Tumakuru,Road Accident,13.2857,77.11693,Medium,0,339,1,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1422,2026-02-05 04:08:41,Tumakuru,Civil Unrest,13.39572,77.14434,Low,0,257,4,Medium,Dispatched,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1423,2026-02-26 22:08:41,Mysuru,Civil Unrest,12.2929,76.66884,Critical,0,1179,22,High,Assessed,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1424,2026-04-13 07:15:41,Ballari,Hazmat Leak,15.14652,76.91994,Medium,1,299,7,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1425,2026-01-22 11:12:41,Hubballi,Civil Unrest,15.39791,75.10281,Low,0,432,11,Low,Dispatched,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1426,2026-03-02 19:09:41,Shivamogga,Road Accident,13.94117,75.511,Medium,5,273,19,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1427,2025-08-31 03:47:41,Bengaluru,Hazmat Leak,13.02251,77.56262,High,0,4425,3,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1428,2025-09-13 09:28:41,Belagavi,Search & Rescue,15.90357,74.54891,High,0,388,9,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1429,2026-04-25 15:39:41,Bengaluru,Medical Emergency,12.95143,77.6234,Medium,1,4430,15,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1430,2025-10-29 22:39:41,Mangaluru,Natural Disaster,12.93751,74.87619,Low,0,862,22,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1431,2026-06-21 11:55:41,Bengaluru,Fire Outbreak,12.9674,77.64802,Critical,1,4412,11,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1432,2026-07-17 03:57:41,Bengaluru,Natural Disaster,12.9467,77.64061,Medium,5,4381,3,Critical,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1433,2026-07-18 00:02:41,Ballari,Medical Emergency,15.18341,76.92519,Medium,1,191,0,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1434,2026-01-16 20:19:41,Hassan,Hazmat Leak,12.98379,76.10139,Medium,0,316,20,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1435,2025-08-03 17:17:41,Hassan,Road Accident,12.98031,76.05004,Critical,3,342,17,High,Assessed,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1436,2026-07-01 19:55:41,Mangaluru,Medical Emergency,12.89511,74.84314,Low,1,954,19,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1437,2026-04-22 04:13:41,Belagavi,Natural Disaster,15.83978,74.50645,High,3,315,4,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1438,2026-04-13 04:27:41,Mangaluru,Medical Emergency,12.92382,74.87809,Medium,0,991,4,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1439,2025-10-01 23:01:41,Kalaburagi,Civil Unrest,17.37975,76.8124,Low,0,247,23,Medium,Dispatched,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1440,2025-09-24 05:01:41,Tumakuru,Hazmat Leak,13.39454,77.0904,High,0,237,5,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1441,2025-08-28 22:49:41,Kalaburagi,Medical Emergency,17.30172,76.84235,Medium,0,85,22,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1442,2026-03-18 04:10:41,Mangaluru,Hazmat Leak,12.91438,74.86857,High,0,927,4,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1443,2026-06-27 06:48:41,Belagavi,Fire Outbreak,15.79357,74.52944,High,4,294,6,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1444,2025-11-22 13:25:41,Mysuru,Natural Disaster,12.25705,76.69396,Critical,1,1273,13,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1445,2026-05-19 17:33:41,Kalaburagi,Road Accident,17.35794,76.81994,Critical,1,228,17,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1446,2026-04-20 12:47:41,Bengaluru,Search & Rescue,12.97408,77.58879,Low,3,4329,12,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1447,2025-12-21 09:29:41,Hassan,Fire Outbreak,12.99369,76.13442,Medium,0,259,9,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1448,2025-09-03 23:32:41,Tumakuru,Hazmat Leak,13.31453,77.16428,Medium,0,329,23,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1449,2025-07-31 05:29:41,Mangaluru,Hazmat Leak,12.94755,74.90854,Medium,0,914,5,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1450,2025-09-15 22:28:41,Belagavi,Road Accident,15.89561,74.44852,Medium,1,274,22,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1451,2025-10-14 10:36:41,Shivamogga,Hazmat Leak,13.88014,75.59297,Medium,0,226,10,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1452,2026-03-04 09:40:41,Mangaluru,Search & Rescue,12.87355,74.81335,Low,0,911,9,Low,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1453,2026-03-31 17:51:41,Mysuru,Fire Outbreak,12.34363,76.69465,High,0,1199,17,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1454,2026-05-22 19:00:41,Kalaburagi,Civil Unrest,17.37562,76.80285,Critical,0,168,19,Medium,Assessed,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1455,2026-06-18 11:02:41,Hassan,Search & Rescue,12.98057,76.11804,Medium,0,209,11,Low,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1456,2026-02-17 05:10:41,Bengaluru,Road Accident,12.99164,77.63516,High,3,4289,5,High,Resolved,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1457,2026-01-19 01:05:41,Hubballi,Civil Unrest,15.37803,75.14698,Medium,4,499,1,High,Dispatched,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1458,2026-03-17 04:07:41,Shivamogga,Fire Outbreak,13.91413,75.55357,Critical,2,162,4,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1459,2026-06-06 16:05:41,Hubballi,Medical Emergency,15.34421,75.11365,Medium,1,371,16,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1460,2026-04-14 18:39:41,Kalaburagi,Road Accident,17.38177,76.89265,Critical,1,143,18,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1461,2026-05-27 07:45:41,Mangaluru,Hazmat Leak,12.92781,74.85557,Critical,0,885,7,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1462,2026-05-30 13:26:41,Belagavi,Hazmat Leak,15.78989,74.44058,Low,1,291,13,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1463,2025-11-26 02:19:41,Shivamogga,Medical Emergency,13.91186,75.60483,Low,1,288,2,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1464,2026-05-30 00:53:41,Hassan,Fire Outbreak,13.0132,76.13464,High,0,324,0,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1465,2026-06-14 04:30:41,Belagavi,Hazmat Leak,15.82936,74.47825,Critical,3,409,4,Critical,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1466,2025-08-16 16:19:41,Ballari,Road Accident,15.18645,76.92584,Critical,2,182,16,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1467,2026-01-16 02:09:41,Shivamogga,Civil Unrest,13.93652,75.51035,High,2,327,2,High,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1468,2026-05-19 03:55:41,Bengaluru,Civil Unrest,12.9523,77.57963,Medium,1,4357,3,High,Dispatched,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1469,2025-12-20 06:33:41,Shivamogga,Fire Outbreak,13.95508,75.54068,Critical,3,224,6,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1470,2025-07-31 15:57:41,Mangaluru,Search & Rescue,12.86757,74.89019,Medium,3,938,15,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1471,2025-09-07 16:43:41,Mangaluru,Hazmat Leak,12.87693,74.90684,High,2,878,16,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1472,2026-07-05 19:55:41,Belagavi,Hazmat Leak,15.87665,74.49282,Low,0,436,19,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1473,2026-06-11 06:20:41,Shivamogga,Civil Unrest,13.92593,75.51364,High,0,301,6,Medium,Assessed,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1474,2025-10-07 08:07:41,Belagavi,Search & Rescue,15.82409,74.50157,Critical,1,304,8,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1475,2026-07-14 09:36:41,Kalaburagi,Civil Unrest,17.33686,76.78659,High,1,134,9,Medium,Assessed,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1476,2026-06-29 01:06:41,Mangaluru,Road Accident,12.86265,74.86959,Critical,0,855,1,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1477,2025-10-28 22:48:41,Bengaluru,Hazmat Leak,12.92193,77.58163,Critical,1,4342,22,Critical,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1478,2026-07-11 14:06:41,Hassan,Search & Rescue,12.95663,76.15333,Critical,1,198,14,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1479,2026-05-30 08:58:41,Hubballi,Natural Disaster,15.38684,75.14923,Critical,0,394,8,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1480,2026-03-19 03:22:41,Tumakuru,Road Accident,13.3012,77.16407,High,0,206,3,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1481,2025-09-11 10:35:41,Ballari,Road Accident,15.18089,76.89527,Medium,1,181,10,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1482,2025-10-08 15:24:41,Mysuru,Natural Disaster,12.33089,76.64333,Critical,0,1148,15,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1483,2026-07-09 07:11:41,Shivamogga,Natural Disaster,13.89489,75.59139,Critical,1,218,7,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1484,2026-01-01 17:06:41,Mysuru,Search & Rescue,12.32452,76.66483,Critical,0,1219,17,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1485,2026-01-29 10:31:41,Mangaluru,Civil Unrest,12.89106,74.8447,Low,1,969,10,Medium,Resolved,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1486,2026-03-07 17:18:41,Bengaluru,Civil Unrest,12.92246,77.63264,Low,2,4412,17,Medium,En Route,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1487,2026-07-01 09:58:41,Kalaburagi,Hazmat Leak,17.33905,76.79778,High,0,238,9,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1488,2025-08-19 11:57:41,Shivamogga,Civil Unrest,13.98873,75.57803,Critical,2,320,11,Medium,On Scene,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1489,2025-11-16 13:44:41,Bengaluru,Road Accident,12.9117,77.6018,Low,2,4453,13,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1490,2025-10-15 15:08:41,Tumakuru,Natural Disaster,13.35423,77.13941,Critical,0,242,15,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1491,2026-06-27 04:08:41,Hassan,Search & Rescue,12.99335,76.15354,Critical,0,379,4,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1492,2025-09-27 20:51:41,Mysuru,Natural Disaster,12.31361,76.59668,Critical,5,1127,20,Critical,En Route,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1493,2026-03-06 12:22:41,Ballari,Natural Disaster,15.18663,76.94485,Medium,0,184,12,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1494,2026-04-24 18:23:41,Mangaluru,Natural Disaster,12.90507,74.79689,Medium,1,903,18,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1495,2026-04-14 08:29:41,Bengaluru,Fire Outbreak,12.97978,77.61919,Critical,4,4296,8,Critical,On Scene,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1496,2026-06-26 02:43:41,Mysuru,Medical Emergency,12.2986,76.65261,Critical,1,1232,2,High,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1497,2026-03-08 16:57:41,Hassan,Fire Outbreak,13.04297,76.0801,High,1,182,16,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1498,2026-05-20 23:19:41,Kalaburagi,Search & Rescue,17.35776,76.82482,High,0,87,23,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1499,2025-12-15 23:39:41,Kalaburagi,Civil Unrest,17.30095,76.84982,Medium,1,211,23,Medium,Reported,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1500,2025-12-06 08:00:41,Hubballi,Fire Outbreak,15.36287,75.07922,High,0,473,8,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1501,2025-10-16 08:50:41,Mysuru,Hazmat Leak,12.30826,76.68862,Medium,1,1173,8,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1502,2025-10-01 19:59:41,Belagavi,Search & Rescue,15.84789,74.53362,Low,0,266,19,Low,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1503,2025-10-12 06:36:41,Ballari,Natural Disaster,15.16973,76.91095,Medium,1,245,6,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1504,2026-03-19 09:30:41,Shivamogga,Search & Rescue,13.87642,75.53983,Low,0,242,9,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1505,2026-02-26 00:18:41,Hassan,Natural Disaster,12.97524,76.12462,Critical,0,286,0,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1506,2026-01-16 13:39:41,Tumakuru,Hazmat Leak,13.36062,77.16941,Low,0,306,13,Low,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1507,2026-06-29 23:15:41,Hubballi,Fire Outbreak,15.3449,75.09605,High,1,428,23,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1508,2025-07-23 02:00:41,Kalaburagi,Hazmat Leak,17.36216,76.83669,Medium,0,82,2,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1509,2025-08-05 00:39:41,Mysuru,Road Accident,12.29883,76.66166,Medium,1,1150,0,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1510,2026-07-16 03:05:41,Bengaluru,Search & Rescue,13.02422,77.61339,Medium,4,4407,3,High,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1511,2025-11-25 09:29:41,Mangaluru,Hazmat Leak,12.89922,74.88766,Medium,3,989,9,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1512,2025-12-31 08:10:41,Mysuru,Road Accident,12.31245,76.69012,Critical,1,1233,8,High,Reported,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1513,2025-10-18 14:04:41,Hubballi,Road Accident,15.39795,75.10994,Low,0,512,14,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1514,2025-11-07 19:41:41,Belagavi,Natural Disaster,15.86294,74.45911,Low,0,403,19,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1515,2026-03-04 00:57:41,Ballari,Fire Outbreak,15.16525,76.87379,Low,1,150,0,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1516,2026-02-04 18:00:41,Mangaluru,Fire Outbreak,12.93244,74.7961,Critical,0,990,18,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1517,2026-07-06 15:07:41,Ballari,Hazmat Leak,15.13678,76.90987,Low,1,100,15,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1518,2026-06-15 02:23:41,Hassan,Hazmat Leak,13.05941,76.08567,High,0,306,2,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1519,2025-08-08 12:42:41,Shivamogga,Search & Rescue,13.87955,75.56326,High,1,185,12,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1520,2026-02-28 23:12:41,Hubballi,Hazmat Leak,15.38821,75.17158,High,0,527,23,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1521,2026-04-21 20:19:41,Bengaluru,Civil Unrest,12.93477,77.62097,Medium,0,4292,20,Medium,En Route,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1522,2025-08-09 12:07:41,Hassan,Fire Outbreak,13.06299,76.14001,Low,0,247,12,Low,Assessed,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1523,2025-08-24 01:47:41,Hassan,Search & Rescue,13.0022,76.12397,Medium,1,226,1,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1524,2025-07-26 05:40:41,Ballari,Civil Unrest,15.15786,76.91795,Low,0,229,5,Low,Reported,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1525,2025-09-11 03:31:41,Hubballi,Civil Unrest,15.40319,75.07568,Medium,2,362,3,Medium,On Scene,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1526,2026-07-01 12:20:41,Kalaburagi,Natural Disaster,17.29617,76.87083,High,2,276,12,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1527,2026-01-06 02:07:41,Kalaburagi,Search & Rescue,17.33521,76.81289,Medium,2,198,2,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1528,2025-08-08 04:06:41,Mangaluru,Road Accident,12.94501,74.81617,Medium,0,1035,4,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1529,2025-09-02 22:41:41,Kalaburagi,Natural Disaster,17.31484,76.79323,Low,0,115,22,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1530,2026-06-11 08:33:41,Hubballi,Search & Rescue,15.35465,75.16089,Critical,1,391,8,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1531,2026-05-28 02:40:41,Tumakuru,Hazmat Leak,13.30791,77.07495,Low,1,343,2,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1532,2026-05-31 11:55:41,Shivamogga,Medical Emergency,13.92015,75.57503,Low,5,345,11,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1533,2025-10-03 21:54:41,Hassan,Hazmat Leak,12.97351,76.13504,Medium,0,218,21,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1534,2026-02-26 08:21:41,Ballari,Fire Outbreak,15.10056,76.94182,Low,1,157,8,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1535,2026-04-08 03:04:41,Ballari,Civil Unrest,15.0846,76.95025,Medium,0,105,3,Medium,Assessed,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1536,2025-11-12 03:15:41,Ballari,Medical Emergency,15.15052,76.90052,High,0,122,3,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1537,2026-02-27 04:13:41,Tumakuru,Medical Emergency,13.38359,77.09906,Low,0,296,4,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1538,2025-10-30 10:08:41,Ballari,Natural Disaster,15.10077,76.90622,Medium,1,295,10,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1539,2026-01-10 07:56:41,Kalaburagi,Search & Rescue,17.27686,76.79068,Critical,0,114,7,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1540,2025-11-13 02:26:41,Kalaburagi,Civil Unrest,17.28851,76.86965,Medium,1,190,2,Medium,On Scene,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1541,2025-11-22 07:20:41,Ballari,Natural Disaster,15.18286,76.88737,Critical,0,246,7,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1542,2026-03-16 23:49:41,Kalaburagi,Medical Emergency,17.29639,76.8856,Low,0,88,23,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1543,2026-04-30 00:44:41,Bengaluru,Search & Rescue,12.96268,77.58192,Low,0,4328,0,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1544,2026-03-21 21:19:41,Tumakuru,Road Accident,13.39319,77.06993,Medium,1,218,21,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1545,2026-07-14 12:11:41,Ballari,Fire Outbreak,15.18235,76.95107,Critical,0,127,12,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1546,2026-04-16 01:18:41,Ballari,Hazmat Leak,15.16387,76.86156,Low,0,238,1,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1547,2026-01-06 23:59:41,Hubballi,Civil Unrest,15.38847,75.1375,Medium,2,366,23,Medium,Reported,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1548,2025-08-08 11:23:41,Hassan,Fire Outbreak,13.06064,76.12356,Low,0,273,11,Low,Assessed,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1549,2026-04-21 03:41:41,Hassan,Search & Rescue,13.03178,76.10989,Medium,0,246,3,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1550,2026-04-02 21:27:41,Kalaburagi,Search & Rescue,17.37424,76.85864,Medium,0,259,21,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1551,2026-04-17 09:28:41,Bengaluru,Natural Disaster,12.9192,77.57603,Low,0,4386,9,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1552,2025-09-01 02:25:41,Shivamogga,Search & Rescue,13.96589,75.62154,Low,0,326,2,Low,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1553,2025-10-04 06:33:41,Hubballi,Medical Emergency,15.41969,75.07323,High,0,379,6,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1554,2026-06-14 00:18:41,Bengaluru,Civil Unrest,12.94678,77.65095,Medium,0,4364,0,High,Assessed,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1555,2026-06-14 10:31:41,Mysuru,Search & Rescue,12.23844,76.67564,High,0,1168,10,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1556,2025-11-29 07:30:41,Hassan,Road Accident,13.04823,76.09603,Medium,3,241,7,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1557,2025-10-09 22:34:41,Hubballi,Road Accident,15.39707,75.06968,High,0,383,22,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1558,2025-12-28 18:08:41,Mangaluru,Hazmat Leak,12.97088,74.89672,Medium,0,873,18,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1559,2025-10-02 11:28:41,Hubballi,Hazmat Leak,15.34906,75.08862,Low,1,545,11,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1560,2026-03-10 10:09:41,Mangaluru,Fire Outbreak,12.91814,74.81058,Critical,4,1003,10,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1561,2026-05-08 21:09:41,Hassan,Hazmat Leak,13.06427,76.08235,High,0,237,21,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1562,2025-12-23 00:25:41,Ballari,Natural Disaster,15.12004,76.87488,Low,0,210,0,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1563,2025-12-08 06:01:41,Belagavi,Fire Outbreak,15.84322,74.4488,Medium,1,294,6,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1564,2026-05-24 16:03:41,Hassan,Fire Outbreak,13.04913,76.12385,Critical,0,243,16,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1565,2026-01-11 11:19:41,Shivamogga,Natural Disaster,13.91761,75.59402,High,0,152,11,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1566,2026-02-21 23:57:41,Hassan,Natural Disaster,12.95771,76.12994,Critical,2,237,23,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1567,2026-04-13 10:04:41,Mangaluru,Medical Emergency,12.95436,74.86775,Medium,0,1047,10,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1568,2026-05-05 04:12:41,Tumakuru,Road Accident,13.28981,77.10314,Critical,0,292,4,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1569,2026-05-01 23:29:41,Tumakuru,Search & Rescue,13.31394,77.11287,High,2,260,23,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1570,2025-12-13 13:11:41,Bengaluru,Road Accident,13.00655,77.55308,Critical,0,4413,13,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1571,2026-03-22 18:27:41,Belagavi,Natural Disaster,15.79311,74.52947,Low,1,322,18,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1572,2025-08-17 04:20:41,Ballari,Road Accident,15.19631,76.95959,Low,2,132,4,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1573,2025-08-12 09:18:41,Mangaluru,Road Accident,12.89699,74.80235,Critical,1,1041,9,High,On Scene,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1574,2025-12-31 10:52:41,Mysuru,Medical Emergency,12.29746,76.67137,Low,1,1133,10,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1575,2025-09-30 00:08:41,Hubballi,Road Accident,15.33728,75.14776,Low,1,420,0,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1576,2025-11-09 06:50:41,Hubballi,Road Accident,15.34946,75.12219,Medium,0,380,6,Low,On Scene,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1577,2025-09-16 04:59:41,Kalaburagi,Search & Rescue,17.35246,76.8886,Low,0,263,4,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1578,2026-01-10 05:45:41,Ballari,Medical Emergency,15.12119,76.94433,Critical,3,219,5,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1579,2025-11-03 04:05:41,Bengaluru,Medical Emergency,13.00094,77.54883,Medium,1,4341,4,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1580,2026-06-21 16:37:41,Mysuru,Search & Rescue,12.24513,76.67236,Critical,0,1121,16,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1581,2025-09-20 19:13:41,Ballari,Fire Outbreak,15.09367,76.89176,High,1,250,19,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1582,2026-05-11 11:22:41,Belagavi,Fire Outbreak,15.81187,74.47988,Medium,2,438,11,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1583,2025-07-26 16:13:41,Hassan,Civil Unrest,13.0409,76.11615,Low,0,295,16,Low,Resolved,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1584,2025-11-05 16:54:41,Belagavi,Search & Rescue,15.90541,74.45831,Low,5,269,16,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1585,2026-01-29 13:13:41,Ballari,Natural Disaster,15.12338,76.93213,Low,0,170,13,Low,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1586,2026-03-29 11:45:41,Belagavi,Road Accident,15.83861,74.52907,Low,0,353,11,Low,Dispatched,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1587,2025-12-25 21:53:41,Hassan,Natural Disaster,13.03386,76.05247,Low,0,271,21,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1588,2026-03-19 21:23:41,Belagavi,Search & Rescue,15.85617,74.47257,Critical,0,263,21,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1589,2025-08-31 03:09:41,Bengaluru,Fire Outbreak,13.03145,77.5936,Critical,0,4411,3,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1590,2026-01-08 06:38:41,Tumakuru,Hazmat Leak,13.3626,77.17131,Medium,0,395,6,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1591,2026-05-18 08:48:41,Mysuru,Natural Disaster,12.26374,76.63036,High,2,1253,8,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1592,2026-03-08 03:07:41,Tumakuru,Natural Disaster,13.32193,77.134,Critical,1,229,3,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1593,2025-08-22 15:43:41,Ballari,Medical Emergency,15.13907,76.9368,Low,0,110,15,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1594,2025-08-27 21:48:41,Mangaluru,Medical Emergency,12.90002,74.8775,High,1,869,21,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1595,2026-01-10 17:34:41,Ballari,Hazmat Leak,15.17453,76.88563,Critical,0,152,17,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1596,2026-03-02 14:02:41,Bengaluru,Fire Outbreak,13.03049,77.64022,Critical,0,4450,14,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1597,2026-02-03 15:48:41,Mangaluru,Road Accident,12.9209,74.89924,Medium,0,876,15,Low,Reported,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1598,2026-04-04 01:25:41,Kalaburagi,Hazmat Leak,17.3507,76.85351,Critical,0,250,1,High,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1599,2025-08-19 00:37:41,Ballari,Hazmat Leak,15.15033,76.90674,High,2,156,0,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1600,2026-01-29 03:27:41,Mangaluru,Hazmat Leak,12.95453,74.83787,Low,2,975,3,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1601,2025-08-31 22:04:41,Shivamogga,Medical Emergency,13.91933,75.51487,Medium,0,212,22,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1602,2026-05-05 16:57:41,Mysuru,Road Accident,12.27631,76.58177,Low,0,1272,16,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1603,2026-05-08 03:51:41,Hubballi,Fire Outbreak,15.30715,75.12036,High,0,428,3,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1604,2026-02-27 06:31:41,Mysuru,Natural Disaster,12.3187,76.60411,High,0,1159,6,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1605,2026-02-09 07:39:41,Mysuru,Road Accident,12.33665,76.6437,High,0,1299,7,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1606,2026-04-16 15:27:41,Mysuru,Civil Unrest,12.32192,76.64878,High,0,1213,15,Medium,Assessed,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1607,2025-10-29 13:25:41,Shivamogga,Road Accident,13.96538,75.58628,High,0,257,13,Low,Dispatched,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1608,2026-04-09 05:36:41,Kalaburagi,Civil Unrest,17.33154,76.85489,Medium,3,205,5,Medium,En Route,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1609,2026-05-29 13:59:41,Belagavi,Natural Disaster,15.869,74.53657,High,4,356,13,High,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1610,2025-12-19 13:26:41,Bengaluru,Medical Emergency,12.97427,77.57831,Medium,0,4417,13,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1611,2026-05-22 07:25:41,Mysuru,Road Accident,12.31187,76.68092,High,1,1151,7,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1612,2026-02-27 13:41:41,Mysuru,Search & Rescue,12.2538,76.58272,High,0,1211,13,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1613,2025-08-09 23:31:41,Belagavi,Road Accident,15.80882,74.45407,High,1,285,23,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1614,2026-02-12 11:42:41,Bengaluru,Civil Unrest,13.01475,77.54467,High,2,4460,11,High,Resolved,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1615,2026-04-01 03:33:41,Mysuru,Search & Rescue,12.28343,76.68018,Medium,0,1214,3,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1616,2025-09-19 10:21:41,Kalaburagi,Road Accident,17.38366,76.88609,Critical,3,127,10,High,On Scene,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1617,2025-12-06 14:26:41,Tumakuru,Natural Disaster,13.3759,77.14328,Medium,0,235,14,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1618,2026-07-03 07:17:41,Kalaburagi,Hazmat Leak,17.27641,76.83832,Low,0,164,7,Low,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1619,2025-08-05 23:42:41,Shivamogga,Road Accident,13.92693,75.55223,Low,1,331,23,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1620,2026-04-18 07:54:41,Belagavi,Hazmat Leak,15.82006,74.48386,High,3,387,7,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1621,2025-11-16 09:13:41,Tumakuru,Road Accident,13.28014,77.16929,High,0,364,9,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1622,2025-08-29 15:30:41,Ballari,Search & Rescue,15.15516,76.96694,Critical,2,154,15,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1623,2026-04-04 02:22:41,Tumakuru,Natural Disaster,13.39038,77.09393,Low,2,339,2,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1624,2026-06-12 20:11:41,Kalaburagi,Road Accident,17.35721,76.84003,Critical,1,232,20,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1625,2025-08-30 03:10:41,Ballari,Natural Disaster,15.17432,76.87773,Medium,1,162,3,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1626,2025-12-29 14:30:41,Hassan,Hazmat Leak,13.03283,76.13471,Medium,2,317,14,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1627,2026-02-16 11:11:41,Mangaluru,Search & Rescue,12.88538,74.8785,High,2,889,11,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1628,2026-06-15 19:40:41,Tumakuru,Medical Emergency,13.39257,77.16012,Low,4,384,19,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1629,2026-05-22 08:09:41,Mysuru,Hazmat Leak,12.3527,76.60319,Medium,0,1223,8,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1630,2026-06-28 15:07:41,Shivamogga,Fire Outbreak,13.89031,75.57617,Critical,2,335,15,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1631,2025-09-23 13:54:41,Belagavi,Search & Rescue,15.81257,74.54113,High,0,348,13,Low,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1632,2025-10-01 00:18:41,Kalaburagi,Hazmat Leak,17.29557,76.87319,Medium,0,161,0,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1633,2025-12-31 22:25:41,Belagavi,Road Accident,15.86382,74.54658,Critical,0,343,22,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1634,2025-08-14 10:59:41,Belagavi,Hazmat Leak,15.8753,74.52271,High,0,361,10,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1635,2026-01-30 09:25:41,Ballari,Hazmat Leak,15.18839,76.98101,Low,0,200,9,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1636,2026-01-08 14:08:41,Shivamogga,Fire Outbreak,13.88577,75.61517,Medium,0,250,14,Low,Reported,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1637,2026-03-31 08:47:41,Shivamogga,Road Accident,13.95513,75.56005,Low,0,345,8,Low,Dispatched,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1638,2025-10-11 10:47:41,Tumakuru,Civil Unrest,13.31315,77.15923,High,1,287,10,Medium,En Route,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1639,2025-11-13 05:02:41,Mangaluru,Hazmat Leak,12.92078,74.90674,Critical,0,879,5,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1640,2026-07-17 17:31:41,Hubballi,Fire Outbreak,15.32433,75.12006,Critical,0,421,17,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1641,2025-12-11 05:53:41,Ballari,Medical Emergency,15.0929,76.94777,Low,0,140,5,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1642,2026-04-14 18:11:41,Hassan,Hazmat Leak,13.04591,76.11019,Medium,1,374,18,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1643,2026-07-02 03:25:41,Mysuru,Fire Outbreak,12.26534,76.63917,High,0,1236,3,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1644,2026-07-16 21:30:41,Kalaburagi,Road Accident,17.3812,76.78703,Medium,0,172,21,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1645,2026-05-06 04:13:41,Hubballi,Fire Outbreak,15.376,75.0647,Critical,0,496,4,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1646,2025-11-18 12:05:41,Hubballi,Fire Outbreak,15.34348,75.07066,Critical,0,401,12,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1647,2026-02-25 23:51:41,Belagavi,Road Accident,15.80925,74.53124,Medium,0,348,23,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1648,2026-02-02 15:17:41,Kalaburagi,Search & Rescue,17.28545,76.85416,High,1,177,15,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1649,2026-02-22 02:02:41,Kalaburagi,Search & Rescue,17.32047,76.86508,High,1,166,2,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1650,2026-06-15 16:05:41,Shivamogga,Hazmat Leak,13.98669,75.58927,Medium,4,255,16,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1651,2025-12-19 07:33:41,Ballari,Natural Disaster,15.13188,76.97026,High,0,125,7,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1652,2026-03-13 21:46:41,Hubballi,Fire Outbreak,15.37292,75.13012,Low,1,432,21,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1653,2025-10-18 05:53:41,Hubballi,Search & Rescue,15.34735,75.13427,Low,0,482,5,Low,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1654,2026-06-27 14:39:41,Bengaluru,Road Accident,12.92159,77.63981,High,1,4370,14,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1655,2026-05-24 08:55:41,Shivamogga,Medical Emergency,13.98591,75.61266,Medium,0,299,8,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1656,2026-03-11 22:25:41,Mysuru,Natural Disaster,12.28786,76.58155,Low,0,1231,22,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1657,2026-06-29 12:51:41,Kalaburagi,Search & Rescue,17.35681,76.81064,High,1,272,12,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1658,2025-08-01 06:30:41,Mysuru,Fire Outbreak,12.25081,76.58107,Low,1,1137,6,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1659,2025-10-02 15:27:41,Mangaluru,Hazmat Leak,12.93207,74.84829,Medium,0,1003,15,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1660,2026-03-06 18:15:41,Mysuru,Hazmat Leak,12.25573,76.59769,Critical,4,1194,18,Critical,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1661,2026-02-25 13:54:41,Hubballi,Fire Outbreak,15.37303,75.16406,High,0,476,13,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1662,2026-05-17 23:39:41,Kalaburagi,Road Accident,17.3412,76.84082,Low,0,177,23,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1663,2025-12-03 20:26:41,Ballari,Fire Outbreak,15.10723,76.86868,Critical,1,210,20,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1664,2025-12-13 23:12:41,Mysuru,Road Accident,12.29517,76.69208,Critical,1,1104,23,High,En Route,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1665,2026-06-20 14:08:41,Shivamogga,Civil Unrest,13.92247,75.56902,High,3,320,14,Medium,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1666,2025-10-09 19:13:41,Tumakuru,Hazmat Leak,13.39438,77.15397,High,2,359,19,High,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1667,2026-02-16 15:19:41,Mysuru,Medical Emergency,12.31585,76.59489,Medium,1,1120,15,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1668,2026-04-02 01:51:41,Belagavi,Road Accident,15.85652,74.55761,High,0,281,1,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1669,2026-01-16 01:49:41,Shivamogga,Fire Outbreak,13.92157,75.58221,Medium,0,348,1,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1670,2026-02-28 14:53:41,Hubballi,Search & Rescue,15.41226,75.16641,Low,1,535,14,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1671,2025-09-10 05:40:41,Mysuru,Search & Rescue,12.3296,76.65256,Low,2,1108,5,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1672,2025-09-07 04:41:41,Belagavi,Road Accident,15.89902,74.45654,Critical,2,349,4,High,Dispatched,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1673,2025-07-22 07:53:41,Shivamogga,Medical Emergency,13.9682,75.52286,Critical,4,303,7,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1674,2026-06-06 21:15:41,Shivamogga,Road Accident,13.90431,75.52865,High,1,233,21,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1675,2026-03-10 16:50:41,Hassan,Search & Rescue,12.99781,76.06998,Critical,0,261,16,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1676,2025-08-23 02:21:41,Shivamogga,Search & Rescue,13.98315,75.56121,Low,1,253,2,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1677,2026-06-12 04:57:41,Tumakuru,Fire Outbreak,13.39703,77.07372,Critical,2,332,4,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1678,2026-07-12 17:55:41,Bengaluru,Search & Rescue,13.02893,77.65221,High,0,4457,17,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1679,2025-11-01 17:39:41,Shivamogga,Road Accident,13.97901,75.50905,Medium,1,239,17,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1680,2025-08-31 01:34:41,Ballari,Search & Rescue,15.1631,76.96792,Critical,2,276,1,High,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1681,2025-12-25 16:21:41,Tumakuru,Medical Emergency,13.36621,77.14281,High,0,302,16,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1682,2026-02-20 16:07:41,Mangaluru,Civil Unrest,12.85691,74.90284,High,0,1004,16,Medium,Resolved,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1683,2025-09-20 14:19:41,Bengaluru,Civil Unrest,13.01259,77.56577,High,0,4431,14,Medium,On Scene,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1684,2026-05-08 21:08:41,Bengaluru,Search & Rescue,12.96598,77.65255,Medium,0,4336,21,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1685,2025-09-07 04:45:41,Tumakuru,Road Accident,13.34156,77.08372,Medium,2,272,4,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1686,2026-06-30 16:25:41,Tumakuru,Medical Emergency,13.28903,77.06146,Critical,0,215,16,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1687,2026-07-06 15:46:41,Hassan,Road Accident,13.00947,76.08997,Critical,1,379,15,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1688,2026-04-15 03:44:41,Mangaluru,Hazmat Leak,12.87142,74.81125,Critical,0,990,3,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1689,2026-02-13 03:07:41,Ballari,Civil Unrest,15.1362,76.95098,High,3,123,3,High,Dispatched,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1690,2025-12-16 15:01:41,Kalaburagi,Fire Outbreak,17.30445,76.83703,High,0,154,15,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1691,2026-03-26 00:07:41,Mangaluru,Road Accident,12.94816,74.84661,High,0,1013,0,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1692,2026-01-28 15:53:41,Shivamogga,Natural Disaster,13.87801,75.51346,High,1,330,15,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1693,2025-10-03 23:20:41,Kalaburagi,Hazmat Leak,17.28564,76.79092,Critical,2,213,23,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1694,2026-06-27 14:47:41,Kalaburagi,Medical Emergency,17.34944,76.82346,Critical,0,89,14,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1695,2026-05-01 02:12:41,Mysuru,Civil Unrest,12.33971,76.66427,High,1,1124,2,High,On Scene,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1696,2025-07-28 03:42:41,Hassan,Civil Unrest,13.01642,76.04894,Medium,2,280,3,Medium,On Scene,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1697,2026-05-11 14:05:41,Mangaluru,Medical Emergency,12.96959,74.829,Medium,2,1017,14,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1698,2025-07-31 16:20:41,Kalaburagi,Natural Disaster,17.30815,76.84497,Low,0,116,16,Low,En Route,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1699,2025-09-02 04:19:41,Hubballi,Civil Unrest,15.31562,75.18157,Medium,0,386,4,Medium,En Route,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1700,2025-09-07 10:09:41,Mangaluru,Medical Emergency,12.86117,74.91133,Low,1,909,10,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1701,2026-05-15 07:31:41,Shivamogga,Fire Outbreak,13.90085,75.62109,Low,0,300,7,Low,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1702,2026-03-23 00:26:41,Hassan,Fire Outbreak,12.99341,76.05641,High,0,261,0,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1703,2025-09-21 09:36:41,Belagavi,Civil Unrest,15.89935,74.43993,Low,0,360,9,Low,En Route,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1704,2025-11-21 17:27:41,Ballari,Medical Emergency,15.08947,76.9377,Medium,0,297,17,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1705,2025-08-18 15:17:41,Ballari,Search & Rescue,15.08442,76.95892,High,1,133,15,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1706,2025-08-11 05:47:41,Hubballi,Road Accident,15.40544,75.10962,Medium,1,452,5,Low,On Scene,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1707,2025-12-09 13:13:41,Kalaburagi,Hazmat Leak,17.27809,76.78507,Low,2,225,13,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1708,2026-07-16 14:17:41,Hassan,Hazmat Leak,13.06209,76.0808,High,1,375,14,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1709,2026-06-14 00:38:41,Shivamogga,Civil Unrest,13.9109,75.56328,High,0,288,0,Medium,En Route,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1710,2026-06-16 20:04:41,Bengaluru,Natural Disaster,13.01977,77.61532,Critical,2,4387,20,Critical,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1711,2026-05-22 11:24:41,Bengaluru,Natural Disaster,13.01871,77.63253,Low,0,4442,11,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1712,2025-12-09 21:58:41,Bengaluru,Medical Emergency,12.92657,77.57906,Critical,0,4428,21,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1713,2026-03-28 11:02:41,Shivamogga,Hazmat Leak,13.89288,75.60605,High,2,194,11,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1714,2026-02-06 03:55:41,Ballari,Medical Emergency,15.18794,76.94624,Low,0,264,3,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1715,2025-08-21 04:16:41,Kalaburagi,Medical Emergency,17.32974,76.79476,Medium,0,105,4,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1716,2026-07-08 21:34:41,Belagavi,Road Accident,15.89542,74.52517,Medium,2,254,21,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1717,2025-08-14 10:27:41,Hubballi,Fire Outbreak,15.38638,75.16997,Critical,1,538,10,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1718,2025-11-10 01:17:41,Hubballi,Natural Disaster,15.31931,75.1262,High,1,358,1,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1719,2025-07-31 23:14:41,Hassan,Medical Emergency,13.00106,76.04322,High,0,294,23,Medium,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1720,2026-06-04 03:01:41,Tumakuru,Medical Emergency,13.39413,77.16404,Medium,0,212,3,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1721,2026-03-18 07:21:41,Tumakuru,Hazmat Leak,13.37617,77.1251,High,2,249,7,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1722,2026-05-11 03:05:41,Shivamogga,Fire Outbreak,13.93226,75.53651,Critical,2,275,3,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1723,2026-03-02 01:19:41,Bengaluru,Hazmat Leak,12.95689,77.64141,Low,2,4292,1,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1724,2025-09-06 19:48:41,Tumakuru,Civil Unrest,13.28709,77.13531,Low,0,276,19,Low,En Route,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1725,2026-02-23 19:39:41,Belagavi,Civil Unrest,15.89345,74.5322,Low,0,342,19,Low,Reported,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1726,2025-09-12 03:00:41,Shivamogga,Fire Outbreak,13.94801,75.58919,Critical,1,267,3,High,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1727,2026-02-19 15:46:41,Mysuru,Civil Unrest,12.30695,76.68029,Medium,1,1151,15,Medium,On Scene,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1728,2026-04-07 20:48:41,Ballari,Fire Outbreak,15.10171,76.87792,Low,0,216,20,Low,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1729,2025-12-15 11:00:41,Hubballi,Medical Emergency,15.37474,75.12894,Medium,0,470,11,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1730,2025-10-29 20:58:41,Kalaburagi,Medical Emergency,17.34862,76.79165,Low,0,119,20,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1731,2026-05-11 18:21:41,Mysuru,Hazmat Leak,12.27679,76.65954,Critical,1,1166,18,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1732,2026-06-11 07:44:41,Hubballi,Natural Disaster,15.35494,75.08347,Low,0,533,7,Low,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1733,2026-02-08 05:52:41,Ballari,Hazmat Leak,15.15427,76.89008,High,2,175,5,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1734,2026-06-07 18:58:41,Shivamogga,Civil Unrest,13.87109,75.55105,Low,0,238,18,Low,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1735,2025-10-16 10:54:41,Bengaluru,Road Accident,13.02864,77.55849,Medium,0,4332,10,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1736,2026-06-30 04:24:41,Belagavi,Search & Rescue,15.81112,74.44028,High,3,254,4,High,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1737,2025-10-14 16:51:41,Mysuru,Natural Disaster,12.27641,76.60463,Medium,0,1174,16,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1738,2026-01-28 22:23:41,Tumakuru,Medical Emergency,13.38461,77.06185,Medium,2,238,22,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1739,2025-10-03 10:15:41,Kalaburagi,Fire Outbreak,17.32124,76.85064,Medium,2,138,10,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1740,2026-03-16 21:39:41,Hubballi,Civil Unrest,15.40944,75.16618,Critical,0,366,21,Medium,Reported,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1741,2025-12-30 22:23:41,Mangaluru,Hazmat Leak,12.91513,74.88616,High,0,942,22,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1742,2026-06-16 01:13:41,Ballari,Road Accident,15.16528,76.92078,Critical,1,258,1,High,Assessed,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1743,2025-10-07 11:16:41,Belagavi,Medical Emergency,15.84395,74.46583,High,0,325,11,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1744,2026-04-07 19:21:41,Mysuru,Natural Disaster,12.25192,76.58948,High,0,1108,19,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1745,2025-10-18 14:14:41,Ballari,Search & Rescue,15.13551,76.91047,Critical,0,176,14,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1746,2025-09-07 03:04:41,Mysuru,Search & Rescue,12.27889,76.58929,Low,2,1285,3,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1747,2026-07-03 08:12:41,Bengaluru,Hazmat Leak,12.97712,77.57465,High,0,4429,8,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1748,2026-01-12 12:25:41,Kalaburagi,Search & Rescue,17.38946,76.89411,High,0,139,12,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1749,2025-11-03 15:14:41,Bengaluru,Search & Rescue,12.96824,77.59612,Medium,2,4325,15,Medium,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1750,2025-10-23 13:49:41,Kalaburagi,Hazmat Leak,17.36402,76.86521,Critical,0,97,13,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1751,2025-09-22 09:47:41,Tumakuru,Civil Unrest,13.30435,77.108,Low,0,315,9,Low,Reported,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1752,2026-02-10 22:34:41,Ballari,Road Accident,15.17665,76.96152,Medium,0,237,22,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1753,2026-01-04 18:40:41,Shivamogga,Fire Outbreak,13.94033,75.57621,Medium,0,340,18,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1754,2026-02-01 06:30:41,Kalaburagi,Natural Disaster,17.33857,76.82121,Medium,4,92,6,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1755,2025-10-17 01:52:41,Shivamogga,Road Accident,13.93824,75.56228,Low,0,284,1,Low,Resolved,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1756,2026-06-21 16:04:41,Kalaburagi,Fire Outbreak,17.32833,76.7967,Critical,0,126,16,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1757,2025-09-23 17:26:41,Bengaluru,Road Accident,12.95584,77.53593,Critical,0,4477,17,High,En Route,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1758,2026-07-17 21:30:41,Mysuru,Medical Emergency,12.28248,76.68783,Medium,3,1161,21,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1759,2025-09-30 14:04:41,Kalaburagi,Medical Emergency,17.33871,76.81154,Critical,0,81,14,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1760,2025-09-03 09:41:41,Kalaburagi,Civil Unrest,17.36661,76.8374,Critical,0,195,9,Medium,En Route,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1761,2025-10-16 13:15:41,Shivamogga,Road Accident,13.95394,75.5935,Critical,1,311,13,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1762,2026-07-11 01:15:41,Kalaburagi,Hazmat Leak,17.35769,76.82924,Medium,1,99,1,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1763,2025-11-07 15:26:41,Hubballi,Hazmat Leak,15.41061,75.12853,Low,1,494,15,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1764,2025-11-02 16:02:41,Mysuru,Fire Outbreak,12.35524,76.58858,High,0,1132,16,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1765,2025-10-26 12:02:41,Bengaluru,Hazmat Leak,12.92038,77.61794,Critical,0,4429,12,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1766,2026-04-25 21:15:41,Hubballi,Road Accident,15.31846,75.17406,Critical,0,363,21,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1767,2025-09-08 05:18:41,Ballari,Search & Rescue,15.09623,76.95985,Medium,0,103,5,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1768,2026-01-18 05:13:41,Hassan,Hazmat Leak,13.03617,76.06281,Low,1,210,5,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1769,2026-06-12 21:45:41,Bengaluru,Natural Disaster,13.01872,77.59848,Low,2,4442,21,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1770,2025-10-30 07:23:41,Mysuru,Fire Outbreak,12.28267,76.6164,Low,0,1175,7,Low,Assessed,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1771,2025-08-20 07:56:41,Belagavi,Fire Outbreak,15.80067,74.4883,High,2,385,7,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1772,2026-06-04 06:39:41,Mangaluru,Civil Unrest,12.94098,74.80128,Low,2,914,6,Low,Assessed,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1773,2025-07-26 12:41:41,Hassan,Medical Emergency,12.99461,76.09395,Medium,0,244,12,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1774,2025-08-22 06:26:41,Bengaluru,Fire Outbreak,12.9583,77.58965,High,1,4353,6,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1775,2026-01-01 20:44:41,Kalaburagi,Hazmat Leak,17.32965,76.89316,Medium,0,98,20,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1776,2025-08-22 10:01:41,Mangaluru,Hazmat Leak,12.89395,74.87224,High,5,983,10,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1777,2025-07-25 07:01:41,Kalaburagi,Hazmat Leak,17.32357,76.83562,Medium,1,220,7,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1778,2026-01-26 15:18:41,Mysuru,Search & Rescue,12.27286,76.66795,Medium,1,1111,15,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1779,2025-12-08 10:41:41,Mangaluru,Medical Emergency,12.89919,74.87304,Critical,1,915,10,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1780,2026-01-04 10:15:41,Hassan,Search & Rescue,13.04221,76.09239,High,2,225,10,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1781,2025-12-30 05:28:41,Hassan,Medical Emergency,12.95369,76.15272,Medium,1,256,5,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1782,2025-10-31 04:05:41,Bengaluru,Medical Emergency,12.91935,77.5936,Low,1,4308,4,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-1783,2026-03-15 09:10:41,Kalaburagi,Medical Emergency,17.33556,76.86973,Medium,1,165,9,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1784,2026-06-09 06:17:41,Belagavi,Medical Emergency,15.81909,74.45887,High,0,339,6,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1785,2026-05-27 23:27:41,Mysuru,Natural Disaster,12.34992,76.62255,Medium,0,1184,23,High,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1786,2026-05-19 17:09:41,Ballari,Search & Rescue,15.08178,76.90717,Low,2,284,17,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1787,2025-08-24 10:08:41,Mangaluru,Natural Disaster,12.88498,74.85164,High,0,971,10,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1788,2026-01-26 15:25:41,Ballari,Fire Outbreak,15.10289,76.97134,Low,2,246,15,Low,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1789,2026-02-13 01:58:41,Tumakuru,Natural Disaster,13.39566,77.09878,High,1,317,1,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1790,2026-01-13 16:45:41,Tumakuru,Search & Rescue,13.39106,77.07348,Critical,4,354,16,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1791,2026-01-20 20:45:41,Shivamogga,Natural Disaster,13.95347,75.58621,Medium,0,156,20,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1792,2025-11-22 19:37:41,Bengaluru,Road Accident,12.9953,77.61204,Critical,4,4309,19,High,Resolved,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1793,2025-08-29 16:58:41,Mangaluru,Hazmat Leak,12.85558,74.88852,Critical,0,967,16,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1794,2026-01-30 18:19:41,Tumakuru,Hazmat Leak,13.2991,77.10522,High,1,306,18,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1795,2026-01-11 04:17:41,Tumakuru,Search & Rescue,13.3695,77.16492,Low,0,314,4,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1796,2025-07-19 03:04:41,Belagavi,Road Accident,15.9013,74.48546,Low,5,413,3,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1797,2026-07-14 04:12:41,Tumakuru,Hazmat Leak,13.3422,77.13254,Critical,0,274,4,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1798,2025-10-20 06:16:41,Mangaluru,Civil Unrest,12.91441,74.80923,Medium,0,861,6,Low,En Route,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1799,2025-09-20 08:04:41,Ballari,Search & Rescue,15.15462,76.93633,Medium,0,117,8,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1800,2025-07-22 21:37:41,Bengaluru,Hazmat Leak,12.98188,77.59195,Low,0,4333,21,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1801,2026-01-07 19:27:41,Mysuru,Natural Disaster,12.26113,76.67441,High,4,1194,19,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1802,2026-01-28 19:03:41,Shivamogga,Road Accident,13.95172,75.54927,Medium,4,283,19,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1803,2025-09-28 00:38:41,Shivamogga,Search & Rescue,13.96665,75.50847,Critical,1,327,0,High,Reported,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1804,2026-06-21 15:32:41,Hassan,Search & Rescue,12.98074,76.12651,Medium,0,303,15,Low,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1805,2025-08-11 23:20:41,Belagavi,Search & Rescue,15.79008,74.51427,High,0,322,23,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1806,2026-03-19 21:54:41,Ballari,Hazmat Leak,15.10743,76.91954,Low,0,287,21,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1807,2026-04-03 01:08:41,Mysuru,Medical Emergency,12.32391,76.61466,Medium,2,1275,1,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1808,2025-09-16 15:42:41,Mysuru,Civil Unrest,12.27196,76.66017,Critical,0,1189,15,Medium,On Scene,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1809,2025-08-02 05:59:41,Belagavi,Hazmat Leak,15.8189,74.45815,Low,0,448,5,Low,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1810,2026-06-24 04:59:41,Tumakuru,Road Accident,13.37116,77.08045,Critical,4,334,4,High,On Scene,Ambulance,Multi-vehicle collision on main highway in Tumakuru sector.
+INC-1811,2026-05-22 02:41:41,Ballari,Search & Rescue,15.09025,76.94441,Medium,4,253,2,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1812,2026-02-27 07:14:41,Tumakuru,Hazmat Leak,13.38842,77.14316,Critical,1,357,7,High,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1813,2026-01-23 04:54:41,Mysuru,Road Accident,12.27072,76.59277,Medium,1,1123,4,Medium,Dispatched,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1814,2025-12-29 11:51:41,Tumakuru,Fire Outbreak,13.34843,77.0542,Medium,2,395,11,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1815,2026-03-11 10:09:41,Mangaluru,Medical Emergency,12.91647,74.86819,Low,0,957,10,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1816,2026-07-13 01:38:41,Belagavi,Civil Unrest,15.84968,74.49239,High,0,383,1,Medium,Dispatched,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1817,2025-12-15 22:24:41,Hubballi,Road Accident,15.36499,75.14663,Critical,1,393,22,High,Reported,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1818,2025-10-18 15:46:41,Shivamogga,Search & Rescue,13.88822,75.59411,Medium,1,160,15,Low,En Route,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1819,2026-01-07 13:43:41,Hubballi,Search & Rescue,15.42283,75.14311,Medium,8,459,13,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1820,2026-07-12 17:25:41,Shivamogga,Civil Unrest,13.96083,75.55503,High,0,334,17,Medium,Reported,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1821,2026-03-10 20:10:41,Mangaluru,Search & Rescue,12.89291,74.89095,Low,2,991,20,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1822,2026-06-17 00:23:41,Mangaluru,Medical Emergency,12.90713,74.85389,Medium,0,999,0,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1823,2026-07-01 05:59:41,Kalaburagi,Search & Rescue,17.28193,76.86856,Medium,0,276,5,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1824,2026-05-18 13:09:41,Mysuru,Fire Outbreak,12.27847,76.63627,Low,5,1230,13,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1825,2025-10-15 20:47:41,Tumakuru,Natural Disaster,13.3086,77.06826,Critical,0,319,20,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1826,2026-01-23 00:07:41,Mysuru,Hazmat Leak,12.32913,76.68319,Critical,0,1230,0,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1827,2026-05-08 15:17:41,Mysuru,Civil Unrest,12.25045,76.65637,Medium,0,1214,15,Medium,Resolved,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1828,2026-01-01 02:45:41,Mysuru,Natural Disaster,12.33112,76.60113,Critical,0,1125,2,High,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1829,2026-04-20 22:52:41,Mangaluru,Natural Disaster,12.90274,74.88009,Critical,0,1017,22,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Mangaluru sector.
+INC-1830,2025-10-19 00:35:41,Mysuru,Hazmat Leak,12.32622,76.6043,Low,0,1219,0,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1831,2025-08-05 02:07:41,Shivamogga,Medical Emergency,13.88467,75.52356,Medium,0,201,2,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Shivamogga sector.
+INC-1832,2026-04-10 09:42:41,Hubballi,Natural Disaster,15.34833,75.12933,Low,0,359,9,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1833,2026-07-06 03:42:41,Ballari,Road Accident,15.09618,76.92025,High,1,202,3,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1834,2025-11-06 18:22:41,Belagavi,Search & Rescue,15.79411,74.4547,Medium,4,370,18,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1835,2025-10-10 12:29:41,Mangaluru,Civil Unrest,12.94159,74.84664,High,0,979,12,Medium,Reported,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1836,2026-06-08 22:41:41,Hubballi,Medical Emergency,15.38588,75.17682,Medium,0,496,22,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1837,2026-02-26 12:01:41,Shivamogga,Civil Unrest,13.93754,75.58583,Medium,0,180,12,Low,On Scene,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1838,2026-01-20 10:49:41,Belagavi,Fire Outbreak,15.799,74.45265,Critical,0,378,10,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1839,2026-01-28 03:50:41,Mangaluru,Fire Outbreak,12.95836,74.82309,Low,0,1043,3,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Mangaluru sector.
+INC-1840,2026-05-07 09:35:41,Mangaluru,Civil Unrest,12.91728,74.90106,Critical,0,919,9,Medium,Dispatched,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1841,2026-07-01 17:35:41,Kalaburagi,Road Accident,17.28159,76.78006,Critical,0,241,17,Medium,On Scene,Ambulance,Multi-vehicle collision on main highway in Kalaburagi sector.
+INC-1842,2026-05-05 23:17:41,Tumakuru,Fire Outbreak,13.33642,77.06931,Medium,1,228,23,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1843,2026-01-16 14:32:41,Shivamogga,Civil Unrest,13.9548,75.53799,Critical,1,186,14,Medium,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1844,2025-12-22 13:49:41,Hubballi,Hazmat Leak,15.41901,75.12647,Medium,0,521,13,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1845,2025-12-12 17:59:41,Mysuru,Medical Emergency,12.31196,76.5886,Low,0,1111,17,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1846,2026-06-30 17:44:41,Bengaluru,Civil Unrest,13.02706,77.58548,Medium,0,4383,17,Medium,Reported,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1847,2026-01-11 07:47:41,Tumakuru,Search & Rescue,13.28087,77.07682,Low,1,340,7,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1848,2026-04-13 07:11:41,Hassan,Natural Disaster,13.02929,76.04768,Medium,1,356,7,Medium,Reported,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1849,2025-09-14 10:58:41,Shivamogga,Fire Outbreak,13.97063,75.56974,Critical,0,184,10,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1850,2025-12-01 06:00:41,Belagavi,Search & Rescue,15.88951,74.53979,Low,0,346,6,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1851,2026-03-25 01:22:41,Kalaburagi,Hazmat Leak,17.31693,76.88507,Low,4,258,1,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1852,2026-02-09 11:00:41,Kalaburagi,Fire Outbreak,17.32494,76.8101,Low,0,224,11,Low,Reported,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1853,2025-07-22 04:49:41,Tumakuru,Civil Unrest,13.33825,77.06417,Medium,0,382,4,Medium,Resolved,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1854,2025-12-03 03:28:41,Hubballi,Road Accident,15.33183,75.11144,High,0,386,3,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1855,2025-10-28 03:12:41,Ballari,Natural Disaster,15.09882,76.90385,Low,0,274,3,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1856,2026-03-21 21:17:41,Bengaluru,Road Accident,12.92764,77.58513,Low,0,4319,21,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Bengaluru sector.
+INC-1857,2026-02-08 16:46:41,Tumakuru,Hazmat Leak,13.33789,77.11347,Medium,0,352,16,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1858,2025-07-25 21:15:41,Tumakuru,Search & Rescue,13.29497,77.16892,Low,0,268,21,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1859,2025-08-30 13:15:41,Shivamogga,Fire Outbreak,13.92146,75.57975,Critical,0,206,13,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1860,2025-11-22 21:52:41,Mangaluru,Road Accident,12.94161,74.81842,Low,2,1048,21,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1861,2026-06-06 20:09:41,Belagavi,Fire Outbreak,15.84657,74.53163,Medium,0,420,20,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1862,2025-09-03 01:24:41,Mysuru,Medical Emergency,12.25168,76.584,Medium,0,1223,1,Medium,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1863,2026-04-06 13:41:41,Hassan,Medical Emergency,12.98397,76.1186,Medium,0,275,13,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1864,2025-10-20 01:00:41,Hubballi,Road Accident,15.31791,75.10763,Critical,0,529,1,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1865,2026-03-27 11:21:41,Shivamogga,Civil Unrest,13.89534,75.56475,Low,0,200,11,Low,Dispatched,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1866,2026-01-20 23:49:41,Mysuru,Civil Unrest,12.24743,76.58104,Medium,0,1248,23,Medium,On Scene,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1867,2025-09-11 04:40:41,Hassan,Road Accident,13.01977,76.07119,Medium,1,197,4,Medium,Resolved,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1868,2025-09-07 02:34:41,Kalaburagi,Hazmat Leak,17.28414,76.84469,Medium,0,169,2,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1869,2025-09-22 06:26:41,Shivamogga,Search & Rescue,13.90608,75.565,Medium,1,180,6,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1870,2025-09-17 13:04:41,Hubballi,Search & Rescue,15.41169,75.15512,High,3,439,13,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1871,2025-09-23 09:02:41,Tumakuru,Search & Rescue,13.34205,77.16829,Low,0,254,9,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1872,2026-04-07 02:10:41,Bengaluru,Hazmat Leak,13.00693,77.61786,Critical,0,4386,2,Critical,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Bengaluru sector.
+INC-1873,2026-05-07 06:37:41,Hassan,Natural Disaster,12.9933,76.13612,High,0,180,6,Medium,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1874,2026-07-16 08:35:41,Bengaluru,Natural Disaster,13.0171,77.62948,High,0,4324,8,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1875,2025-12-08 04:17:41,Mangaluru,Road Accident,12.88097,74.86003,Low,1,1038,4,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1876,2026-01-23 10:05:41,Belagavi,Fire Outbreak,15.90844,74.4629,Low,1,376,10,Medium,Resolved,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1877,2025-07-24 11:14:41,Hassan,Civil Unrest,12.97888,76.05863,High,0,191,11,Medium,Resolved,Police,Public protest escalating to violent clashes in Hassan sector.
+INC-1878,2026-06-18 08:55:41,Hubballi,Civil Unrest,15.32591,75.18059,Low,1,487,8,Medium,Resolved,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1879,2026-02-06 04:28:41,Kalaburagi,Medical Emergency,17.33581,76.87232,High,0,196,4,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1880,2025-10-17 06:36:41,Tumakuru,Fire Outbreak,13.32344,77.16226,Critical,0,237,6,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1881,2025-10-23 02:09:41,Mangaluru,Medical Emergency,12.93181,74.79853,Medium,2,987,2,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1882,2025-07-25 19:06:41,Tumakuru,Natural Disaster,13.30863,77.1631,Low,1,227,19,Medium,En Route,Disaster-Response,Flash flooding and structural collapse danger in Tumakuru sector.
+INC-1883,2025-12-03 04:40:41,Tumakuru,Search & Rescue,13.28169,77.15319,Low,0,354,4,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1884,2026-07-16 02:12:41,Bengaluru,Search & Rescue,13.00669,77.53573,Low,1,4443,2,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1885,2025-11-20 01:34:41,Ballari,Search & Rescue,15.17056,76.96849,Medium,0,195,1,Medium,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Ballari sector.
+INC-1886,2026-04-06 13:09:41,Hubballi,Search & Rescue,15.38,75.07877,Low,0,409,13,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1887,2026-07-04 12:43:41,Belagavi,Medical Emergency,15.79258,74.48896,High,1,295,12,Low,Resolved,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1888,2025-08-27 19:21:41,Mysuru,Medical Emergency,12.29482,76.69829,Low,4,1156,19,Medium,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1889,2026-05-22 05:43:41,Shivamogga,Fire Outbreak,13.9807,75.61848,Medium,0,256,5,Low,En Route,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1890,2026-03-31 21:23:41,Mangaluru,Civil Unrest,12.96127,74.87846,High,0,870,21,Medium,Dispatched,Police,Public protest escalating to violent clashes in Mangaluru sector.
+INC-1891,2026-03-20 02:07:41,Mysuru,Medical Emergency,12.33046,76.68281,Medium,0,1178,2,Medium,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1892,2026-02-01 11:20:41,Tumakuru,Fire Outbreak,13.39435,77.08742,High,8,236,11,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1893,2025-11-21 12:26:41,Tumakuru,Civil Unrest,13.33695,77.17074,High,0,388,12,Medium,On Scene,Police,Public protest escalating to violent clashes in Tumakuru sector.
+INC-1894,2026-02-19 16:36:41,Ballari,Civil Unrest,15.14405,76.92051,Medium,0,216,16,Low,Resolved,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1895,2026-04-30 15:08:41,Belagavi,Fire Outbreak,15.87407,74.46592,Medium,8,253,15,Medium,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1896,2026-04-27 13:15:41,Bengaluru,Search & Rescue,13.02096,77.5779,Medium,0,4308,13,Medium,Assessed,Disaster-Response,Lost hikers reported in forested terrain in Bengaluru sector.
+INC-1897,2026-02-21 11:03:41,Belagavi,Hazmat Leak,15.7964,74.45424,Medium,0,255,11,Medium,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1898,2025-08-28 07:04:41,Mysuru,Search & Rescue,12.31533,76.58825,Medium,0,1173,7,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1899,2026-04-15 22:19:41,Kalaburagi,Search & Rescue,17.36943,76.82428,Medium,0,108,22,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1900,2026-06-12 01:38:41,Tumakuru,Hazmat Leak,13.36591,77.10728,Low,0,231,1,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1901,2026-05-07 16:19:41,Hassan,Natural Disaster,12.96644,76.09017,Critical,1,345,16,High,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1902,2025-11-04 12:39:41,Belagavi,Fire Outbreak,15.84054,74.45652,Critical,5,275,12,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1903,2025-12-26 20:41:41,Belagavi,Civil Unrest,15.83677,74.5364,Low,2,343,20,Medium,En Route,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1904,2025-08-27 11:38:41,Tumakuru,Hazmat Leak,13.29898,77.1504,Critical,0,221,11,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1905,2025-12-24 06:35:41,Bengaluru,Fire Outbreak,12.94034,77.55413,Low,0,4282,6,Medium,Assessed,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1906,2025-08-11 01:20:41,Bengaluru,Civil Unrest,12.94044,77.5448,Low,1,4438,1,High,Reported,Police,Public protest escalating to violent clashes in Bengaluru sector.
+INC-1907,2026-02-04 23:22:41,Hubballi,Road Accident,15.30572,75.1068,Critical,1,412,23,High,Assessed,Ambulance,Multi-vehicle collision on main highway in Hubballi sector.
+INC-1908,2025-07-31 18:50:41,Mysuru,Civil Unrest,12.27556,76.68698,Low,1,1255,18,Medium,En Route,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1909,2026-06-04 02:45:41,Ballari,Road Accident,15.14976,76.96364,Medium,0,192,2,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1910,2026-05-26 20:33:41,Belagavi,Search & Rescue,15.8866,74.51621,Medium,8,350,20,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Belagavi sector.
+INC-1911,2026-07-03 12:15:41,Ballari,Road Accident,15.17364,76.90208,Critical,0,242,12,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1912,2025-12-24 17:55:41,Kalaburagi,Civil Unrest,17.34253,76.88926,Critical,0,82,17,Medium,Reported,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1913,2026-01-15 02:04:41,Ballari,Road Accident,15.09069,76.89905,Medium,0,215,2,Medium,Assessed,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1914,2025-09-20 18:31:41,Ballari,Road Accident,15.11035,76.91819,Critical,1,128,18,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1915,2026-06-03 10:23:41,Shivamogga,Search & Rescue,13.97298,75.55621,Medium,0,252,10,Low,Reported,Disaster-Response,Lost hikers reported in forested terrain in Shivamogga sector.
+INC-1916,2025-11-21 22:52:41,Tumakuru,Hazmat Leak,13.33991,77.08554,Low,1,328,22,Medium,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Tumakuru sector.
+INC-1917,2025-11-10 12:55:41,Bengaluru,Natural Disaster,12.93015,77.54724,Medium,1,4450,12,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Bengaluru sector.
+INC-1918,2025-09-12 12:49:41,Mysuru,Civil Unrest,12.27767,76.63562,Critical,0,1136,12,Medium,En Route,Police,Public protest escalating to violent clashes in Mysuru sector.
+INC-1919,2025-09-15 08:29:41,Belagavi,Road Accident,15.83788,74.44544,Critical,0,398,8,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Belagavi sector.
+INC-1920,2026-05-22 12:03:41,Hassan,Hazmat Leak,12.96589,76.099,Medium,0,186,12,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1921,2025-12-04 08:40:41,Tumakuru,Medical Emergency,13.39663,77.07961,Low,4,336,8,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Tumakuru sector.
+INC-1922,2026-02-18 16:13:41,Mysuru,Fire Outbreak,12.25281,76.61227,High,3,1190,16,High,Resolved,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1923,2025-10-28 11:26:41,Hubballi,Natural Disaster,15.32679,75.07045,High,4,409,11,High,En Route,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1924,2026-02-03 00:35:41,Ballari,Hazmat Leak,15.14366,76.95546,Critical,0,238,0,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1925,2025-12-28 00:09:41,Belagavi,Civil Unrest,15.79904,74.51786,Medium,0,447,0,Medium,En Route,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1926,2026-03-06 04:40:41,Mangaluru,Search & Rescue,12.91403,74.83397,Critical,0,994,4,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Mangaluru sector.
+INC-1927,2026-05-22 12:13:41,Kalaburagi,Medical Emergency,17.28139,76.80053,Critical,1,234,12,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Kalaburagi sector.
+INC-1928,2025-12-20 09:32:41,Belagavi,Civil Unrest,15.90399,74.55431,Low,0,322,9,Low,Reported,Police,Public protest escalating to violent clashes in Belagavi sector.
+INC-1929,2026-04-12 10:07:41,Ballari,Natural Disaster,15.15727,76.91612,High,0,208,10,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Ballari sector.
+INC-1930,2026-06-21 22:43:41,Ballari,Civil Unrest,15.13081,76.88263,Medium,1,176,22,Medium,En Route,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1931,2025-09-10 02:41:41,Hubballi,Search & Rescue,15.38895,75.17655,Low,8,511,2,Medium,Reported,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1932,2025-08-04 21:18:41,Kalaburagi,Hazmat Leak,17.3816,76.78674,Low,1,180,21,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Kalaburagi sector.
+INC-1933,2025-09-20 11:50:41,Belagavi,Natural Disaster,15.81645,74.49226,Low,0,343,11,Low,En Route,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1934,2025-11-10 16:18:41,Tumakuru,Search & Rescue,13.38816,77.13138,Critical,0,274,16,Medium,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Tumakuru sector.
+INC-1935,2025-08-04 00:01:41,Hubballi,Natural Disaster,15.34159,75.17232,Medium,0,531,0,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1936,2026-02-24 07:35:41,Shivamogga,Hazmat Leak,13.97079,75.57038,High,0,341,7,Medium,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Shivamogga sector.
+INC-1937,2025-10-15 12:57:41,Belagavi,Fire Outbreak,15.86365,74.4849,Critical,0,377,12,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Belagavi sector.
+INC-1938,2026-02-04 20:58:41,Hassan,Hazmat Leak,12.96621,76.07032,Medium,1,306,20,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Hassan sector.
+INC-1939,2026-05-18 04:01:41,Hassan,Fire Outbreak,12.96629,76.08129,Low,0,182,4,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1940,2026-03-08 20:40:41,Hassan,Natural Disaster,13.05767,76.05205,Low,1,206,20,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Hassan sector.
+INC-1941,2026-01-28 08:42:41,Mangaluru,Road Accident,12.88287,74.90375,Medium,1,899,8,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1942,2025-09-19 03:09:41,Hubballi,Fire Outbreak,15.31466,75.08125,Low,0,535,3,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1943,2025-09-08 15:50:41,Hubballi,Natural Disaster,15.41205,75.07513,High,3,391,15,High,Reported,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1944,2025-12-26 20:58:41,Tumakuru,Fire Outbreak,13.28803,77.16911,Medium,1,275,20,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Tumakuru sector.
+INC-1945,2026-01-12 15:39:41,Mangaluru,Medical Emergency,12.87568,74.79722,Low,0,918,15,Low,On Scene,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1946,2025-07-30 16:32:41,Hassan,Road Accident,12.9478,76.10521,Low,0,185,16,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1947,2026-07-08 04:17:41,Belagavi,Medical Emergency,15.89372,74.45147,Low,0,293,4,Low,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1948,2026-02-27 16:25:41,Ballari,Hazmat Leak,15.10331,76.87244,High,0,261,16,Medium,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1949,2026-05-15 09:10:41,Hubballi,Hazmat Leak,15.32546,75.14645,High,4,370,9,High,Assessed,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1950,2026-05-25 12:27:41,Ballari,Civil Unrest,15.13142,76.91494,High,2,224,12,Medium,Assessed,Police,Public protest escalating to violent clashes in Ballari sector.
+INC-1951,2026-04-06 08:37:41,Kalaburagi,Search & Rescue,17.31205,76.88205,Low,0,257,8,Low,En Route,Disaster-Response,Lost hikers reported in forested terrain in Kalaburagi sector.
+INC-1952,2025-12-31 13:50:41,Hubballi,Civil Unrest,15.37717,75.16927,High,0,372,13,Medium,Assessed,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1953,2025-07-23 10:44:41,Shivamogga,Road Accident,13.89934,75.53392,High,0,212,10,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1954,2026-05-23 06:33:41,Shivamogga,Road Accident,13.89555,75.5762,Medium,1,227,6,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Shivamogga sector.
+INC-1955,2026-07-03 13:20:41,Mysuru,Search & Rescue,12.30312,76.66535,Low,1,1229,13,Low,Dispatched,Disaster-Response,Lost hikers reported in forested terrain in Mysuru sector.
+INC-1956,2025-09-20 14:10:41,Belagavi,Natural Disaster,15.81335,74.53403,Low,8,334,14,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1957,2026-05-09 00:58:41,Shivamogga,Fire Outbreak,13.94084,75.53647,High,0,306,0,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Shivamogga sector.
+INC-1958,2026-03-16 03:53:41,Hubballi,Fire Outbreak,15.32043,75.18002,Low,0,353,3,Medium,En Route,Fire Brigade,Structure fire reported in local urban zone in Hubballi sector.
+INC-1959,2026-05-28 01:25:41,Hubballi,Natural Disaster,15.33766,75.15444,Low,1,412,1,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Hubballi sector.
+INC-1960,2025-11-10 01:52:41,Ballari,Fire Outbreak,15.1386,76.93833,High,4,120,1,High,Reported,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1961,2026-01-23 17:00:41,Mangaluru,Hazmat Leak,12.86672,74.83474,Critical,0,867,17,High,Resolved,Fire Brigade,Industrial gas leak in manufacturing facility in Mangaluru sector.
+INC-1962,2026-01-03 22:39:41,Bengaluru,Fire Outbreak,12.94276,77.62879,Low,4,4295,22,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Bengaluru sector.
+INC-1963,2025-10-02 18:56:41,Hubballi,Civil Unrest,15.38854,75.17498,Critical,0,413,18,Medium,En Route,Police,Public protest escalating to violent clashes in Hubballi sector.
+INC-1964,2025-12-30 23:30:41,Ballari,Medical Emergency,15.15959,76.92401,Critical,1,295,23,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Ballari sector.
+INC-1965,2026-06-21 20:47:41,Mysuru,Fire Outbreak,12.26746,76.61495,High,1,1274,20,High,Assessed,Fire Brigade,Structure fire reported in local urban zone in Mysuru sector.
+INC-1966,2026-02-01 06:31:41,Mysuru,Medical Emergency,12.24482,76.63875,Low,1,1193,6,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1967,2026-03-08 20:09:41,Shivamogga,Civil Unrest,13.89494,75.57896,High,2,212,20,Medium,On Scene,Police,Public protest escalating to violent clashes in Shivamogga sector.
+INC-1968,2026-04-07 06:49:41,Mysuru,Road Accident,12.3455,76.60565,Critical,5,1273,6,High,En Route,Ambulance,Multi-vehicle collision on main highway in Mysuru sector.
+INC-1969,2025-09-09 04:29:41,Belagavi,Hazmat Leak,15.79794,74.48847,High,4,365,4,High,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Belagavi sector.
+INC-1970,2026-03-07 11:16:41,Mysuru,Medical Emergency,12.26467,76.68669,High,0,1232,11,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Mysuru sector.
+INC-1971,2025-08-15 14:17:41,Hassan,Medical Emergency,12.95729,76.09438,Critical,1,281,14,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Hassan sector.
+INC-1972,2026-05-19 08:33:41,Mysuru,Natural Disaster,12.2417,76.6253,Medium,0,1180,8,Medium,On Scene,Disaster-Response,Flash flooding and structural collapse danger in Mysuru sector.
+INC-1973,2025-08-15 01:36:41,Ballari,Fire Outbreak,15.14163,76.8745,Medium,4,143,1,High,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1974,2026-07-08 08:31:41,Belagavi,Medical Emergency,15.7976,74.44982,Critical,0,270,8,Medium,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Belagavi sector.
+INC-1975,2026-04-02 22:39:41,Mangaluru,Road Accident,12.94839,74.83772,High,1,868,22,Medium,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1976,2026-01-05 14:09:41,Hubballi,Medical Emergency,15.40701,75.14655,High,1,383,14,Low,Reported,Ambulance,Cardiac arrest/respiratory distress caller in Hubballi sector.
+INC-1977,2025-07-23 19:22:41,Ballari,Road Accident,15.13075,76.8639,Low,0,252,19,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Ballari sector.
+INC-1978,2026-07-02 09:53:41,Kalaburagi,Natural Disaster,17.26982,76.87909,Low,0,83,9,Medium,Assessed,Disaster-Response,Flash flooding and structural collapse danger in Kalaburagi sector.
+INC-1979,2026-01-06 14:31:41,Hassan,Search & Rescue,13.00758,76.1332,Low,0,340,14,Low,Resolved,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1980,2026-01-15 09:45:41,Shivamogga,Natural Disaster,13.98868,75.53898,High,0,152,9,Medium,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1981,2026-06-11 00:09:41,Hassan,Search & Rescue,13.04014,76.14543,Critical,0,317,0,Medium,En Route,Disaster-Response,Lost hikers reported in forested terrain in Hassan sector.
+INC-1982,2026-02-24 11:13:41,Belagavi,Natural Disaster,15.86882,74.4547,Low,0,398,11,Low,Resolved,Disaster-Response,Flash flooding and structural collapse danger in Belagavi sector.
+INC-1983,2026-07-01 17:57:41,Mysuru,Hazmat Leak,12.25906,76.69398,Low,4,1275,17,High,En Route,Fire Brigade,Industrial gas leak in manufacturing facility in Mysuru sector.
+INC-1984,2025-12-07 09:12:41,Hassan,Road Accident,12.96819,76.15184,High,0,263,9,Medium,Reported,Ambulance,Multi-vehicle collision on main highway in Hassan sector.
+INC-1985,2026-01-12 09:07:41,Kalaburagi,Civil Unrest,17.33211,76.81549,Low,0,171,9,Low,Reported,Police,Public protest escalating to violent clashes in Kalaburagi sector.
+INC-1986,2026-04-30 21:10:41,Ballari,Hazmat Leak,15.19067,76.87906,Medium,1,157,21,Medium,Dispatched,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1987,2026-05-18 03:03:41,Ballari,Fire Outbreak,15.11399,76.95737,Critical,0,156,3,High,En Route,Fire Brigade,Structure fire reported in local urban zone in Ballari sector.
+INC-1988,2025-12-11 16:42:41,Hubballi,Search & Rescue,15.30531,75.10627,Low,0,377,16,Low,On Scene,Disaster-Response,Lost hikers reported in forested terrain in Hubballi sector.
+INC-1989,2025-12-14 07:02:41,Mangaluru,Medical Emergency,12.96854,74.88158,Medium,0,1033,7,Low,En Route,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1990,2025-11-29 09:38:41,Shivamogga,Natural Disaster,13.89975,75.58952,Critical,0,330,9,High,Dispatched,Disaster-Response,Flash flooding and structural collapse danger in Shivamogga sector.
+INC-1991,2025-09-26 13:35:41,Mangaluru,Road Accident,12.92177,74.87747,Medium,1,889,13,Low,Assessed,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1992,2026-02-27 03:08:41,Hubballi,Hazmat Leak,15.3413,75.09968,Critical,1,425,3,High,On Scene,Fire Brigade,Industrial gas leak in manufacturing facility in Hubballi sector.
+INC-1993,2026-02-19 13:29:41,Ballari,Hazmat Leak,15.1627,76.92186,High,0,185,13,Medium,Reported,Fire Brigade,Industrial gas leak in manufacturing facility in Ballari sector.
+INC-1994,2025-11-20 18:32:41,Hassan,Fire Outbreak,12.95037,76.13461,Medium,1,240,18,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1995,2026-02-10 21:00:41,Mangaluru,Road Accident,12.92861,74.90399,Low,2,928,21,Low,En Route,Ambulance,Multi-vehicle collision on main highway in Mangaluru sector.
+INC-1996,2026-01-05 19:06:41,Hassan,Fire Outbreak,13.00243,76.04912,High,2,309,19,Medium,Dispatched,Fire Brigade,Structure fire reported in local urban zone in Hassan sector.
+INC-1997,2025-08-15 22:13:41,Kalaburagi,Fire Outbreak,17.32748,76.81406,Low,1,214,22,Medium,On Scene,Fire Brigade,Structure fire reported in local urban zone in Kalaburagi sector.
+INC-1998,2025-10-06 09:40:41,Mangaluru,Medical Emergency,12.92155,74.91207,Medium,3,977,9,Medium,Dispatched,Ambulance,Cardiac arrest/respiratory distress caller in Mangaluru sector.
+INC-1999,2025-09-18 16:06:41,Bengaluru,Medical Emergency,13.00827,77.60944,Low,0,4310,16,Low,Assessed,Ambulance,Cardiac arrest/respiratory distress caller in Bengaluru sector.
+INC-2000,2025-12-19 12:30:41,Belagavi,Civil Unrest,15.80213,74.44066,Critical,0,435,12,Medium,Assessed,Police,Public protest escalating to violent clashes in Belagavi sector.
